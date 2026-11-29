@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Blue Harbor Comfort Solutions</title>
-<meta name="description" content="Blue Harbor Comfort Solutions — HVAC maintenance, water heater service and preventive property maintenance for homes and businesses in Charleston, SC.">
+<meta name="description" content="Blue Harbor Comfort Solutions: HVAC maintenance, water heater service and preventive property maintenance for homes and businesses in Charleston, SC.">
 <meta name="theme-color" content="#071a33">
 <meta property="og:title" content="Blue Harbor Comfort Solutions">
 <meta property="og:description" content="HVAC, water heater and preventive property maintenance in Charleston, SC.">
@@ -17,7 +17,6 @@
 </head>
 <body>
 
-<!-- ============ PRELOADER ============ -->
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="preloader__inner">
     <img src="assets/logo-mark.svg" alt="" class="preloader__logo" width="72" height="72">
@@ -31,6 +30,13 @@
 
 <!-- ============ HEADER ============ -->
 <header class="header" id="header">
+  <div class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__item"><span class="dot-live"></span><span data-es="Atendemos el área metropolitana de Charleston">Serving the Charleston metro area</span></span>
+      <span class="topbar__item topbar__hide-sm" data-es="Estimados escritos antes de cualquier trabajo">Written estimates before any work</span>
+      <a class="topbar__item topbar__link" href="#book" data-es="¿Urgente? Márcalo en tu solicitud →">Urgent? Flag it in your request →</a>
+    </div>
+  </div>
   <div class="header__inner">
     <a href="#top" class="brand" aria-label="Blue Harbor Comfort Solutions, home">
       <img src="assets/logo-mark.svg" alt="" width="40" height="40">
@@ -39,37 +45,33 @@
         <span class="brand__sub">Comfort Solutions</span>
       </span>
     </a>
-
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#plans" data-i18n="nav.plans">Maintenance Plans</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#area" data-i18n="nav.area">Service Area</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      <a href="#services" data-es="Servicios">Services</a>
+      <a href="#inside" data-es="Por dentro">Inside your system</a>
+      <a href="#club" data-es="Harbor Club">Harbor Club</a>
+      <a href="#tools" data-es="Herramientas">Tools</a>
+      <a href="#faq" data-es="Preguntas">FAQ</a>
     </nav>
-
     <div class="header__actions">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" class="lang__btn" data-lang="es" aria-pressed="false">ES</button>
         <span class="lang__pill" aria-hidden="true"></span>
       </div>
-      <a href="#contact" class="btn btn--primary btn--sm magnetic" data-i18n="nav.cta">Request Service</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span></span><span></span><span></span>
-      </button>
+      <a href="#book" class="btn btn--primary btn--sm magnetic" data-es="Agendar servicio">Schedule service</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <nav class="mobile-menu__nav" aria-label="Mobile">
-    <a href="#services" data-i18n="nav.services">Services</a>
-    <a href="#plans" data-i18n="nav.plans">Maintenance Plans</a>
-    <a href="#about" data-i18n="nav.about">About</a>
-    <a href="#area" data-i18n="nav.area">Service Area</a>
-    <a href="#faq" data-i18n="nav.faq">FAQ</a>
-    <a href="#contact" class="btn btn--primary" data-i18n="nav.cta">Request Service</a>
+    <a href="#services" data-es="Servicios">Services</a>
+    <a href="#inside" data-es="Por dentro">Inside your system</a>
+    <a href="#club" data-es="Harbor Club">Harbor Club</a>
+    <a href="#tools" data-es="Herramientas">Tools</a>
+    <a href="#faq" data-es="Preguntas">FAQ</a>
+    <a href="#book" class="btn btn--primary" data-es="Agendar servicio">Schedule service</a>
   </nav>
   <p class="mobile-menu__foot">Charleston, SC · info@blueharborsolutions.com</p>
 </div>
@@ -83,151 +85,184 @@
     <div class="hero__shade"></div>
     <canvas class="hero__particles" id="heroParticles"></canvas>
   </div>
-
   <div class="hero__inner wrap">
     <div class="hero__copy">
-      <p class="eyebrow eyebrow--light reveal-load" style="--d:.1s">
-        <span class="dot-live"></span>
-        <span data-i18n="hero.eyebrow">Charleston, South Carolina · Est. 2026</span>
-      </p>
+      <p class="eyebrow eyebrow--light reveal-load" style="--d:.1s"><span class="dot-live"></span><span data-es="Charleston, Carolina del Sur · Desde 2026">Charleston, South Carolina · Est. 2026</span></p>
       <h1 class="hero__title">
-        <span class="line"><span class="word" data-i18n="hero.t1">Lowcountry</span></span>
-        <span class="line"><span class="word" data-i18n="hero.t2">comfort,</span> <span class="word word--accent" data-i18n="hero.t3">engineered</span></span>
-        <span class="line"><span class="word" data-i18n="hero.t4">to last.</span></span>
+        <span class="line"><span class="word" data-es="Confort">Lowcountry</span></span>
+        <span class="line"><span class="word" data-es="Lowcountry,">comfort,</span> <span class="word word--accent" data-es="diseñado">engineered</span></span>
+        <span class="line"><span class="word" data-es="para durar.">to last.</span></span>
       </h1>
-      <p class="hero__lead reveal-load" style="--d:.9s" data-i18n="hero.lead">
-        HVAC maintenance, water heater service and preventive care for homes and commercial properties across the Charleston area. Built by an EPA&nbsp;608 certified technician who treats every system like it's his own.
-      </p>
+      <p class="hero__lead reveal-load" style="--d:.9s" data-es="Mantenimiento de aire acondicionado, servicio de calentadores de agua y cuidado preventivo para hogares y propiedades comerciales en el área de Charleston. Puntuales, transparentes y con todo por escrito.">HVAC maintenance, water heater service and preventive care for homes and commercial properties across the Charleston area. On time, transparent and documented in writing.</p>
       <div class="hero__ctas reveal-load" style="--d:1.05s">
-        <a href="#contact" class="btn btn--primary btn--lg magnetic">
-          <span data-i18n="hero.cta1">Book a tune-up</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#check" class="btn btn--glass btn--lg magnetic" data-i18n="hero.cta2">Take the 60-second system check</a>
+        <a href="#book" class="btn btn--primary btn--lg magnetic"><span data-es="Agendar mantenimiento">Book a tune-up</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#inside" class="btn btn--glass btn--lg magnetic" data-es="Mira tu AC por dentro">See inside your AC</a>
       </div>
       <ul class="hero__badges reveal-load" style="--d:1.2s">
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="hero.b1">EPA Section 608 certified</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="hero.b2">Residential &amp; commercial</span></li>
-        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-i18n="hero.b3">On-time, clean, documented</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-es="Empresa local de Charleston">Locally owned in Charleston</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8h6M9 12h6M9 16h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-es="Estimados por escrito">Written estimates</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span data-es="Horario de llegada confirmado">Confirmed arrival windows</span></li>
       </ul>
     </div>
-
-    <!-- Live thermostat card -->
     <aside class="thermo reveal-load" style="--d:1.1s" aria-label="Example comfort readout">
       <div class="thermo__top">
-        <span class="thermo__label" data-i18n="thermo.label">Comfort readout · example</span>
-        <span class="thermo__status"><span class="dot-live dot-live--cool"></span><span data-i18n="thermo.status">Cooling</span></span>
+        <span class="thermo__label" data-es="Lectura de confort · ejemplo">Comfort readout · example</span>
+        <span class="thermo__status"><span class="dot-live dot-live--cool"></span><span data-es="Enfriando">Cooling</span></span>
       </div>
       <div class="thermo__dial">
         <svg viewBox="0 0 200 200" class="thermo__svg" aria-hidden="true">
-          <defs>
-            <linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#7fd8ff"/>
-              <stop offset="1" stop-color="#2a7de1"/>
-            </linearGradient>
-          </defs>
+          <defs><linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd8ff"/><stop offset="1" stop-color="#2a7de1"/></linearGradient></defs>
           <circle cx="100" cy="100" r="82" class="thermo__track"/>
           <circle cx="100" cy="100" r="82" class="thermo__arc" id="thermoArc" stroke="url(#dialGrad)"/>
           <g class="thermo__ticks" id="thermoTicks"></g>
         </svg>
         <div class="thermo__read">
           <span class="thermo__temp"><span id="thermoTemp">78</span><sup>°F</sup></span>
-          <span class="thermo__target"><span data-i18n="thermo.target">Target</span> 72°F</span>
+          <span class="thermo__target"><span data-es="Meta">Target</span> 72°F</span>
         </div>
       </div>
       <dl class="thermo__stats">
-        <div><dt data-i18n="thermo.s1">Supply ΔT</dt><dd><span id="thermoDelta">0</span>°F</dd></div>
-        <div><dt data-i18n="thermo.s2">Humidity</dt><dd><span id="thermoHum">68</span>%</dd></div>
-        <div><dt data-i18n="thermo.s3">Filter</dt><dd class="ok" data-i18n="thermo.ok">OK</dd></div>
+        <div><dt data-es="ΔT suministro">Supply ΔT</dt><dd><span id="thermoDelta">0</span>°F</dd></div>
+        <div><dt data-es="Humedad">Humidity</dt><dd><span id="thermoHum">68</span>%</dd></div>
+        <div><dt data-es="Filtro">Filter</dt><dd class="ok">OK</dd></div>
       </dl>
     </aside>
   </div>
-
-  <a href="#services" class="hero__scroll" aria-label="Scroll to services">
-    <span class="hero__mouse"><span></span></span>
-  </a>
+  <a href="#promise" class="hero__scroll" aria-label="Scroll down"><span class="hero__mouse"><span></span></span></a>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span>AC Tune-Ups</span><i>✦</i><span>Water Heater Flush</span><i>✦</i><span>Heat Pumps</span><i>✦</i><span>Coil Cleaning</span><i>✦</i><span>Condensate Drains</span><i>✦</i><span>Anode Rod Checks</span><i>✦</i><span>Tankless Descaling</span><i>✦</i><span>Refrigerant Checks · EPA 608</span><i>✦</i><span>Preventive Maintenance</span><i>✦</i><span>Property Care</span><i>✦</i>
-    <span>AC Tune-Ups</span><i>✦</i><span>Water Heater Flush</span><i>✦</i><span>Heat Pumps</span><i>✦</i><span>Coil Cleaning</span><i>✦</i><span>Condensate Drains</span><i>✦</i><span>Anode Rod Checks</span><i>✦</i><span>Tankless Descaling</span><i>✦</i><span>Refrigerant Checks · EPA 608</span><i>✦</i><span>Preventive Maintenance</span><i>✦</i><span>Property Care</span><i>✦</i>
+<!-- ============ PROMISE STRIP ============ -->
+<section class="promise" id="promise">
+  <div class="wrap promise__grid">
+    <div class="promise__item" data-reveal>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 13v11l7 4"/></svg>
+      <div><strong data-es="Llegada a tiempo">On-time arrival</strong><span data-es="Confirmamos un horario y te avisamos si algo cambia.">We confirm a window and tell you if anything changes.</span></div>
+    </div>
+    <div class="promise__item" data-reveal>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="4"/><path d="M17 17h14M17 24h14M17 31h8"/></svg>
+      <div><strong data-es="Precio antes del trabajo">Price before work</strong><span data-es="Estimado por escrito. Sin cargos sorpresa.">Written estimate. No surprise charges.</span></div>
+    </div>
+    <div class="promise__item" data-reveal>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M14 40V22l10-8 10 8v18"/><path d="M20 40v-9h8v9"/></svg>
+      <div><strong data-es="Tu casa, limpia">Your home, left clean</strong><span data-es="Cubrebotas, mantas y limpieza al terminar.">Shoe covers, drop cloths and a clean-up.</span></div>
+    </div>
+    <div class="promise__item" data-reveal>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 9 11v11c0 9 6.5 17 15 21 8.5-4 15-12 15-21V11L24 5Z"/><path d="m17 24 5 5 9-10"/></svg>
+      <div><strong data-es="Lo dejamos bien">We make it right</strong><span data-es="Si algo no quedó bien, volvemos a revisarlo.">If something isn't right, we come back.</span></div>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- ============ SERVICES ============ -->
 <section class="section services" id="services">
   <div class="wrap">
     <header class="section__head">
-      <p class="eyebrow" data-reveal data-i18n="svc.eyebrow">What we do</p>
-      <h2 class="section__title" data-reveal data-i18n="svc.title">Every system that keeps a Charleston building comfortable.</h2>
-      <p class="section__lead" data-reveal data-i18n="svc.lead">Salt air, 80% summer humidity and long cooling seasons are hard on equipment. We focus on the maintenance that keeps it running, so small problems never become emergency calls.</p>
+      <p class="eyebrow" data-reveal data-es="Lo que hacemos">What we do</p>
+      <h2 class="section__title" data-reveal data-es="Cada sistema que mantiene cómodo un edificio en Charleston.">Every system that keeps a Charleston building comfortable.</h2>
+      <p class="section__lead" data-reveal data-es="El aire salino, la humedad del verano y las largas temporadas de calor desgastan los equipos. Nos enfocamos en el mantenimiento que los mantiene funcionando, para que los problemas pequeños nunca se vuelvan emergencias.">Salt air, summer humidity and long cooling seasons are hard on equipment. We focus on the maintenance that keeps it running, so small problems never become emergency calls.</p>
     </header>
-
     <div class="svc-grid">
       <article class="svc svc--feature tilt" data-reveal>
-        <div class="svc__media">
-          <img src="assets/img/tech-residential-condenser.jpg" alt="Technician inspecting an outdoor air conditioning condenser at a home" loading="lazy">
-        </div>
+        <div class="svc__media"><img src="assets/img/tech-residential-condenser.jpg" alt="Technician inspecting an outdoor air conditioning condenser at a home" loading="lazy"></div>
         <div class="svc__body">
           <span class="svc__tag mono">HVAC · 01</span>
-          <h3 data-i18n="svc.1.t">AC &amp; Heat Pump Maintenance</h3>
-          <p data-i18n="svc.1.d">Full tune-ups for split systems and heat pumps: coil cleaning, refrigerant and pressure checks, electrical and capacitor testing, and condensate drain flushing.</p>
+          <h3 data-es="Mantenimiento de AC y bomba de calor">AC &amp; Heat Pump Maintenance</h3>
+          <p data-es="Mantenimiento completo para sistemas split y bombas de calor: limpieza de serpentines, revisión de refrigerante y presiones, prueba eléctrica y de capacitores, y limpieza del drenaje.">Full tune-ups for split systems and heat pumps: coil cleaning, refrigerant and pressure checks, electrical and capacitor testing, and condensate drain flushing.</p>
           <ul class="svc__list">
-            <li data-i18n="svc.1.l1">Temperature split (ΔT) and airflow test</li>
-            <li data-i18n="svc.1.l2">Refrigerant handling by an EPA 608 tech</li>
-            <li data-i18n="svc.1.l3">Written report with photos</li>
+            <li data-es="Prueba de diferencial de temperatura (ΔT) y flujo de aire">Temperature split (ΔT) and airflow test</li>
+            <li data-es="Revisión de nivel y presiones de refrigerante">Refrigerant level and pressure check</li>
+            <li data-es="Reporte escrito con fotos">Written report with photos</li>
           </ul>
         </div>
       </article>
-
       <article class="svc tilt" data-reveal>
         <div class="svc__media"><img src="assets/img/water-heater-piping.jpg" alt="Technician fitting water heater supply piping" loading="lazy"></div>
-        <div class="svc__body">
-          <span class="svc__tag mono">WATER · 02</span>
-          <h3 data-i18n="svc.2.t">Water Heater Service</h3>
-          <p data-i18n="svc.2.d">Tank flushing to clear sediment, anode rod inspection, T&amp;P relief valve testing and tankless descaling to protect efficiency and lifespan.</p>
-        </div>
+        <div class="svc__body"><span class="svc__tag mono">WATER · 02</span>
+          <h3 data-es="Servicio de calentadores de agua">Water Heater Service</h3>
+          <p data-es="Drenado del tanque, inspección del ánodo, prueba de la válvula T&amp;P y descalcificación de calentadores sin tanque.">Tank flushing, anode rod inspection, T&amp;P relief valve testing and tankless descaling.</p></div>
       </article>
-
       <article class="svc tilt" data-reveal>
         <div class="svc__media"><img src="assets/img/smart-thermostat.jpg" alt="Smart thermostat on a white wall" loading="lazy"></div>
-        <div class="svc__body">
-          <span class="svc__tag mono">CARE · 03</span>
-          <h3 data-i18n="svc.3.t">Preventive Maintenance Plans</h3>
-          <p data-i18n="svc.3.d">Scheduled spring and fall visits, filter reminders and a running service history for every unit you own.</p>
-        </div>
+        <div class="svc__body"><span class="svc__tag mono">CARE · 03</span>
+          <h3 data-es="Mantenimiento preventivo">Preventive Maintenance</h3>
+          <p data-es="Visitas programadas en primavera y otoño, recordatorios de filtro e historial de servicio para cada equipo.">Scheduled spring and fall visits, filter reminders and a service history for every unit you own.</p></div>
       </article>
-
       <article class="svc tilt" data-reveal>
         <div class="svc__media"><img src="assets/img/lowcountry-home.jpg" alt="White Lowcountry-style home with a wide front porch" loading="lazy"></div>
-        <div class="svc__body">
-          <span class="svc__tag mono">HOME · 04</span>
-          <h3 data-i18n="svc.4.t">Residential Property Maintenance</h3>
-          <p data-i18n="svc.4.d">For homeowners, landlords and short-term rental hosts who want one reliable team looking after the mechanical side of the property.</p>
-        </div>
+        <div class="svc__body"><span class="svc__tag mono">HOME · 04</span>
+          <h3 data-es="Propiedades residenciales">Residential Property Maintenance</h3>
+          <p data-es="Para propietarios, arrendadores y anfitriones de alquiler vacacional que quieren un solo equipo confiable.">For homeowners, landlords and short-term rental hosts who want one reliable team.</p></div>
       </article>
-
       <article class="svc tilt" data-reveal>
         <div class="svc__media"><img src="assets/img/tech-commercial-gauges.jpg" alt="Technician reading manifold gauges on a rooftop unit" loading="lazy"></div>
-        <div class="svc__body">
-          <span class="svc__tag mono">COMMERCIAL · 05</span>
-          <h3 data-i18n="svc.5.t">Commercial Property Maintenance</h3>
-          <p data-i18n="svc.5.d">Offices, retail, HOAs and property managers: recurring inspections, rooftop unit checks and clear documentation for your records.</p>
-        </div>
+        <div class="svc__body"><span class="svc__tag mono">COMMERCIAL · 05</span>
+          <h3 data-es="Propiedades comerciales">Commercial Property Maintenance</h3>
+          <p data-es="Oficinas, locales, HOAs y administradores: inspecciones recurrentes, unidades en techo y documentación clara.">Offices, retail, HOAs and property managers: recurring inspections, rooftop units and clear documentation.</p></div>
       </article>
-
       <article class="svc tilt" data-reveal>
         <div class="svc__media"><img src="assets/img/heat-pump-modern.jpg" alt="Modern heat pump outdoor unit beside a house" loading="lazy"></div>
-        <div class="svc__body">
-          <span class="svc__tag mono">COLD · 06</span>
-          <h3 data-i18n="svc.6.t">Refrigeration Support</h3>
-          <p data-i18n="svc.6.d">Hands-on refrigeration experience applied to inspections and preventive care for refrigeration equipment.</p>
-        </div>
+        <div class="svc__body"><span class="svc__tag mono">COLD · 06</span>
+          <h3 data-es="Refrigeración">Refrigeration Support</h3>
+          <p data-es="Inspecciones y cuidado preventivo para equipos de refrigeración comercial.">Inspections and preventive care for commercial refrigeration equipment.</p></div>
       </article>
     </div>
-    <p class="fineprint" data-reveal data-i18n="svc.note">All services are offered within the scope of South Carolina licensing requirements. Work that requires a licensed mechanical contractor is coordinated with properly licensed partners.</p>
+  </div>
+</section>
+
+<!-- ============ 3D: INSIDE THE AC ============ -->
+<section class="x3d" id="inside" data-model="ac" aria-label="Inside an outdoor air conditioning unit">
+  <div class="x3d__sticky">
+    <canvas class="x3d__canvas" aria-hidden="true"></canvas>
+    <div class="x3d__fallback" aria-hidden="true"><img src="assets/img/tech-residential-condenser.jpg" alt=""></div>
+    <div class="x3d__labels" aria-hidden="true">
+      <span class="x3d__label" data-part="top" data-es="Rejilla y tapa">Fan guard &amp; top</span>
+      <span class="x3d__label" data-part="coil" data-es="Serpentín condensador">Condenser coil</span>
+      <span class="x3d__label" data-part="comp" data-es="Compresor">Compressor</span>
+      <span class="x3d__label" data-part="ctrl" data-es="Capacitor y contactor">Capacitor &amp; contactor</span>
+      <span class="x3d__label" data-part="pipes" data-es="Válvulas de servicio">Service valves</span>
+    </div>
+    <div class="wrap x3d__ui">
+      <div class="x3d__head">
+        <p class="eyebrow eyebrow--light" data-es="Por dentro · Unidad exterior de AC">Inside · Outdoor AC unit</p>
+        <h2 class="x3d__title" data-es="Desliza para abrir tu aire acondicionado.">Scroll to open up your air conditioner.</h2>
+      </div>
+      <div class="x3d__steps">
+        <article class="x3d__step" data-at="0" data-part="">
+          <span class="mono x3d__n">00</span>
+          <h3 data-es="La unidad exterior">The outdoor unit</h3>
+          <p data-es="Esta caja junto a tu casa saca el calor de adentro y lo libera afuera. Funciona miles de horas cada verano en Charleston.">That box beside your house moves heat from inside and dumps it outdoors. It runs thousands of hours every Charleston summer.</p>
+        </article>
+        <article class="x3d__step" data-at=".12" data-part="top">
+          <span class="mono x3d__n">01</span>
+          <h3 data-es="Ventilador y motor">Fan &amp; motor</h3>
+          <p data-es="El ventilador empuja aire a través del serpentín y lo expulsa caliente por arriba. Revisamos rodamientos, aspas y el consumo del motor.">The fan pulls air through the coil and blows the heat out the top. We check bearings, blades and motor amperage.</p>
+        </article>
+        <article class="x3d__step" data-at=".27" data-part="coil">
+          <span class="mono x3d__n">02</span>
+          <h3 data-es="Serpentín condensador">Condenser coil</h3>
+          <p data-es="Cientos de aletas de aluminio sobre tubos de cobre. Polen, pelusa y sal las tapan, y el equipo trabaja de más. Una limpieza profunda recupera eficiencia.">Hundreds of aluminum fins over copper tubing. Pollen, lint and salt clog them and the system works harder. A deep clean restores efficiency.</p>
+        </article>
+        <article class="x3d__step" data-at=".44" data-part="comp">
+          <span class="mono x3d__n">03</span>
+          <h3 data-es="Compresor">Compressor</h3>
+          <p data-es="El corazón del sistema: comprime el refrigerante para mover el calor. Medimos su consumo eléctrico para detectar desgaste antes de una falla.">The heart of the system: it squeezes refrigerant to move heat. We measure its electrical draw to spot wear before it fails.</p>
+        </article>
+        <article class="x3d__step" data-at=".6" data-part="ctrl">
+          <span class="mono x3d__n">04</span>
+          <h3 data-es="Capacitor y contactor">Capacitor &amp; contactor</h3>
+          <p data-es="Las piezas que arrancan el motor y el compresor. Son la falla más común en verano, y una prueba sencilla las detecta a tiempo.">The parts that start the motor and compressor. They are the most common summer failure, and a simple test catches them early.</p>
+        </article>
+        <article class="x3d__step" data-at=".76" data-part="pipes">
+          <span class="mono x3d__n">05</span>
+          <h3 data-es="Circuito de refrigerante">Refrigerant circuit</h3>
+          <p data-es="Gas frío (azul) regresa de tu casa; gas caliente (naranja) sale del compresor hacia el serpentín. Revisamos presiones y fugas en las válvulas de servicio.">Cool gas (blue) returns from your house; hot gas (orange) leaves the compressor for the coil. We check pressures and leaks at the service valves.</p>
+        </article>
+      </div>
+      <div class="x3d__nav" aria-hidden="true">
+        <div class="x3d__bar"><span></span></div>
+        <div class="x3d__dots"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -235,21 +270,429 @@
 <section class="band">
   <div class="band__bg" aria-hidden="true"><img src="assets/img/charleston-skyline.jpg" alt="" loading="lazy"></div>
   <div class="wrap band__inner">
-    <div class="stat" data-reveal>
-      <span class="stat__num mono"><span class="count" data-to="608">0</span></span>
-      <span class="stat__label" data-i18n="stat.1">EPA Section certified for refrigerant handling</span>
+    <div class="stat" data-reveal><span class="stat__num mono"><span class="count" data-to="2">0</span>×</span><span class="stat__label" data-es="Mantenimientos al año recomendados en el clima Lowcountry">Tune-ups per year recommended in the Lowcountry climate</span></div>
+    <div class="stat" data-reveal><span class="stat__num mono"><span class="count" data-to="12">0</span> mo</span><span class="stat__label" data-es="Intervalo máximo entre drenados del calentador">Maximum interval between water heater flushes</span></div>
+    <div class="stat" data-reveal><span class="stat__num mono"><span class="count" data-to="24">0</span></span><span class="stat__label" data-es="Puntos revisados en cada mantenimiento de AC">Points checked in every AC tune-up</span></div>
+    <div class="stat" data-reveal><span class="stat__num mono"><span class="count" data-to="100">0</span>%</span><span class="stat__label" data-es="De las visitas con reporte escrito">Of visits documented with a written report</span></div>
+  </div>
+</section>
+
+<!-- ============ 3D: INSIDE THE WATER HEATER ============ -->
+<section class="x3d x3d--warm" id="inside-wh" data-model="wh" aria-label="Inside a tank water heater">
+  <div class="x3d__sticky">
+    <canvas class="x3d__canvas" aria-hidden="true"></canvas>
+    <div class="x3d__fallback" aria-hidden="true"><img src="assets/img/water-heater-piping.jpg" alt=""></div>
+    <div class="x3d__labels" aria-hidden="true">
+      <span class="x3d__label" data-part="jacket" data-es="Cubierta y aislamiento">Jacket &amp; insulation</span>
+      <span class="x3d__label" data-part="dip" data-es="Tubo de inmersión">Dip tube</span>
+      <span class="x3d__label" data-part="elem" data-es="Resistencias">Heating elements</span>
+      <span class="x3d__label" data-part="anode" data-es="Ánodo de sacrificio">Anode rod</span>
+      <span class="x3d__label" data-part="sed" data-es="Sedimento">Sediment</span>
+      <span class="x3d__label" data-part="tp" data-es="Válvula T&amp;P">T&amp;P valve</span>
     </div>
-    <div class="stat" data-reveal>
-      <span class="stat__num mono"><span class="count" data-to="2">0</span>×</span>
-      <span class="stat__label" data-i18n="stat.2">Tune-ups per year we recommend in the Lowcountry climate</span>
+    <div class="wrap x3d__ui">
+      <div class="x3d__head">
+        <p class="eyebrow eyebrow--light" data-es="Por dentro · Calentador de agua">Inside · Tank water heater</p>
+        <h2 class="x3d__title" data-es="Lo que pasa dentro de tu calentador.">What happens inside your water heater.</h2>
+      </div>
+      <div class="x3d__steps">
+        <article class="x3d__step" data-at="0" data-part="">
+          <span class="mono x3d__n">00</span>
+          <h3 data-es="Un tanque, mucho trabajo">One tank, a lot of work</h3>
+          <p data-es="Un calentador típico guarda entre 40 y 50 galones de agua caliente lista para usar, día y noche.">A typical tank keeps 40 to 50 gallons of hot water ready to use, day and night.</p>
+        </article>
+        <article class="x3d__step" data-at=".12" data-part="jacket">
+          <span class="mono x3d__n">01</span>
+          <h3 data-es="Cubierta y aislamiento">Jacket &amp; insulation</h3>
+          <p data-es="Una capa de espuma mantiene el calor adentro. Por dentro, el tanque de acero tiene un recubrimiento vítreo contra la corrosión.">A foam layer keeps the heat in. Inside, the steel tank is glass-lined to resist corrosion.</p>
+        </article>
+        <article class="x3d__step" data-at=".28" data-part="dip">
+          <span class="mono x3d__n">02</span>
+          <h3 data-es="Entra el agua fría">Cold water in</h3>
+          <p data-es="El tubo de inmersión lleva el agua fría hasta el fondo, para que el agua caliente quede arriba, lista para salir.">The dip tube carries cold water to the bottom, so the hot water stays on top, ready to flow out.</p>
+        </article>
+        <article class="x3d__step" data-at=".42" data-part="elem">
+          <span class="mono x3d__n">03</span>
+          <h3 data-es="Calentamiento">Heating</h3>
+          <p data-es="Las resistencias (o el quemador, en modelos de gas) calientan el agua, que sube por convección. Probamos cada resistencia y el termostato.">Elements (or a gas burner) heat the water, which rises by convection. We test each element and the thermostat.</p>
+        </article>
+        <article class="x3d__step" data-at=".58" data-part="anode">
+          <span class="mono x3d__n">04</span>
+          <h3 data-es="Ánodo de sacrificio">Anode rod</h3>
+          <p data-es="Se corroe a propósito para que el tanque no lo haga. Cuando se gasta, el tanque empieza a oxidarse. Revisarlo alarga la vida del equipo.">It corrodes on purpose so the tank doesn't. Once it's spent, the tank starts to rust. Checking it extends the heater's life.</p>
+        </article>
+        <article class="x3d__step" data-at=".7" data-part="sed">
+          <span class="mono x3d__n">05</span>
+          <h3 data-es="Sedimento">Sediment</h3>
+          <p data-es="Los minerales se asientan en el fondo, roban eficiencia y causan ruidos. Un drenado anual los saca.">Minerals settle at the bottom, steal efficiency and cause rumbling. A yearly flush clears them out.</p>
+        </article>
+        <article class="x3d__step" data-at=".84" data-part="tp">
+          <span class="mono x3d__n">06</span>
+          <h3 data-es="Válvula de alivio T&amp;P">T&amp;P relief valve</h3>
+          <p data-es="El dispositivo de seguridad más importante: libera presión o temperatura excesiva. La probamos en cada visita.">The most important safety device: it releases excess pressure or temperature. We test it on every visit.</p>
+        </article>
+      </div>
+      <div class="x3d__nav" aria-hidden="true">
+        <div class="x3d__bar"><span></span></div>
+        <div class="x3d__dots"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
     </div>
-    <div class="stat" data-reveal>
-      <span class="stat__num mono"><span class="count" data-to="12">0</span> mo</span>
-      <span class="stat__label" data-i18n="stat.3">Maximum interval between water heater flushes</span>
+  </div>
+</section>
+
+<!-- ============ SMART THERMOSTAT ============ -->
+<section class="section stat-lab" id="thermostat">
+  <div class="wrap lab__grid">
+    <div class="lab__copy">
+      <p class="eyebrow" data-reveal data-es="Pruébalo">Try it</p>
+      <h2 class="section__title" data-reveal data-es="Cada grado cuenta.">Every degree counts.</h2>
+      <p class="section__lead" data-reveal data-es="Gira el termostato y mira cómo cambia el consumo estimado. Según el Departamento de Energía de EE. UU., ajustar el termostato 7–10 °F durante 8 horas al día puede ahorrar hasta 10% al año.">Turn the dial and watch the estimated energy use change. The U.S. Department of Energy says setting your thermostat back 7–10°F for 8 hours a day can save up to 10% a year.</p>
+      <ul class="lab__tips" data-reveal>
+        <li data-es="En verano, 78 °F cuando estás en casa es un buen punto de partida.">In summer, 78°F while you're home is a good starting point.</li>
+        <li data-es="Un filtro sucio puede anular cualquier ahorro del termostato.">A dirty filter can cancel out any thermostat savings.</li>
+        <li data-es="Si el aire no llega a la temperatura, el problema suele ser el equipo, no el termostato.">If the house never reaches the setting, the equipment is usually the problem, not the thermostat.</li>
+      </ul>
     </div>
-    <div class="stat" data-reveal>
-      <span class="stat__num mono"><span class="count" data-to="100">0</span>%</span>
-      <span class="stat__label" data-i18n="stat.4">Of visits documented with a written report</span>
+
+    <div class="tstat" id="tstat" data-reveal data-mode="cool">
+      <div class="tstat__device">
+        <div class="tstat__ring" id="tstatRing" role="slider" tabindex="0" aria-label="Target temperature" aria-valuemin="60" aria-valuemax="85" aria-valuenow="74">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="tsCool" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2a7de1"/><stop offset="1" stop-color="#7fd8ff"/></linearGradient>
+              <linearGradient id="tsHeat" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e0662f"/><stop offset="1" stop-color="#f2b27a"/></linearGradient>
+            </defs>
+            <circle cx="150" cy="150" r="128" class="tstat__track"/>
+            <circle cx="150" cy="150" r="128" class="tstat__arc" id="tstatArc"/>
+            <g id="tstatTicks"></g>
+            <circle r="13" class="tstat__knob" id="tstatKnob" cx="150" cy="22"/>
+          </svg>
+          <div class="tstat__face">
+            <span class="tstat__mode mono" id="tstatModeLbl">COOL</span>
+            <span class="tstat__set"><span id="tstatSet">74</span><sup>°</sup></span>
+            <span class="tstat__indoor mono"><span data-es="Interior">Indoor</span> <span id="tstatIndoor">77</span>°</span>
+          </div>
+        </div>
+        <div class="tstat__buttons">
+          <button type="button" class="tbtn" id="tDown" aria-label="Lower temperature">−</button>
+          <div class="tstat__modes" role="group" aria-label="Mode">
+            <button type="button" class="tmode is-active" data-mode="cool" data-es="Frío">Cool</button>
+            <button type="button" class="tmode" data-mode="heat" data-es="Calor">Heat</button>
+            <button type="button" class="tmode" data-mode="auto">Auto</button>
+            <button type="button" class="tmode" data-mode="off" data-es="Apagar">Off</button>
+          </div>
+          <button type="button" class="tbtn" id="tUp" aria-label="Raise temperature">+</button>
+        </div>
+      </div>
+      <div class="tstat__readout">
+        <div class="meter">
+          <div class="meter__head"><span data-es="Consumo estimado vs. 72 °F">Estimated use vs. 72°F</span><strong class="mono" id="tstatPct">0%</strong></div>
+          <div class="meter__bar"><span id="tstatBar"></span></div>
+        </div>
+        <p class="tstat__note" id="tstatNote">—</p>
+        <div class="airflow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HARBOR CLUB ============ -->
+<section class="section club" id="club">
+  <div class="wrap">
+    <header class="section__head section__head--center">
+      <p class="eyebrow" data-reveal data-es="Membresía de mantenimiento">Maintenance membership</p>
+      <h2 class="section__title" data-reveal data-es="Únete al Harbor Club.">Join the Harbor Club.</h2>
+      <p class="section__lead" data-reveal data-es="Mantenimiento programado, prioridad en la agenda y descuentos de miembro. Nosotros llevamos el calendario por ti.">Scheduled maintenance, priority booking and member savings. We keep the calendar so you don't have to.</p>
+      <div class="seg" role="tablist" aria-label="Property type" data-reveal>
+        <button type="button" role="tab" class="seg__btn is-active" aria-selected="true" data-plan="res" data-es="Residencial">Residential</button>
+        <button type="button" role="tab" class="seg__btn" aria-selected="false" data-plan="com" data-es="Comercial">Commercial</button>
+        <span class="seg__pill" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <div class="plan-set is-active" data-set="res">
+      <article class="plan" data-reveal>
+        <h3>Harbor Essential</h3>
+        <p class="plan__for" data-es="Un sistema, una vez al año">One system, once a year</p>
+        <ul>
+          <li data-es="1 mantenimiento de AC o bomba de calor al año">1 AC or heat pump tune-up per year</li>
+          <li data-es="1 drenado e inspección del calentador">1 water heater flush &amp; inspection</li>
+          <li data-es="Reporte escrito con fotos">Written report with photos</li>
+          <li data-es="Recordatorios de filtro">Filter reminders</li>
+        </ul>
+        <a href="#book" class="btn btn--ghost" data-plan-pick="Harbor Essential" data-es="Elegir plan">Choose plan</a>
+      </article>
+      <article class="plan plan--featured" data-reveal>
+        <span class="plan__badge" data-es="Más popular">Most popular</span>
+        <h3>Harbor Plus</h3>
+        <p class="plan__for" data-es="Pensado para el clima de Charleston">Built for the Charleston climate</p>
+        <ul>
+          <li data-es="2 visitas de HVAC al año: primavera y otoño">2 HVAC visits a year: spring and fall</li>
+          <li data-es="Drenado del calentador, ánodo y válvula T&amp;P">Water heater flush, anode and T&amp;P check</li>
+          <li data-es="Tratamiento del drenaje en cada visita">Condensate drain treatment each visit</li>
+          <li data-es="Prioridad en la agenda">Priority scheduling</li>
+          <li data-es="Descuento de miembro en reparaciones">Member discount on repairs</li>
+        </ul>
+        <a href="#book" class="btn btn--primary magnetic" data-plan-pick="Harbor Plus" data-es="Elegir plan">Choose plan</a>
+      </article>
+      <article class="plan" data-reveal>
+        <h3>Harbor Premier</h3>
+        <p class="plan__for" data-es="Varios sistemas o propiedades">Multiple systems or properties</p>
+        <ul>
+          <li data-es="Todo lo de Harbor Plus en cada sistema">Everything in Harbor Plus, for every system</li>
+          <li data-es="Inspecciones entre inquilinos o huéspedes">Turnover inspections between tenants or guests</li>
+          <li data-es="Historial de servicio por dirección">Service history per address</li>
+          <li data-es="Un solo contacto para todo">One point of contact</li>
+        </ul>
+        <a href="#book" class="btn btn--ghost" data-plan-pick="Harbor Premier" data-es="Elegir plan">Choose plan</a>
+      </article>
+    </div>
+
+    <div class="plan-set" data-set="com" hidden>
+      <article class="plan" data-reveal>
+        <h3 data-es="Local comercial">Storefront</h3>
+        <p class="plan__for" data-es="Comercios y oficinas pequeñas">Small retail and offices</p>
+        <ul>
+          <li data-es="Revisión trimestral de filtros y serpentines">Quarterly filter and coil checks</li>
+          <li data-es="2 inspecciones completas de HVAC al año">2 full HVAC inspections per year</li>
+          <li data-es="Servicio de calentador de agua">Water heater service</li>
+        </ul>
+        <a href="#book" class="btn btn--ghost" data-plan-pick="Commercial · Storefront" data-es="Pedir cotización">Get a quote</a>
+      </article>
+      <article class="plan plan--featured" data-reveal>
+        <span class="plan__badge" data-es="Recomendado">Recommended</span>
+        <h3>Property Partner</h3>
+        <p class="plan__for" data-es="Administradores y HOAs">Property managers and HOAs</p>
+        <ul>
+          <li data-es="Calendario de visitas para cada edificio">Custom visit schedule for every building</li>
+          <li data-es="Cuidado preventivo de unidades de techo y split">Rooftop and split-system preventive care</li>
+          <li data-es="Inventario de equipos con fotos">Equipment inventory with photos</li>
+          <li data-es="Resumen mensual para sus registros">Monthly summary for your records</li>
+        </ul>
+        <a href="#book" class="btn btn--primary magnetic" data-plan-pick="Commercial · Property Partner" data-es="Pedir cotización">Get a quote</a>
+      </article>
+      <article class="plan" data-reveal>
+        <h3 data-es="A la medida">Custom Scope</h3>
+        <p class="plan__for" data-es="Equipos o calendarios especiales">Unusual equipment or schedules</p>
+        <ul>
+          <li data-es="Recorrido del sitio e inventario">Site walk-through and equipment survey</li>
+          <li data-es="Plan escrito para tu sitio">Maintenance plan written for your site</li>
+          <li data-es="Coordinación con especialistas cuando se requiera">Coordination with specialists when needed</li>
+        </ul>
+        <a href="#book" class="btn btn--ghost" data-plan-pick="Commercial · Custom Scope" data-es="Pedir cotización">Get a quote</a>
+      </article>
+    </div>
+
+    <!-- What's in a tune-up: interactive checklist -->
+    <div class="tuneup" data-reveal>
+      <div class="tuneup__head">
+        <div>
+          <h3 data-es="¿Qué incluye un mantenimiento?">What's in a tune-up?</h3>
+          <p data-es="Marca cada punto para ver la lista completa que revisamos.">Tap through the full list we check on every visit.</p>
+        </div>
+        <div class="tuneup__score"><span class="mono" id="tuneCount">0</span>/<span class="mono" id="tuneTotal">24</span><button type="button" class="btn btn--ghost btn--sm" id="tuneAll" data-es="Marcar todo">Check all</button></div>
+      </div>
+      <div class="tuneup__cols" id="tuneList">
+        <div class="tuneup__col">
+          <h4 class="mono" data-es="Unidad exterior">Outdoor unit</h4>
+          <label><input type="checkbox"><span data-es="Limpieza del serpentín condensador">Clean condenser coil</span></label>
+          <label><input type="checkbox"><span data-es="Revisar aspas y motor del ventilador">Inspect fan blades &amp; motor</span></label>
+          <label><input type="checkbox"><span data-es="Medir amperaje del compresor">Measure compressor amperage</span></label>
+          <label><input type="checkbox"><span data-es="Probar capacitor">Test capacitor</span></label>
+          <label><input type="checkbox"><span data-es="Revisar contactor">Inspect contactor</span></label>
+          <label><input type="checkbox"><span data-es="Revisar presiones de refrigerante">Check refrigerant pressures</span></label>
+        </div>
+        <div class="tuneup__col">
+          <h4 class="mono" data-es="Unidad interior">Indoor unit</h4>
+          <label><input type="checkbox"><span data-es="Revisar o cambiar filtro">Inspect or replace filter</span></label>
+          <label><input type="checkbox"><span data-es="Revisar serpentín evaporador">Inspect evaporator coil</span></label>
+          <label><input type="checkbox"><span data-es="Limpiar drenaje de condensado">Flush condensate drain</span></label>
+          <label><input type="checkbox"><span data-es="Revisar bandeja de drenaje">Check drain pan</span></label>
+          <label><input type="checkbox"><span data-es="Revisar motor del soplador">Inspect blower motor</span></label>
+          <label><input type="checkbox"><span data-es="Medir diferencial de temperatura">Measure temperature split</span></label>
+        </div>
+        <div class="tuneup__col">
+          <h4 class="mono" data-es="Controles y seguridad">Controls &amp; safety</h4>
+          <label><input type="checkbox"><span data-es="Calibrar termostato">Calibrate thermostat</span></label>
+          <label><input type="checkbox"><span data-es="Apretar conexiones eléctricas">Tighten electrical connections</span></label>
+          <label><input type="checkbox"><span data-es="Probar arranque y paro">Test start-up &amp; shut-down</span></label>
+          <label><input type="checkbox"><span data-es="Revisar desconectador">Inspect disconnect</span></label>
+          <label><input type="checkbox"><span data-es="Revisar interruptor de flotador">Test float switch</span></label>
+          <label><input type="checkbox"><span data-es="Revisar ductos visibles">Inspect visible ductwork</span></label>
+        </div>
+        <div class="tuneup__col">
+          <h4 class="mono" data-es="Calentador de agua">Water heater</h4>
+          <label><input type="checkbox"><span data-es="Drenar sedimento">Flush sediment</span></label>
+          <label><input type="checkbox"><span data-es="Probar válvula T&amp;P">Test T&amp;P valve</span></label>
+          <label><input type="checkbox"><span data-es="Revisar ánodo">Inspect anode rod</span></label>
+          <label><input type="checkbox"><span data-es="Probar resistencias o quemador">Test elements or burner</span></label>
+          <label><input type="checkbox"><span data-es="Revisar fugas y conexiones">Check for leaks &amp; fittings</span></label>
+          <label><input type="checkbox"><span data-es="Verificar temperatura de salida">Verify outlet temperature</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOME TOOLS ============ -->
+<section class="section tools" id="tools">
+  <div class="wrap">
+    <header class="section__head section__head--center">
+      <p class="eyebrow" data-reveal data-es="Herramientas para tu hogar">Homeowner tools</p>
+      <h2 class="section__title" data-reveal data-es="Respuestas rápidas, sin llamar.">Quick answers, no phone call needed.</h2>
+    </header>
+    <div class="tabs" data-reveal>
+      <div class="tabs__list" role="tablist" aria-label="Tools">
+        <button type="button" role="tab" class="tab is-active" aria-selected="true" data-tab="check" data-es="Chequeo del sistema">System check</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="replace" data-es="¿Reparar o reemplazar?">Repair or replace?</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="filter" data-es="Filtro">Filter schedule</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="age" data-es="Edad del calentador">Water heater age</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="savings" data-es="Ahorro">Savings calculator</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="zip" data-es="Cobertura">Coverage</button>
+      </div>
+
+      <!-- quiz -->
+      <div class="tabs__panel is-active" data-panel="check" role="tabpanel">
+        <div class="quiz" id="quiz">
+          <div class="quiz__progress"><span id="quizBar"></span></div>
+          <div class="quiz__step is-active" data-step="0">
+            <p class="quiz__q mono"><span data-es="Pregunta">Question</span> 1 / 3</p>
+            <h3 data-es="¿Cuándo fue el último servicio de tu AC?">When was your AC last serviced?</h3>
+            <div class="quiz__opts">
+              <button type="button" class="opt" data-score="0" data-es="Hace menos de 6 meses">Less than 6 months ago</button>
+              <button type="button" class="opt" data-score="1" data-es="Entre 6 y 12 meses">6 to 12 months ago</button>
+              <button type="button" class="opt" data-score="2" data-es="Hace más de un año">More than a year ago</button>
+              <button type="button" class="opt" data-score="2" data-es="La verdad no sé">I honestly don't know</button>
+            </div>
+          </div>
+          <div class="quiz__step" data-step="1">
+            <p class="quiz__q mono"><span data-es="Pregunta">Question</span> 2 / 3</p>
+            <h3 data-es="¿Has notado alguno de estos?">Have you noticed any of these?</h3>
+            <div class="quiz__opts">
+              <button type="button" class="opt" data-score="2" data-es="Poco flujo de aire o aire tibio">Weak airflow or warm air</button>
+              <button type="button" class="opt" data-score="3" data-es="Hielo en las líneas o agua cerca de la unidad">Ice on the lines or water near the unit</button>
+              <button type="button" class="opt" data-score="1" data-es="Facturas de luz más altas">Higher power bills than last year</button>
+              <button type="button" class="opt" data-score="0" data-es="Todo parece normal">Everything seems normal</button>
+            </div>
+          </div>
+          <div class="quiz__step" data-step="2">
+            <p class="quiz__q mono"><span data-es="Pregunta">Question</span> 3 / 3</p>
+            <h3 data-es="¿Cómo está tu calentador de agua?">How is your water heater doing?</h3>
+            <div class="quiz__opts">
+              <button type="button" class="opt" data-score="2" data-es="Ruidos o golpeteos">Rumbling or popping sounds</button>
+              <button type="button" class="opt" data-score="3" data-es="Agua oxidada o humedad en la base">Rusty water or moisture at the base</button>
+              <button type="button" class="opt" data-score="1" data-es="El agua caliente se acaba antes">Hot water runs out sooner</button>
+              <button type="button" class="opt" data-score="0" data-es="Funciona bien">Works fine</button>
+            </div>
+          </div>
+          <div class="quiz__step quiz__result" data-step="3">
+            <div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60a50 50 0 0 1 100 0" class="gauge__track"/><path d="M10 60a50 50 0 0 1 100 0" class="gauge__fill" id="gaugeFill"/></svg><span class="gauge__label mono" id="gaugeLabel">—</span></div>
+            <h3 id="resultTitle">—</h3>
+            <p id="resultText">—</p>
+            <div class="quiz__actions">
+              <a href="#book" class="btn btn--primary magnetic" data-es="Agendar esta visita">Book this visit</a>
+              <button type="button" class="btn btn--ghost" id="quizRestart" data-es="Empezar de nuevo">Start over</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- repair or replace -->
+      <div class="tabs__panel" data-panel="replace" role="tabpanel" hidden>
+        <div class="tool">
+          <div class="tool__inputs">
+            <label class="range"><span><span data-es="Edad del equipo">System age</span> <strong class="mono" id="rrAgeOut">10</strong> <span data-es="años">yrs</span></span><input type="range" id="rrAge" min="0" max="25" value="10"></label>
+            <label class="range"><span><span data-es="Costo de la reparación">Repair estimate</span> <strong class="mono" id="rrCostOut">$450</strong></span><input type="range" id="rrCost" min="100" max="3000" step="50" value="450"></label>
+            <p class="tool__hint" data-es="Regla de los $5,000: edad × costo de reparación. Por encima de 5,000, suele convenir reemplazar.">The $5,000 rule of thumb: age × repair cost. Above 5,000, replacement usually makes more sense.</p>
+          </div>
+          <div class="tool__out">
+            <div class="dial-out" id="rrDial"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60a50 50 0 0 1 100 0" class="gauge__track"/><path d="M10 60a50 50 0 0 1 100 0" class="gauge__fill" id="rrFill"/></svg><span class="mono dial-out__n" id="rrScore">4,500</span></div>
+            <h4 id="rrTitle">—</h4>
+            <p id="rrText">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- filter schedule -->
+      <div class="tabs__panel" data-panel="filter" role="tabpanel" hidden>
+        <div class="tool">
+          <div class="tool__inputs">
+            <label class="select"><span data-es="Tipo de filtro">Filter type</span>
+              <select id="flType">
+                <option value="30" data-es="1&quot; fibra de vidrio">1" fiberglass</option>
+                <option value="90" selected data-es="1&quot; plisado">1" pleated</option>
+                <option value="180" data-es="4&quot; media">4" media</option>
+              </select>
+            </label>
+            <div class="stepper"><span data-es="Mascotas">Pets</span><div><button type="button" data-step="-1" aria-label="Fewer pets">−</button><output class="mono" id="flPets">0</output><button type="button" data-step="1" aria-label="More pets">+</button></div></div>
+            <label class="switch"><input type="checkbox" id="flAllergy"><span data-es="Alguien con alergias o asma">Someone with allergies or asthma</span></label>
+            <label class="switch"><input type="checkbox" id="flBuild"><span data-es="Obras o polvo en la casa">Renovation or heavy dust</span></label>
+            <label class="select"><span data-es="Último cambio">Last changed</span><input type="date" id="flDate"></label>
+          </div>
+          <div class="tool__out">
+            <div class="filter-viz" aria-hidden="true"><span id="flDirt"></span></div>
+            <h4><span data-es="Cambia tu filtro cada">Change your filter every</span> <span class="mono" id="flDays">90</span> <span data-es="días">days</span></h4>
+            <p id="flNext">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- water heater age -->
+      <div class="tabs__panel" data-panel="age" role="tabpanel" hidden>
+        <div class="tool">
+          <div class="tool__inputs">
+            <label class="select"><span data-es="Tipo">Type</span>
+              <select id="whType">
+                <option value="gas" data-es="Tanque de gas">Gas tank</option>
+                <option value="elec" selected data-es="Tanque eléctrico">Electric tank</option>
+                <option value="tankless" data-es="Sin tanque">Tankless</option>
+              </select>
+            </label>
+            <label class="range"><span><span data-es="Año de instalación">Year installed</span> <strong class="mono" id="whYearOut">2016</strong></span><input type="range" id="whYear" min="1996" max="2026" value="2016"></label>
+            <p class="tool__hint" data-es="Tip: el año suele estar en la etiqueta del fabricante, dentro del número de serie.">Tip: the year is usually on the rating label, often inside the serial number.</p>
+          </div>
+          <div class="tool__out">
+            <div class="life"><div class="life__bar"><span id="whBar"></span><i id="whMark"></i></div><div class="life__scale mono"><span>0</span><span id="whMax">15</span></div></div>
+            <h4 id="whTitle">—</h4>
+            <p id="whText">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- savings -->
+      <div class="tabs__panel" data-panel="savings" role="tabpanel" hidden>
+        <div class="tool">
+          <div class="tool__inputs">
+            <label class="range"><span><span data-es="Factura mensual promedio">Average monthly bill</span> <strong class="mono" id="svBillOut">$180</strong></span><input type="range" id="svBill" min="50" max="600" step="10" value="180"></label>
+            <label class="range"><span><span data-es="Grados de ajuste">Setback</span> <strong class="mono" id="svDegOut">7°F</strong></span><input type="range" id="svDeg" min="0" max="10" value="7"></label>
+            <label class="range"><span><span data-es="Horas al día">Hours per day</span> <strong class="mono" id="svHrsOut">8 h</strong></span><input type="range" id="svHrs" min="0" max="16" value="8"></label>
+            <p class="tool__hint" data-es="Estimado basado en la guía del Departamento de Energía (~1% por grado por cada 8 horas). Tu ahorro real depende de tu casa y tu equipo.">Estimate based on Department of Energy guidance (~1% per degree per 8 hours). Real savings depend on your home and equipment.</p>
+          </div>
+          <div class="tool__out">
+            <span class="eyebrow" data-es="Ahorro anual estimado">Estimated yearly savings</span>
+            <div class="big-num mono" id="svOut">$0</div>
+            <p id="svText">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- zip -->
+      <div class="tabs__panel" data-panel="zip" role="tabpanel" hidden>
+        <div class="tool">
+          <div class="tool__inputs">
+            <label class="select"><span data-es="Tu código postal">Your ZIP code</span><input type="text" id="zipIn" inputmode="numeric" maxlength="5" placeholder="29492"></label>
+            <button type="button" class="btn btn--primary" id="zipBtn" data-es="Verificar">Check coverage</button>
+            <ul class="chips chips--light">
+              <li>Daniel Island</li><li>Mount Pleasant</li><li>Downtown</li><li>West Ashley</li><li>James Island</li><li>North Charleston</li><li>Johns Island</li><li>Isle of Palms</li><li>Summerville</li><li>Goose Creek</li><li>Hanahan</li>
+            </ul>
+          </div>
+          <div class="tool__out">
+            <div class="zip-badge" id="zipBadge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-12.5 14-24a14 14 0 1 0-28 0c0 11.5 14 24 14 24Z"/><circle cx="24" cy="20" r="5"/></svg></div>
+            <h4 id="zipTitle" data-es="Escribe tu código postal">Enter your ZIP code</h4>
+            <p id="zipText" data-es="Atendemos el área Tri-County de Charleston.">We serve the Charleston Tri-County area.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -258,304 +701,195 @@
 <section class="section process" id="process">
   <div class="wrap">
     <header class="section__head section__head--center">
-      <p class="eyebrow" data-reveal data-i18n="proc.eyebrow">How a visit works</p>
-      <h2 class="section__title" data-reveal data-i18n="proc.title">Four steps. No surprises.</h2>
+      <p class="eyebrow" data-reveal data-es="Cómo funciona una visita">How a visit works</p>
+      <h2 class="section__title" data-reveal data-es="Cuatro pasos. Sin sorpresas.">Four steps. No surprises.</h2>
     </header>
     <ol class="steps" id="steps">
       <svg class="steps__line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2H1000" id="stepsPath"/></svg>
-      <li class="step" data-reveal>
-        <span class="step__n mono">1</span>
-        <h3 data-i18n="proc.1.t">Request</h3>
-        <p data-i18n="proc.1.d">Tell us about your property and equipment through the form. We reply with a time window that works for you.</p>
-      </li>
-      <li class="step" data-reveal>
-        <span class="step__n mono">2</span>
-        <h3 data-i18n="proc.2.t">Inspect</h3>
-        <p data-i18n="proc.2.d">We test the system end to end, measure what matters and photograph anything that needs attention.</p>
-      </li>
-      <li class="step" data-reveal>
-        <span class="step__n mono">3</span>
-        <h3 data-i18n="proc.3.t">Maintain</h3>
-        <p data-i18n="proc.3.d">Cleaning, flushing, tightening and adjusting. Any repair beyond maintenance is quoted first, never assumed.</p>
-      </li>
-      <li class="step" data-reveal>
-        <span class="step__n mono">4</span>
-        <h3 data-i18n="proc.4.t">Report</h3>
-        <p data-i18n="proc.4.d">You get a written summary with readings, photos and the next recommended service date.</p>
-      </li>
+      <li class="step" data-reveal><span class="step__n mono">1</span><h3 data-es="Solicitud">Request</h3><p data-es="Elige el servicio y un horario en línea. Confirmamos tu ventana de llegada.">Pick a service and a time window online. We confirm your arrival window.</p></li>
+      <li class="step" data-reveal><span class="step__n mono">2</span><h3 data-es="Inspección">Inspect</h3><p data-es="Probamos el sistema de punta a punta y fotografiamos lo que necesite atención.">We test the system end to end and photograph anything that needs attention.</p></li>
+      <li class="step" data-reveal><span class="step__n mono">3</span><h3 data-es="Mantenimiento">Maintain</h3><p data-es="Limpieza, drenado y ajustes. Cualquier reparación se cotiza primero.">Cleaning, flushing and adjusting. Any repair is quoted first, never assumed.</p></li>
+      <li class="step" data-reveal><span class="step__n mono">4</span><h3 data-es="Reporte">Report</h3><p data-es="Recibes lecturas, fotos y la próxima fecha recomendada.">You get readings, photos and the next recommended service date.</p></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ SYSTEM CHECK (interactive) ============ -->
-<section class="section check" id="check">
-  <div class="wrap check__grid">
-    <div class="check__intro">
-      <p class="eyebrow" data-reveal data-i18n="chk.eyebrow">60-second system check</p>
-      <h2 class="section__title" data-reveal data-i18n="chk.title">Is your system due for attention?</h2>
-      <p class="section__lead" data-reveal data-i18n="chk.lead">Answer three quick questions and get a maintenance recommendation. Nothing is sent anywhere.</p>
-      <div class="check__photo" data-reveal>
-        <img src="assets/img/living-room-comfort.jpg" alt="Bright, comfortable living room with a dog resting on the floor" loading="lazy">
-      </div>
-    </div>
-
-    <div class="quiz" id="quiz" data-reveal>
-      <div class="quiz__progress"><span id="quizBar"></span></div>
-
-      <div class="quiz__step is-active" data-step="0">
-        <p class="quiz__q mono"><span data-i18n="chk.q">Question</span> 1 / 3</p>
-        <h3 data-i18n="chk.q1">When was your AC last serviced?</h3>
-        <div class="quiz__opts">
-          <button type="button" class="opt" data-score="0" data-i18n="chk.q1a">Less than 6 months ago</button>
-          <button type="button" class="opt" data-score="1" data-i18n="chk.q1b">6 to 12 months ago</button>
-          <button type="button" class="opt" data-score="2" data-i18n="chk.q1c">More than a year ago</button>
-          <button type="button" class="opt" data-score="2" data-i18n="chk.q1d">I honestly don't know</button>
-        </div>
-      </div>
-
-      <div class="quiz__step" data-step="1">
-        <p class="quiz__q mono"><span data-i18n="chk.q">Question</span> 2 / 3</p>
-        <h3 data-i18n="chk.q2">Have you noticed any of these?</h3>
-        <div class="quiz__opts">
-          <button type="button" class="opt" data-score="2" data-i18n="chk.q2a">Weak airflow or warm air</button>
-          <button type="button" class="opt" data-score="3" data-i18n="chk.q2b">Ice on the lines or water near the unit</button>
-          <button type="button" class="opt" data-score="1" data-i18n="chk.q2c">Higher power bills than last year</button>
-          <button type="button" class="opt" data-score="0" data-i18n="chk.q2d">Everything seems normal</button>
-        </div>
-      </div>
-
-      <div class="quiz__step" data-step="2">
-        <p class="quiz__q mono"><span data-i18n="chk.q">Question</span> 3 / 3</p>
-        <h3 data-i18n="chk.q3">How is your water heater doing?</h3>
-        <div class="quiz__opts">
-          <button type="button" class="opt" data-score="2" data-i18n="chk.q3a">Rumbling or popping sounds</button>
-          <button type="button" class="opt" data-score="3" data-i18n="chk.q3b">Rusty water or moisture at the base</button>
-          <button type="button" class="opt" data-score="1" data-i18n="chk.q3c">Hot water runs out sooner</button>
-          <button type="button" class="opt" data-score="0" data-i18n="chk.q3d">Works fine</button>
-        </div>
-      </div>
-
-      <div class="quiz__step quiz__result" data-step="3">
-        <div class="gauge">
-          <svg viewBox="0 0 120 70" aria-hidden="true">
-            <path d="M10 60a50 50 0 0 1 100 0" class="gauge__track"/>
-            <path d="M10 60a50 50 0 0 1 100 0" class="gauge__fill" id="gaugeFill"/>
-          </svg>
-          <span class="gauge__label mono" id="gaugeLabel">—</span>
-        </div>
-        <h3 id="resultTitle">—</h3>
-        <p id="resultText">—</p>
-        <div class="quiz__actions">
-          <a href="#contact" class="btn btn--primary magnetic" data-i18n="chk.book">Book this visit</a>
-          <button type="button" class="btn btn--ghost" id="quizRestart" data-i18n="chk.again">Start over</button>
-        </div>
-      </div>
-    </div>
+<!-- ============ OFFERS + FINANCING ============ -->
+<section class="offers">
+  <div class="wrap offers__grid">
+    <article class="coupon" data-reveal>
+      <div class="coupon__edge" aria-hidden="true"></div>
+      <span class="mono coupon__tag" data-es="Oferta de lanzamiento">Launch offer</span>
+      <h3 data-es="Precio especial de apertura en tu primer mantenimiento">Opening-season pricing on your first tune-up</h3>
+      <p data-es="Para nuevos clientes en el área de Charleston. Pregunta por el precio al agendar.">For new customers in the Charleston area. Ask for launch pricing when you book.</p>
+      <a href="#book" class="btn btn--primary btn--sm" data-offer="Launch offer" data-es="Reclamar oferta">Claim offer</a>
+    </article>
+    <article class="coupon coupon--alt" data-reveal>
+      <div class="coupon__edge" aria-hidden="true"></div>
+      <span class="mono coupon__tag" data-es="Para propietarios">For landlords</span>
+      <h3 data-es="Agrupa varias unidades en una sola visita">Bundle several units into one visit</h3>
+      <p data-es="Ahorra tiempo y dinero programando todas tus propiedades juntas.">Save time and money by scheduling all your properties together.</p>
+      <a href="#book" class="btn btn--ghost btn--sm" data-offer="Multi-unit bundle" data-es="Cotizar paquete">Quote a bundle</a>
+    </article>
+    <article class="finance" data-reveal>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38M12 29h8"/></svg>
+      <h3 data-es="Opciones de pago">Payment options</h3>
+      <p data-es="Aceptamos las formas de pago más comunes. Estamos preparando opciones de financiamiento para proyectos grandes: pregúntanos.">We accept the most common payment methods. Financing for larger projects is being set up; ask us about it.</p>
+    </article>
   </div>
 </section>
 
-<!-- ============ PLANS ============ -->
-<section class="section plans" id="plans">
-  <div class="wrap">
-    <header class="section__head section__head--center">
-      <p class="eyebrow" data-reveal data-i18n="plan.eyebrow">Maintenance plans</p>
-      <h2 class="section__title" data-reveal data-i18n="plan.title">Pick the level of care your property needs.</h2>
-      <div class="seg" role="tablist" aria-label="Property type" data-reveal>
-        <button type="button" role="tab" class="seg__btn is-active" aria-selected="true" data-plan="res" data-i18n="plan.res">Residential</button>
-        <button type="button" role="tab" class="seg__btn" aria-selected="false" data-plan="com" data-i18n="plan.com">Commercial</button>
-        <span class="seg__pill" aria-hidden="true"></span>
+<!-- ============ BOOKING WIZARD ============ -->
+<section class="section book" id="book">
+  <div class="book__bg" aria-hidden="true"></div>
+  <div class="wrap book__grid">
+    <div class="book__copy">
+      <p class="eyebrow eyebrow--light" data-reveal data-es="Agenda en línea">Book online</p>
+      <h2 class="section__title section__title--light" data-reveal data-es="Agenda en menos de un minuto.">Book in under a minute.</h2>
+      <p class="book__lead" data-reveal data-es="Elige el servicio y un horario. Preparamos tu solicitud como un correo para nuestro equipo y confirmamos tu ventana de llegada.">Choose a service and a time window. Your request is prepared as an email to our team, and we confirm your arrival window.</p>
+      <div class="contact__cards" data-reveal>
+        <div class="ccard"><span class="ccard__k mono" data-es="Correo">Email</span><span class="ccard__v" id="emailText">info@blueharborsolutions.com</span><button type="button" class="ccard__copy" id="copyEmail" data-es="Copiar">Copy</button></div>
+        <div class="ccard"><span class="ccard__k mono" data-es="Sitio">Website</span><span class="ccard__v">www.blueharborsolutions.com</span></div>
+        <div class="ccard"><span class="ccard__k mono" data-es="Idiomas">Languages</span><span class="ccard__v">English · Español</span></div>
       </div>
-    </header>
-
-    <div class="plan-set is-active" data-set="res">
-      <article class="plan" data-reveal>
-        <h3 data-i18n="plan.r1.t">Essential</h3>
-        <p class="plan__for" data-i18n="plan.r1.f">One system, once a year</p>
-        <ul>
-          <li data-i18n="plan.r1.1">1 AC or heat pump tune-up per year</li>
-          <li data-i18n="plan.r1.2">1 water heater flush &amp; inspection</li>
-          <li data-i18n="plan.r1.3">Written service report</li>
-        </ul>
-        <a href="#contact" class="btn btn--ghost" data-plan-pick="Residential · Essential" data-i18n="plan.quote">Get a quote</a>
-      </article>
-      <article class="plan plan--featured" data-reveal>
-        <span class="plan__badge" data-i18n="plan.pop">Recommended</span>
-        <h3 data-i18n="plan.r2.t">Comfort Plus</h3>
-        <p class="plan__for" data-i18n="plan.r2.f">Built for the Charleston climate</p>
-        <ul>
-          <li data-i18n="plan.r2.1">2 HVAC visits a year: spring cooling, fall heating</li>
-          <li data-i18n="plan.r2.2">Water heater flush, anode and T&amp;P valve check</li>
-          <li data-i18n="plan.r2.3">Condensate drain treatment each visit</li>
-          <li data-i18n="plan.r2.4">Priority scheduling and filter reminders</li>
-        </ul>
-        <a href="#contact" class="btn btn--primary magnetic" data-plan-pick="Residential · Comfort Plus" data-i18n="plan.quote">Get a quote</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3 data-i18n="plan.r3.t">Landlord &amp; Rental</h3>
-        <p class="plan__for" data-i18n="plan.r3.f">Multiple units, one point of contact</p>
-        <ul>
-          <li data-i18n="plan.r3.1">Scheduled visits across all your units</li>
-          <li data-i18n="plan.r3.2">Turnover inspections between tenants or guests</li>
-          <li data-i18n="plan.r3.3">Service history per address</li>
-        </ul>
-        <a href="#contact" class="btn btn--ghost" data-plan-pick="Residential · Landlord & Rental" data-i18n="plan.quote">Get a quote</a>
-      </article>
     </div>
 
-    <div class="plan-set" data-set="com" hidden>
-      <article class="plan" data-reveal>
-        <h3 data-i18n="plan.c1.t">Storefront</h3>
-        <p class="plan__for" data-i18n="plan.c1.f">Small retail and offices</p>
-        <ul>
-          <li data-i18n="plan.c1.1">Quarterly filter and coil checks</li>
-          <li data-i18n="plan.c1.2">2 full HVAC inspections per year</li>
-          <li data-i18n="plan.c1.3">Water heater service</li>
-        </ul>
-        <a href="#contact" class="btn btn--ghost" data-plan-pick="Commercial · Storefront" data-i18n="plan.quote">Get a quote</a>
-      </article>
-      <article class="plan plan--featured" data-reveal>
-        <span class="plan__badge" data-i18n="plan.pop">Recommended</span>
-        <h3 data-i18n="plan.c2.t">Property Partner</h3>
-        <p class="plan__for" data-i18n="plan.c2.f">Property managers and HOAs</p>
-        <ul>
-          <li data-i18n="plan.c2.1">Custom visit schedule for every building</li>
-          <li data-i18n="plan.c2.2">Rooftop and split-system preventive care</li>
-          <li data-i18n="plan.c2.3">Equipment inventory with photos</li>
-          <li data-i18n="plan.c2.4">Monthly summary for your records</li>
-        </ul>
-        <a href="#contact" class="btn btn--primary magnetic" data-plan-pick="Commercial · Property Partner" data-i18n="plan.quote">Get a quote</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3 data-i18n="plan.c3.t">Custom Scope</h3>
-        <p class="plan__for" data-i18n="plan.c3.f">Unusual equipment or schedules</p>
-        <ul>
-          <li data-i18n="plan.c3.1">Site walk-through and equipment survey</li>
-          <li data-i18n="plan.c3.2">Maintenance plan written for your site</li>
-          <li data-i18n="plan.c3.3">Coordination with licensed partners when needed</li>
-        </ul>
-        <a href="#contact" class="btn btn--ghost" data-plan-pick="Commercial · Custom Scope" data-i18n="plan.quote">Get a quote</a>
-      </article>
-    </div>
-    <p class="fineprint fineprint--center" data-i18n="plan.note">Pricing depends on the number of systems and their size. Every quote is free and written.</p>
+    <form class="wizard" id="wizard" novalidate data-reveal>
+      <ol class="wizard__steps" aria-hidden="true">
+        <li class="is-active"><span>1</span><em data-es="Servicio">Service</em></li>
+        <li><span>2</span><em data-es="Horario">Time</em></li>
+        <li><span>3</span><em data-es="Datos">Details</em></li>
+      </ol>
+
+      <fieldset class="wz is-active" data-wz="0">
+        <legend data-es="¿Qué necesitas?">What do you need?</legend>
+        <div class="svc-pick">
+          <label><input type="radio" name="service" value="AC / heat pump tune-up" checked><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M6 10l20 12M26 10 6 22"/></svg><b data-es="Mantenimiento de AC">AC tune-up</b></span></label>
+          <label><input type="radio" name="service" value="AC not cooling / repair diagnosis"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v14"/><circle cx="16" cy="25" r="1.5"/><circle cx="16" cy="16" r="13"/></svg><b data-es="El AC no enfría">AC not cooling</b></span></label>
+          <label><input type="radio" name="service" value="Water heater service"><span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="5"/><path d="M13 20c0-2 3-3 3-6 0 3 3 4 3 6a3 3 0 0 1-6 0Z"/></svg><b data-es="Calentador de agua">Water heater</b></span></label>
+          <label><input type="radio" name="service" value="Harbor Club membership"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7L16 3Z"/></svg><b data-es="Harbor Club">Harbor Club</b></span></label>
+          <label><input type="radio" name="service" value="Commercial / property maintenance"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V8l11-4 11 4v20M11 13h3M18 13h3M11 19h3M18 19h3"/></svg><b data-es="Comercial">Commercial</b></span></label>
+          <label><input type="radio" name="service" value="Other"><span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="24" cy="16" r="2"/></svg><b data-es="Otro">Other</b></span></label>
+        </div>
+        <label class="switch switch--urgent"><input type="checkbox" id="wzUrgent"><span data-es="Es urgente (sin aire, fuga de agua)">It's urgent (no cooling, water leak)</span></label>
+        <div class="wz__nav"><span></span><button type="button" class="btn btn--primary" data-next data-es="Continuar">Continue</button></div>
+      </fieldset>
+
+      <fieldset class="wz" data-wz="1">
+        <legend data-es="Elige un día y una ventana">Pick a day and a window</legend>
+        <div class="days" id="wzDays" role="radiogroup" aria-label="Day"></div>
+        <div class="windows" role="radiogroup" aria-label="Time window">
+          <label><input type="radio" name="window" value="8–11 AM" checked><span><b data-es="Mañana">Morning</b><i class="mono">8–11 AM</i></span></label>
+          <label><input type="radio" name="window" value="11 AM–2 PM"><span><b data-es="Mediodía">Midday</b><i class="mono">11–2 PM</i></span></label>
+          <label><input type="radio" name="window" value="2–5 PM"><span><b data-es="Tarde">Afternoon</b><i class="mono">2–5 PM</i></span></label>
+        </div>
+        <p class="wz__hint" data-es="Es una ventana preferida. La confirmamos contigo.">This is a preferred window. We confirm it with you.</p>
+        <div class="wz__nav"><button type="button" class="btn btn--ghost" data-prev data-es="Atrás">Back</button><button type="button" class="btn btn--primary" data-next data-es="Continuar">Continue</button></div>
+      </fieldset>
+
+      <fieldset class="wz" data-wz="2">
+        <legend data-es="Tus datos">Your details</legend>
+        <div class="form__row">
+          <div class="field"><input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="f-name" data-es="Nombre completo">Full name</label></div>
+          <div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="f-phone" data-es="Teléfono">Phone</label></div>
+        </div>
+        <div class="form__row">
+          <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email" data-es="Correo electrónico">Email</label></div>
+          <div class="field"><input id="f-zip" name="zip" type="text" inputmode="numeric" placeholder=" " maxlength="5"><label for="f-zip" data-es="Código postal">ZIP code</label></div>
+        </div>
+        <div class="field"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg" data-es="Cuéntanos del equipo o el problema">Tell us about the equipment or issue</label></div>
+        <p class="form__err" id="formErr" role="alert" hidden></p>
+        <div class="wz__nav"><button type="button" class="btn btn--ghost" data-prev data-es="Atrás">Back</button><button type="submit" class="btn btn--primary magnetic" data-es="Preparar solicitud">Prepare request</button></div>
+      </fieldset>
+
+      <div class="form__done" id="formDone" hidden>
+        <div class="form__check"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></div>
+        <h3 data-es="Tu solicitud está lista">Your request is ready</h3>
+        <p data-es="Envíala desde tu app de correo, o cópiala y envíala a info@blueharborsolutions.com.">Send it from your email app, or copy it and email it to info@blueharborsolutions.com.</p>
+        <pre class="form__summary" id="formSummary"></pre>
+        <div class="form__doneActions">
+          <a class="btn btn--primary" id="mailtoLink" href="mailto:info@blueharborsolutions.com" data-es="Abrir en mi correo">Open in email app</a>
+          <button type="button" class="btn btn--ghost" id="copySummary" data-es="Copiar">Copy request</button>
+          <button type="button" class="btn btn--ghost" id="formReset" data-es="Nueva solicitud">New request</button>
+        </div>
+      </div>
+    </form>
   </div>
 </section>
 
-<!-- ============ ABOUT ============ -->
+<!-- ============ ABOUT + BRANDS ============ -->
 <section class="section about" id="about">
   <div class="wrap about__grid">
     <div class="about__visual" data-reveal>
-      <div class="about__img about__img--a"><img src="assets/img/technician-electrical.jpg" alt="Technician testing an electrical connection" loading="lazy"></div>
-      <div class="about__img about__img--b"><img src="assets/img/tools-wall.jpg" alt="Organized wall of hand tools" loading="lazy"></div>
-      <div class="about__chip">
-        <img src="assets/logo-mark.svg" alt="" width="36" height="36">
-        <span><strong>50 / 50</strong><br><span data-i18n="about.chip">Co-owned by its founders</span></span>
-      </div>
+      <div class="about__img about__img--a"><img src="assets/img/tools-wall.jpg" alt="Organized wall of hand tools" loading="lazy"></div>
+      <div class="about__img about__img--b"><img src="assets/img/living-room-comfort.jpg" alt="Bright living room with a dog resting on the floor" loading="lazy"></div>
     </div>
-
     <div class="about__copy">
-      <p class="eyebrow" data-reveal data-i18n="about.eyebrow">About Blue Harbor</p>
-      <h2 class="section__title" data-reveal data-i18n="about.title">Founded in Charleston by a technician, built to grow with its licenses.</h2>
-      <p data-reveal data-i18n="about.p1">Blue Harbor Comfort Solutions was founded by José Joaquín Hernández, a maintenance technician with solid refrigeration experience, together with a business partner as equal co-owners. The idea is simple: start with the maintenance work we know best, do it exceptionally well, and expand services as each new license is earned.</p>
-      <p data-reveal data-i18n="about.p2">That means we will always tell you clearly what we can do today and what requires a licensed contractor. No shortcuts, no guesswork.</p>
-
-      <div class="timeline" data-reveal>
-        <h3 class="timeline__title mono" data-i18n="about.path">Credential path</h3>
-        <ol>
-          <li class="tl tl--done">
-            <span class="tl__dot"></span>
-            <div><strong data-i18n="about.c1">EPA Section 608 Certification</strong><span class="tl__state" data-i18n="about.s1">Certified</span></div>
-          </li>
-          <li class="tl tl--progress">
-            <span class="tl__dot"></span>
-            <div><strong data-i18n="about.c2">Residential HVAC program</strong><span class="tl__state" data-i18n="about.s2">In progress</span></div>
-          </li>
-          <li class="tl tl--progress">
-            <span class="tl__dot"></span>
-            <div><strong data-i18n="about.c3">Commercial HVAC program</strong><span class="tl__state" data-i18n="about.s2">In progress</span></div>
-          </li>
-          <li class="tl tl--goal">
-            <span class="tl__dot"></span>
-            <div><strong data-i18n="about.c4">South Carolina mechanical license</strong><span class="tl__state" data-i18n="about.s4">Next goal</span></div>
-          </li>
-        </ol>
+      <p class="eyebrow" data-reveal data-es="Sobre Blue Harbor">About Blue Harbor</p>
+      <h2 class="section__title" data-reveal data-es="Una empresa local, hecha para durar como tus equipos.">A local company, built to last like your equipment.</h2>
+      <p data-reveal data-es="Blue Harbor Comfort Solutions nació en Charleston con una idea simple: hacer el mantenimiento como debe hacerse. Llegar a tiempo, explicar con claridad, dejar todo limpio y por escrito.">Blue Harbor Comfort Solutions was started in Charleston with a simple idea: do maintenance the way it should be done. Show up on time, explain clearly, leave everything clean and in writing.</p>
+      <p data-reveal data-es="Empezamos con el mantenimiento de aire acondicionado, calentadores de agua y propiedades, y vamos a crecer servicio por servicio, sin atajos.">We start with HVAC, water heater and property maintenance, and we'll grow service by service, without shortcuts.</p>
+      <div class="values__grid" data-reveal>
+        <div class="value"><strong data-es="Transparencia">Transparency</strong><span data-es="Precio antes del trabajo, siempre.">Price before work, always.</span></div>
+        <div class="value"><strong data-es="Puntualidad">Punctuality</strong><span data-es="Ventanas de llegada confirmadas.">Confirmed arrival windows.</span></div>
+        <div class="value"><strong data-es="Documentación">Documentation</strong><span data-es="Lecturas y fotos en cada visita.">Readings and photos every visit.</span></div>
+        <div class="value"><strong data-es="Bilingüe">Bilingual</strong><span data-es="Inglés y español.">English and Spanish.</span></div>
       </div>
+    </div>
+  </div>
+  <div class="brands" aria-label="Brands we service">
+    <p class="brands__title mono" data-es="Damos servicio a todas las marcas principales">We service all major brands</p>
+    <div class="brands__track">
+      <span>Carrier</span><span>Trane</span><span>Lennox</span><span>Goodman</span><span>Rheem</span><span>Ruud</span><span>Daikin</span><span>York</span><span>American Standard</span><span>Bryant</span><span>A. O. Smith</span><span>Bradford White</span><span>Rinnai</span><span>Navien</span>
+      <span>Carrier</span><span>Trane</span><span>Lennox</span><span>Goodman</span><span>Rheem</span><span>Ruud</span><span>Daikin</span><span>York</span><span>American Standard</span><span>Bryant</span><span>A. O. Smith</span><span>Bradford White</span><span>Rinnai</span><span>Navien</span>
     </div>
   </div>
 </section>
 
-<!-- ============ VALUES ============ -->
-<section class="section values">
+<!-- ============ SEASONAL GUIDE ============ -->
+<section class="section guide" id="guide">
   <div class="wrap">
-    <div class="values__grid">
-      <div class="value" data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20"/><path d="M24 12v12l8 5"/></svg>
-        <h3 data-i18n="val.1.t">On time, every time</h3>
-        <p data-i18n="val.1.d">We confirm a window, show up inside it and tell you if anything changes.</p>
-      </div>
-      <div class="value" data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M17 16h14M17 24h14M17 32h8"/></svg>
-        <h3 data-i18n="val.2.t">Everything in writing</h3>
-        <p data-i18n="val.2.d">Readings, photos and recommendations in a report you can keep.</p>
-      </div>
-      <div class="value" data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10L24 4Z"/><path d="m17 24 5 5 9-10"/></svg>
-        <h3 data-i18n="val.3.t">Licensed scope only</h3>
-        <p data-i18n="val.3.d">We stay within our credentials and say so plainly when a job needs more.</p>
-      </div>
-      <div class="value" data-reveal>
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M6 38c4-4 8-4 12 0s8 4 12 0 8-4 12 0"/><path d="M24 6v16M17 10l14 8M31 10l-14 8"/></svg>
-        <h3 data-i18n="val.4.t">We speak your language</h3>
-        <p data-i18n="val.4.d">Service in English and Spanish, with the same clear explanations.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICE AREA ============ -->
-<section class="section area" id="area">
-  <div class="wrap area__grid">
-    <div class="area__copy">
-      <p class="eyebrow" data-reveal data-i18n="area.eyebrow">Service area</p>
-      <h2 class="section__title" data-reveal data-i18n="area.title">Based on Daniel Island. Serving the Charleston metro.</h2>
-      <p class="section__lead" data-reveal data-i18n="area.lead">If your property is in or around the Tri-County area, ask us. We are glad to confirm coverage for your address.</p>
-      <ul class="chips" data-reveal>
-        <li>Daniel Island</li><li>Mount Pleasant</li><li>Downtown Charleston</li><li>West Ashley</li><li>James Island</li><li>North Charleston</li><li>Johns Island</li><li>Isle of Palms</li><li>Sullivan's Island</li><li>Summerville</li><li>Goose Creek</li><li>Hanahan</li>
-      </ul>
-    </div>
-    <div class="map" data-reveal aria-label="Stylized map of the Charleston area">
-      <svg viewBox="0 0 400 400" class="map__svg" aria-hidden="true">
-        <defs>
-          <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/>
-            <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <path class="map__water" d="M0 400V250c40 10 70-10 110 0s60 40 100 30 50-40 90-35 70 30 100 20V400Z"/>
-        <path class="map__river" d="M150 0c10 60-20 110 10 160s70 70 60 120"/>
-        <path class="map__river" d="M330 0c-20 50-40 90-80 130s-30 100-30 150"/>
-        <circle cx="236" cy="200" r="110" fill="url(#mapGlow)"/>
-        <circle cx="236" cy="200" r="60" class="map__ring"/>
-        <circle cx="236" cy="200" r="110" class="map__ring map__ring--2"/>
-        <circle cx="236" cy="200" r="160" class="map__ring map__ring--3"/>
-        <g class="map__pins">
-          <g class="pin pin--home" transform="translate(236 200)"><circle r="9"/><circle r="18" class="pulse"/></g>
-          <g class="pin" transform="translate(290 245)"><circle r="5"/></g>
-          <g class="pin" transform="translate(205 262)"><circle r="5"/></g>
-          <g class="pin" transform="translate(150 250)"><circle r="5"/></g>
-          <g class="pin" transform="translate(180 170)"><circle r="5"/></g>
-          <g class="pin" transform="translate(130 120)"><circle r="5"/></g>
-          <g class="pin" transform="translate(345 265)"><circle r="5"/></g>
-          <g class="pin" transform="translate(205 300)"><circle r="5"/></g>
-        </g>
-        <g class="map__labels">
-          <text x="250" y="190">Daniel Island</text>
-          <text x="298" y="240">Mt Pleasant</text>
-          <text x="214" y="258">Downtown</text>
-          <text x="98" y="268">West Ashley</text>
-          <text x="188" y="165">N. Charleston</text>
-          <text x="138" y="115">Summerville</text>
-        </g>
-      </svg>
+    <header class="section__head">
+      <p class="eyebrow" data-reveal data-es="Guía estacional">Seasonal guide</p>
+      <h2 class="section__title" data-reveal data-es="Qué revisar en cada temporada.">What to check every season.</h2>
+    </header>
+    <div class="seasons" data-reveal>
+      <article class="season season--spring">
+        <span class="season__name mono" data-es="Primavera">Spring</span>
+        <h3 data-es="Prepárate para el calor">Get ready for the heat</h3>
+        <ul>
+          <li data-es="Agenda el mantenimiento del AC antes de mayo">Book your AC tune-up before May</li>
+          <li data-es="Limpia el polen del serpentín exterior">Rinse pollen off the outdoor coil</li>
+          <li data-es="Cambia el filtro">Replace the filter</li>
+        </ul>
+      </article>
+      <article class="season season--summer">
+        <span class="season__name mono" data-es="Verano">Summer</span>
+        <h3 data-es="Temporada de trabajo duro">Peak season</h3>
+        <ul>
+          <li data-es="Revisa que el drenaje gotee afuera">Make sure the condensate line drips outside</li>
+          <li data-es="Deja 2 pies libres alrededor de la unidad">Keep 2 feet clear around the unit</li>
+          <li data-es="Prepara la unidad para huracanes">Storm-prep the outdoor unit</li>
+        </ul>
+      </article>
+      <article class="season season--fall">
+        <span class="season__name mono" data-es="Otoño">Fall</span>
+        <h3 data-es="Cambio a calefacción">Switch to heating</h3>
+        <ul>
+          <li data-es="Mantenimiento de calefacción o bomba de calor">Heating or heat pump tune-up</li>
+          <li data-es="Drena el calentador de agua">Flush the water heater</li>
+          <li data-es="Revisa detectores de humo y CO">Test smoke and CO detectors</li>
+        </ul>
+      </article>
+      <article class="season season--winter">
+        <span class="season__name mono" data-es="Invierno">Winter</span>
+        <h3 data-es="Noches frías">Cold snaps</h3>
+        <ul>
+          <li data-es="Aísla tuberías expuestas">Insulate exposed pipes</li>
+          <li data-es="No tapes la unidad exterior de la bomba de calor">Don't cover a heat pump outdoor unit</li>
+          <li data-es="Revisa la temperatura del calentador: 120 °F">Set the water heater to 120°F</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -564,121 +898,31 @@
 <section class="section faq" id="faq">
   <div class="wrap faq__grid">
     <header class="section__head">
-      <p class="eyebrow" data-reveal data-i18n="faq.eyebrow">Questions</p>
-      <h2 class="section__title" data-reveal data-i18n="faq.title">Good to know before we visit.</h2>
+      <p class="eyebrow" data-reveal data-es="Preguntas">Questions</p>
+      <h2 class="section__title" data-reveal data-es="Bueno saberlo antes de la visita.">Good to know before we visit.</h2>
       <div class="faq__img" data-reveal><img src="assets/img/commercial-building.jpg" alt="Modern glass commercial towers" loading="lazy"></div>
     </header>
     <div class="acc" data-reveal>
-      <details class="acc__item" open>
-        <summary data-i18n="faq.1.q">How often should an AC be serviced in Charleston?</summary>
-        <div class="acc__body"><p data-i18n="faq.1.a">Twice a year is ideal: once in spring before the cooling season and once in fall. Our humidity and long summers make dirty coils and clogged condensate drains common.</p></div>
-      </details>
-      <details class="acc__item">
-        <summary data-i18n="faq.2.q">Why flush a water heater?</summary>
-        <div class="acc__body"><p data-i18n="faq.2.a">Sediment settles at the bottom of the tank, which reduces efficiency and can shorten the heater's life. A yearly flush and anode rod check helps prevent leaks and rumbling.</p></div>
-      </details>
-      <details class="acc__item">
-        <summary data-i18n="faq.3.q">Do you install new systems?</summary>
-        <div class="acc__body"><p data-i18n="faq.3.a">Our focus today is maintenance and preventive care. Installations and work that require a South Carolina mechanical license are coordinated with licensed partners while our own licensing is completed.</p></div>
-      </details>
-      <details class="acc__item">
-        <summary data-i18n="faq.4.q">Can you handle refrigerant?</summary>
-        <div class="acc__body"><p data-i18n="faq.4.a">Yes. Our technician holds the EPA Section 608 certification required to handle refrigerants under federal rules.</p></div>
-      </details>
-      <details class="acc__item">
-        <summary data-i18n="faq.5.q">Do you work with property managers?</summary>
-        <div class="acc__body"><p data-i18n="faq.5.a">Yes. We can set up recurring schedules across multiple properties and send a summary for each address.</p></div>
-      </details>
-      <details class="acc__item">
-        <summary data-i18n="faq.6.q">¿Hablan español?</summary>
-        <div class="acc__body"><p data-i18n="faq.6.a">Yes, we serve customers in both English and Spanish.</p></div>
-      </details>
+      <details class="acc__item" open><summary data-es="¿Cada cuánto se debe dar servicio al AC en Charleston?">How often should an AC be serviced in Charleston?</summary><div class="acc__body"><p data-es="Lo ideal es dos veces al año: en primavera antes del calor y en otoño. La humedad y los veranos largos hacen comunes los serpentines sucios y los drenajes tapados.">Twice a year is ideal: in spring before the heat and again in fall. Our humidity and long summers make dirty coils and clogged drains common.</p></div></details>
+      <details class="acc__item"><summary data-es="¿Por qué drenar un calentador de agua?">Why flush a water heater?</summary><div class="acc__body"><p data-es="El sedimento se acumula en el fondo, reduce la eficiencia y acorta la vida del calentador. Un drenado anual y la revisión del ánodo ayudan a prevenir fugas.">Sediment builds up at the bottom, lowers efficiency and shortens the heater's life. A yearly flush and anode check help prevent leaks.</p></div></details>
+      <details class="acc__item"><summary data-es="¿Dan servicio a todas las marcas?">Do you service all brands?</summary><div class="acc__body"><p data-es="Sí. Trabajamos con las marcas principales de aire acondicionado, bombas de calor y calentadores de agua.">Yes. We work on all major brands of air conditioners, heat pumps and water heaters.</p></div></details>
+      <details class="acc__item"><summary data-es="¿Cuánto cuesta un mantenimiento?">How much does a tune-up cost?</summary><div class="acc__body"><p data-es="Depende del número y tipo de equipos. Siempre te damos el precio por escrito antes de empezar, y los miembros del Harbor Club tienen precios preferenciales.">It depends on the number and type of systems. You always get the price in writing before we start, and Harbor Club members get preferred pricing.</p></div></details>
+      <details class="acc__item"><summary data-es="¿Instalan sistemas nuevos?">Do you install new systems?</summary><div class="acc__body"><p data-es="Hoy nos enfocamos en mantenimiento y cuidado preventivo. Para instalaciones te ponemos en contacto con contratistas licenciados de confianza.">Our focus today is maintenance and preventive care. For installations we connect you with trusted licensed contractors.</p></div></details>
+      <details class="acc__item"><summary data-es="¿Trabajan con administradores de propiedades?">Do you work with property managers?</summary><div class="acc__body"><p data-es="Sí. Programamos visitas recurrentes en varias propiedades y enviamos un resumen por dirección.">Yes. We set up recurring schedules across multiple properties and send a summary per address.</p></div></details>
+      <details class="acc__item"><summary>¿Hablan español?</summary><div class="acc__body"><p data-es="¡Sí! Atendemos en inglés y en español.">Yes, we serve customers in both English and Spanish.</p></div></details>
     </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
-<section class="section contact" id="contact">
-  <div class="contact__bg" aria-hidden="true"></div>
-  <div class="wrap contact__grid">
-    <div class="contact__copy">
-      <p class="eyebrow eyebrow--light" data-reveal data-i18n="ct.eyebrow">Request service</p>
-      <h2 class="section__title section__title--light" data-reveal data-i18n="ct.title">Tell us about your property.</h2>
-      <p class="contact__lead" data-reveal data-i18n="ct.lead">Fill in the form and your request is prepared as an email to our team. We reply with a time window and a written quote.</p>
-      <div class="contact__cards" data-reveal>
-        <div class="ccard">
-          <span class="ccard__k mono" data-i18n="ct.email">Email</span>
-          <span class="ccard__v" id="emailText">info@blueharborsolutions.com</span>
-          <button type="button" class="ccard__copy" id="copyEmail" data-i18n="ct.copy">Copy</button>
-        </div>
-        <div class="ccard">
-          <span class="ccard__k mono" data-i18n="ct.web">Website</span>
-          <span class="ccard__v">www.blueharborsolutions.com</span>
-        </div>
-        <div class="ccard">
-          <span class="ccard__k mono" data-i18n="ct.based">Based in</span>
-          <span class="ccard__v">Charleston, SC 29492</span>
-        </div>
-      </div>
+<!-- ============ CAREERS ============ -->
+<section class="careers">
+  <div class="wrap careers__inner" data-reveal>
+    <div>
+      <p class="eyebrow eyebrow--light" data-es="Trabaja con nosotros">Careers</p>
+      <h2 data-es="Estamos creciendo. Únete al equipo.">We're growing. Join the crew.</h2>
+      <p data-es="Buscamos técnicos y ayudantes que se enorgullezcan de un trabajo bien hecho. Envíanos tu información.">We're looking for technicians and helpers who take pride in good work. Send us your information.</p>
     </div>
-
-    <form class="form" id="contactForm" novalidate data-reveal>
-      <div class="form__row">
-        <div class="field">
-          <input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required>
-          <label for="f-name" data-i18n="ct.f.name">Full name</label>
-        </div>
-        <div class="field">
-          <input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required>
-          <label for="f-phone" data-i18n="ct.f.phone">Phone</label>
-        </div>
-      </div>
-      <div class="field">
-        <input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required>
-        <label for="f-email" data-i18n="ct.f.email">Email</label>
-      </div>
-      <div class="form__row">
-        <div class="field field--select">
-          <select id="f-type" name="type" required>
-            <option value="Residential" data-i18n="plan.res">Residential</option>
-            <option value="Commercial" data-i18n="plan.com">Commercial</option>
-          </select>
-          <label for="f-type" class="is-fixed" data-i18n="ct.f.type">Property type</label>
-        </div>
-        <div class="field">
-          <input id="f-zip" name="zip" type="text" inputmode="numeric" placeholder=" " maxlength="5" pattern="[0-9]{5}">
-          <label for="f-zip" data-i18n="ct.f.zip">ZIP code</label>
-        </div>
-      </div>
-      <fieldset class="pick">
-        <legend data-i18n="ct.f.need">What do you need?</legend>
-        <label class="pick__opt"><input type="checkbox" name="need" value="AC / Heat pump maintenance" id="n-ac"><span data-i18n="ct.n1">AC / heat pump</span></label>
-        <label class="pick__opt"><input type="checkbox" name="need" value="Water heater service" id="n-wh"><span data-i18n="ct.n2">Water heater</span></label>
-        <label class="pick__opt"><input type="checkbox" name="need" value="Maintenance plan" id="n-plan"><span data-i18n="ct.n3">Maintenance plan</span></label>
-        <label class="pick__opt"><input type="checkbox" name="need" value="Property maintenance" id="n-prop"><span data-i18n="ct.n4">Property maintenance</span></label>
-      </fieldset>
-      <div class="field">
-        <textarea id="f-msg" name="message" rows="4" placeholder=" "></textarea>
-        <label for="f-msg" data-i18n="ct.f.msg">Tell us about the equipment or issue</label>
-      </div>
-      <button type="submit" class="btn btn--primary btn--lg btn--block magnetic" id="submitBtn">
-        <span data-i18n="ct.f.send">Prepare my request</span>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12 20 4l-6 16-3-7-7-1Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      </button>
-      <p class="form__err" id="formErr" role="alert" hidden></p>
-
-      <div class="form__done" id="formDone" hidden>
-        <div class="form__check"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></div>
-        <h3 data-i18n="ct.done.t">Your request is ready</h3>
-        <p data-i18n="ct.done.d">Send it from your email app, or copy it and email it to info@blueharborsolutions.com.</p>
-        <pre class="form__summary" id="formSummary"></pre>
-        <div class="form__doneActions">
-          <a class="btn btn--primary" id="mailtoLink" href="mailto:info@blueharborsolutions.com" data-i18n="ct.done.open">Open in email app</a>
-          <button type="button" class="btn btn--ghost" id="copySummary" data-i18n="ct.done.copy">Copy request</button>
-          <button type="button" class="btn btn--ghost" id="formReset" data-i18n="ct.done.new">New request</button>
-        </div>
-      </div>
-    </form>
+    <a href="mailto:info@blueharborsolutions.com?subject=Careers" class="btn btn--glass btn--lg" data-es="Enviar mi información">Send my info</a>
   </div>
 </section>
 
@@ -688,46 +932,50 @@
 <footer class="footer">
   <div class="wrap footer__grid">
     <div class="footer__brand">
-      <a href="#top" class="brand brand--light">
-        <img src="assets/logo-mark.svg" alt="" width="44" height="44">
-        <span class="brand__text"><span class="brand__name">Blue Harbor</span><span class="brand__sub">Comfort Solutions</span></span>
-      </a>
-      <p data-i18n="ft.tag">Residential and commercial property maintenance, preventive maintenance, HVAC and water heating system maintenance in Charleston, SC.</p>
+      <a href="#top" class="brand brand--light"><img src="assets/logo-mark.svg" alt="" width="44" height="44"><span class="brand__text"><span class="brand__name">Blue Harbor</span><span class="brand__sub">Comfort Solutions</span></span></a>
+      <p data-es="Mantenimiento de propiedades residenciales y comerciales, mantenimiento preventivo, y mantenimiento de sistemas HVAC y de calentamiento de agua en Charleston, SC.">Residential and commercial property maintenance, preventive maintenance, and HVAC and water heating system maintenance in Charleston, SC.</p>
     </div>
     <div class="footer__col">
-      <h4 data-i18n="ft.svc">Services</h4>
-      <a href="#services" data-i18n="svc.1.t">AC &amp; Heat Pump Maintenance</a>
-      <a href="#services" data-i18n="svc.2.t">Water Heater Service</a>
-      <a href="#plans" data-i18n="nav.plans">Maintenance Plans</a>
-      <a href="#services" data-i18n="svc.5.t">Commercial Property Maintenance</a>
+      <h4 data-es="Servicios">Services</h4>
+      <a href="#services" data-es="Mantenimiento de AC">AC maintenance</a>
+      <a href="#services" data-es="Calentadores de agua">Water heaters</a>
+      <a href="#club">Harbor Club</a>
+      <a href="#services" data-es="Comercial">Commercial</a>
     </div>
     <div class="footer__col">
-      <h4 data-i18n="ft.co">Company</h4>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#area" data-i18n="nav.area">Service Area</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="#contact" data-i18n="nav.cta">Request Service</a>
+      <h4 data-es="Recursos">Resources</h4>
+      <a href="#inside" data-es="Tu AC por dentro">Inside your AC</a>
+      <a href="#inside-wh" data-es="Tu calentador por dentro">Inside your water heater</a>
+      <a href="#tools" data-es="Herramientas">Homeowner tools</a>
+      <a href="#guide" data-es="Guía estacional">Seasonal guide</a>
     </div>
     <div class="footer__col">
-      <h4 data-i18n="ft.ct">Contact</h4>
+      <h4 data-es="Contacto">Contact</h4>
       <span>info@blueharborsolutions.com</span>
       <span>Charleston, SC 29492</span>
-      <span data-i18n="ft.lang">English · Español</span>
+      <a href="#book" data-es="Agendar servicio">Schedule service</a>
     </div>
   </div>
   <div class="wrap footer__legal">
-    <p>© <span id="year">2026</span> Blue Harbor Comfort Solutions. <span data-i18n="ft.rights">All rights reserved.</span></p>
-    <p class="footer__lic" data-i18n="ft.lic">Services are provided subject to applicable South Carolina licensing requirements. Work requiring a licensed mechanical contractor is performed by or coordinated with appropriately licensed professionals.</p>
-    <p class="footer__credit" data-i18n="ft.photos">Photography: Pexels and Unsplash contributors.</p>
+    <p>© <span id="year">2026</span> Blue Harbor Comfort Solutions. <span data-es="Todos los derechos reservados.">All rights reserved.</span></p>
+    <p class="footer__lic" data-es="Los servicios se prestan sujetos a los requisitos de licencia aplicables en Carolina del Sur. Las marcas mencionadas pertenecen a sus respectivos dueños; no implican afiliación.">Services are provided subject to applicable South Carolina licensing requirements. Brand names belong to their respective owners and do not imply affiliation.</p>
+    <p class="footer__credit" data-es="Fotografía: colaboradores de Pexels y Unsplash. Gráficos 3D con Three.js.">Photography: Pexels and Unsplash contributors. 3D graphics built with Three.js.</p>
   </div>
 </footer>
+
+<!-- mobile sticky action bar -->
+<div class="actionbar" id="actionbar">
+  <a href="#tools" class="actionbar__btn" data-es="Herramientas">Tools</a>
+  <a href="#book" class="btn btn--primary actionbar__cta" data-es="Agendar servicio">Schedule service</a>
+</div>
 
 <a href="#top" class="to-top" id="toTop" aria-label="Back to top">
   <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="to-top__track"/><circle cx="24" cy="24" r="21" class="to-top__ring" id="toTopRing"/><path d="M24 31V17M17 23l7-7 7 7" class="to-top__arrow"/></svg>
 </a>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="assets/vendor/three.min.js"></script>
+<script src="scene3d.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

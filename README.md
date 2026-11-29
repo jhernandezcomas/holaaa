@@ -1,13 +1,13 @@
 # Blue Harbor Comfort Solutions — website
 
-Static site for **Blue Harbor Comfort Solutions** (Charleston, SC): HVAC maintenance, water heater service and preventive property maintenance.
+Bilingual (EN/ES) static site for **Blue Harbor Comfort Solutions** (Charleston, SC).
 
-- `index.html` — page markup (English, with a built-in EN/ES toggle)
+- `index.html` — page markup; Spanish text lives inline in `data-es` attributes
 - `styles.css` — design tokens, layout and animations
-- `main.js` — interactions: preloader, scroll reveals, thermostat demo, system check quiz, plan toggle, contact form, Spanish translations
-- `assets/logo-mark.svg` — logo mark (replace with the final brand file when available)
-- `assets/img/` — photography from Pexels and Unsplash (free licenses for commercial use)
+- `main.js` — interactions: thermostat, tools (system check, repair-or-replace, filter schedule, water heater age, savings, ZIP coverage), tune-up checklist, Harbor Club toggle, booking wizard, language switch
+- `scene3d.js` — scroll-driven 3D explainers (outdoor AC unit and tank water heater) built with Three.js
+- `assets/vendor/three.min.js` — Three.js r149 (MIT, see `THREE-LICENSE.txt`)
+- `assets/img/` — photography from Pexels and Unsplash (free licenses)
+- `blue-harbor-website.html` — self-contained single-file build for quick previewing
 
-No build step. Open `index.html` or serve the folder with any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages) and point `www.blueharborsolutions.com` to it.
-
-The contact form prepares an email to `info@blueharborsolutions.com`; to receive submissions directly, connect a form service such as Formspree or Netlify Forms.
+No build step: serve the folder with any static host and point `www.blueharborsolutions.com` to it. The booking form prepares an email to `info@blueharborsolutions.com`; connect a form service (Formspree, Netlify Forms) to receive requests directly.
