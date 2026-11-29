@@ -42,14 +42,13 @@
     if (loadedOnce) return; loadedOnce = true;
     $("#preloader").classList.add("is-done");
     doc.classList.add("is-loaded"); document.body.classList.add("is-loaded");
-    startHeroThermo(); revealInView();
+    revealInView();
   }
   if (reduce) finishLoad();
   else { window.addEventListener("load", () => setTimeout(finishLoad, 700)); setTimeout(finishLoad, 2600); }
 
   /* ---------------- scroll-linked chrome ---------------- */
   const header = $("#header"), progress = $("#scrollProgress"), toTop = $("#toTop"), ring = $("#toTopRing");
-  const bandImg = $(".band__bg img"), band = $(".band"), stepsPath = $("#stepsPath"), steps = $("#steps");
   const actionbar = $("#actionbar"), menu = $("#mobileMenu");
   let lastY = window.scrollY, ticking = false;
   function onScroll() {
@@ -64,15 +63,6 @@
     const bookR = $("#book").getBoundingClientRect();
     actionbar.classList.toggle("is-on", y > 600 && !(bookR.top < innerHeight && bookR.bottom > 0));
     lastY = y;
-    if (!reduce && band) {
-      const r = band.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < innerHeight) bandImg.style.setProperty("--py", `${((r.top + r.height / 2 - innerHeight / 2) / innerHeight) * -80}px`);
-    }
-    if (steps) {
-      const r = steps.getBoundingClientRect();
-      const t = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .3)));
-      stepsPath.style.setProperty("--dash", String(1000 - 1000 * t));
-    }
     ticking = false;
   }
   window.addEventListener("scroll", () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
@@ -82,7 +72,7 @@
   const secObs = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["services", "inside", "club", "tools", "faq"].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
+  ["services", "club", "tools", "faq"].forEach(id => { const s = document.getElementById(id); if (s) secObs.observe(s); });
 
   /* ---------------- mobile menu ---------------- */
   const burger = $("#burger");
@@ -112,61 +102,13 @@
   }), { threshold: .6 });
   $$(".count").forEach(el => countObs.observe(el));
 
-  /* ---------------- hero readout ---------------- */
-  const ticks = $("#thermoTicks");
   const ns = "http://www.w3.org/2000/svg";
-  if (ticks) for (let i = 0; i <= 30; i++) {
-    const a = (i / 30) * 270 * Math.PI / 180, l = document.createElementNS(ns, "line"), r1 = 66, r2 = i % 5 === 0 ? 58 : 62;
-    l.setAttribute("x1", String(100 + r1 * Math.cos(a))); l.setAttribute("y1", String(100 + r1 * Math.sin(a)));
-    l.setAttribute("x2", String(100 + r2 * Math.cos(a))); l.setAttribute("y2", String(100 + r2 * Math.sin(a)));
-    ticks.appendChild(l);
-  }
-  function startHeroThermo() {
-    const tEl = $("#thermoTemp"), dEl = $("#thermoDelta"), hEl = $("#thermoHum"), arc = $("#thermoArc");
-    const from = 78, to = 72, dur = reduce ? 1 : 3200, t0 = performance.now() + (reduce ? 0 : 900);
-    const setArc = temp => { arc.style.strokeDasharray = `${386 * Math.max(0, Math.min(1, (temp - 60) / 30))} 516`; };
-    setArc(from);
-    const step = now => {
-      const k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);
-      tEl.textContent = String(Math.round(from - (from - to) * e)); dEl.textContent = String(Math.round(19 * e)); hEl.textContent = String(Math.round(68 - 18 * e));
-      setArc(from - (from - to) * e); if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  /* ---------------- hero particles ---------------- */
-  const cv = $("#heroParticles");
-  if (cv && !reduce) {
-    const ctx = cv.getContext("2d"); let w, h, parts = [], running = true; const dpr = Math.min(2, devicePixelRatio || 1);
-    const resize = () => {
-      w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      parts = Array.from({ length: Math.round(Math.min(70, w / 22)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + .4, vx: Math.random() * .35 + .08, vy: -(Math.random() * .25 + .05), a: Math.random() * .5 + .15, warm: Math.random() < .18, ph: Math.random() * 6.28 }));
-    };
-    resize(); window.addEventListener("resize", resize);
-    new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(draw); }).observe($("#hero"));
-    function draw(t) {
-      if (!running) return; ctx.clearRect(0, 0, w, h);
-      for (const p of parts) {
-        p.x += p.vx; p.y += p.vy + Math.sin(t / 1400 + p.ph) * .12; if (p.x > w + 10) p.x = -10; if (p.y < -10) p.y = h + 10;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = p.warm ? `rgba(242,178,122,${p.a})` : `rgba(191,239,255,${p.a})`; ctx.fill();
-      }
-      requestAnimationFrame(draw);
-    }
-    requestAnimationFrame(draw);
-  }
 
   /* ---------------- pointer effects ---------------- */
   if (finePointer && !reduce) {
-    const heroImg = $(".hero__img"), thermo = $(".thermo");
-    $("#hero").addEventListener("pointermove", e => {
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      heroImg.style.translate = `${x * -18}px ${y * -12}px`; thermo.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${y * -10}deg)`;
-    });
-    $("#hero").addEventListener("pointerleave", () => { heroImg.style.translate = ""; thermo.style.transform = ""; });
-    const glow = $("#cursorGlow"); let gx = 0, gy = 0, cx = 0, cy = 0;
-    window.addEventListener("pointermove", e => { gx = e.clientX; gy = e.clientY; glow.classList.add("is-on"); }, { passive: true });
-    document.addEventListener("pointerleave", () => glow.classList.remove("is-on"));
-    const loop = () => { cx += (gx - cx) * .12; cy += (gy - cy) * .12; glow.style.transform = `translate(${cx}px, ${cy}px)`; requestAnimationFrame(loop); }; loop();
+    const heroImg = $(".hero__img");
+    $("#hero").addEventListener("pointermove", e => { heroImg.style.translate = `${(e.clientX / innerWidth - .5) * -18}px ${(e.clientY / innerHeight - .5) * -12}px`; });
+    $("#hero").addEventListener("pointerleave", () => { heroImg.style.translate = ""; });
     $$(".tilt").forEach(card => {
       card.addEventListener("pointermove", e => {
         const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -180,84 +122,6 @@
       b.addEventListener("pointerleave", () => { b.style.setProperty("--bx", "0px"); b.style.setProperty("--by", "0px"); });
     });
   }
-
-  /* ---------------- interactive thermostat ---------------- */
-  (() => {
-    const box = $("#tstat"); if (!box) return;
-    const ringEl = $("#tstatRing"), arc = $("#tstatArc"), knob = $("#tstatKnob"), setEl = $("#tstatSet"), indoorEl = $("#tstatIndoor");
-    const pctEl = $("#tstatPct"), barEl = $("#tstatBar"), noteEl = $("#tstatNote"), modeLbl = $("#tstatModeLbl"), tickG = $("#tstatTicks");
-    const MIN = 60, MAX = 85, SWEEP = 270, R = 128, C = 2 * Math.PI * R, ARC = C * .75;
-    let set = 74, mode = "cool", indoor = 77;
-    for (let i = 0; i <= 25; i++) {
-      const a = (i / 25) * SWEEP * Math.PI / 180, l = document.createElementNS(ns, "line"), r1 = 108, r2 = i % 5 === 0 ? 96 : 101;
-      l.setAttribute("x1", String(150 + r1 * Math.cos(a))); l.setAttribute("y1", String(150 + r1 * Math.sin(a)));
-      l.setAttribute("x2", String(150 + r2 * Math.cos(a))); l.setAttribute("y2", String(150 + r2 * Math.sin(a)));
-      tickG.appendChild(l);
-    }
-    function render() {
-      const f = (set - MIN) / (MAX - MIN), a = f * SWEEP * Math.PI / 180;
-      arc.style.strokeDasharray = `${ARC * f} ${C}`;
-      knob.setAttribute("cx", String(150 + R * Math.cos(a))); knob.setAttribute("cy", String(150 + R * Math.sin(a)));
-      setEl.textContent = mode === "off" ? "--" : String(set);
-      ringEl.setAttribute("aria-valuenow", String(set));
-      modeLbl.textContent = { cool: L("COOL", "FRÍO"), heat: L("HEAT", "CALOR"), auto: "AUTO", off: L("OFF", "APAGADO") }[mode];
-      box.dataset.mode = mode;
-      // estimate: ~3% per °F over a full day vs 72°F (DOE: ~1% per °F per 8 h)
-      let pct = 0;
-      if (mode === "cool") pct = (72 - set) * 3;
-      else if (mode === "heat") pct = (set - 68) * 3;
-      else if (mode === "auto") pct = Math.max(0, (72 - set) * 3);
-      else pct = -100;
-      pct = Math.max(-100, Math.min(60, pct));
-      pctEl.textContent = (pct > 0 ? "+" : "") + pct + "%";
-      barEl.style.width = `${Math.max(2, Math.min(100, 50 + pct * .8))}%`;
-      let note;
-      if (mode === "off") note = L("System off. Fine for mild days, but keep humidity in check in summer.", "Sistema apagado. Bien para días templados, pero cuida la humedad en verano.");
-      else if (mode === "heat") note = set <= 68 ? L("Efficient heating setting. Layer up and save.", "Calefacción eficiente. Abrígate y ahorra.") : L("Each degree above 68°F adds roughly 3% to heating use.", "Cada grado sobre 68 °F agrega cerca de 3% al consumo de calefacción.");
-      else if (set >= 78) note = L("Great summer setting. You could use about " + Math.abs(pct) + "% less energy than at 72°F.", "Excelente ajuste de verano. Podrías usar cerca de " + Math.abs(pct) + "% menos energía que a 72 °F.");
-      else if (set >= 74) note = L("Balanced comfort. Try 78°F when you're away.", "Confort equilibrado. Prueba 78 °F cuando no estés.");
-      else note = L("Cooling hard. Each degree below 72°F adds about 3% to cooling use.", "Enfriando fuerte. Cada grado bajo 72 °F agrega cerca de 3% al consumo.");
-      noteEl.textContent = note;
-    }
-    function setTemp(v) { set = Math.max(MIN, Math.min(MAX, Math.round(v))); render(); }
-    function fromPointer(e) {
-      const r = ringEl.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
-      let deg = Math.atan2(y, x) * 180 / Math.PI - 135; // svg rotated 135deg
-      deg = ((deg % 360) + 360) % 360;
-      if (deg > SWEEP) deg = deg > SWEEP + 45 ? 0 : SWEEP;
-      setTemp(MIN + (deg / SWEEP) * (MAX - MIN));
-    }
-    let dragging = false;
-    ringEl.addEventListener("pointerdown", e => { if (mode === "off") return; dragging = true; ringEl.setPointerCapture(e.pointerId); fromPointer(e); });
-    ringEl.addEventListener("pointermove", e => { if (dragging) fromPointer(e); });
-    ringEl.addEventListener("pointerup", () => { dragging = false; });
-    ringEl.addEventListener("wheel", e => { if (mode === "off") return; e.preventDefault(); setTemp(set + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
-    ringEl.addEventListener("keydown", e => { if (["ArrowUp", "ArrowRight"].includes(e.key)) { setTemp(set + 1); e.preventDefault(); } if (["ArrowDown", "ArrowLeft"].includes(e.key)) { setTemp(set - 1); e.preventDefault(); } });
-    $("#tUp").addEventListener("click", () => mode !== "off" && setTemp(set + 1));
-    $("#tDown").addEventListener("click", () => mode !== "off" && setTemp(set - 1));
-    $$(".tmode").forEach(b => b.addEventListener("click", () => {
-      mode = b.dataset.mode; $$(".tmode").forEach(x => x.classList.toggle("is-active", x === b));
-      if (mode === "heat" && set > 72) setTemp(68); else if (mode === "cool" && set < 70) setTemp(76); else render();
-    }));
-    // indoor temp drifts toward the setting
-    setInterval(() => {
-      if (mode === "off" || document.hidden) return;
-      if (indoor !== set) { indoor += indoor < set ? 1 : -1; indoorEl.textContent = String(indoor); }
-    }, 2200);
-    onLang(render); render();
-  })();
-
-  /* ---------------- tune-up checklist ---------------- */
-  (() => {
-    const boxes = $$("#tuneList input"), cnt = $("#tuneCount");
-    $("#tuneTotal").textContent = String(boxes.length);
-    const upd = () => { cnt.textContent = String(boxes.filter(b => b.checked).length); };
-    boxes.forEach(b => b.addEventListener("change", upd));
-    $("#tuneAll").addEventListener("click", () => {
-      const all = boxes.every(b => b.checked);
-      boxes.forEach((b, i) => setTimeout(() => { b.checked = !all; upd(); }, reduce ? 0 : i * 45));
-    });
-  })();
 
   /* ---------------- tabs ---------------- */
   $$(".tab").forEach(t => t.addEventListener("click", () => {
@@ -312,11 +176,11 @@
 
   /* filter schedule */
   (() => {
-    let pets = 0; const type = $("#flType"), allergy = $("#flAllergy"), build = $("#flBuild"), date = $("#flDate");
+    let pets = 0; const type = $("#flType"), allergy = $("#flAllergy"), date = $("#flDate");
     const d0 = new Date(); d0.setDate(d0.getDate() - 40); date.value = d0.toISOString().slice(0, 10);
     const upd = () => {
       let days = +type.value;
-      days *= Math.pow(.75, Math.min(pets, 3)); if (allergy.checked) days *= .7; if (build.checked) days *= .5;
+      days *= Math.pow(.75, Math.min(pets, 3)); if (allergy.checked) days *= .7;
       days = Math.max(20, Math.round(days / 5) * 5);
       $("#flDays").textContent = String(days); $("#flPets").textContent = String(pets);
       const last = date.value ? new Date(date.value + "T12:00:00") : new Date();
@@ -328,7 +192,7 @@
       $("#flNext").textContent = left < 0 ? L(`Overdue by ${-left} days. Change it now.`, `Vencido hace ${-left} días. Cámbialo ya.`) : L(`Next change: ${ds} (${left} days left).`, `Próximo cambio: ${ds} (faltan ${left} días).`);
     };
     $$(".stepper button").forEach(b => b.addEventListener("click", () => { pets = Math.max(0, Math.min(6, pets + +b.dataset.step)); upd(); }));
-    [type, allergy, build, date].forEach(i => i.addEventListener("change", upd)); onLang(upd); upd();
+    [type, allergy, date].forEach(i => i.addEventListener("change", upd)); onLang(upd); upd();
   })();
 
   /* water heater age */
@@ -442,7 +306,7 @@
     $$("[data-next]", form).forEach(b => b.addEventListener("click", () => show(Math.min(2, cur + 1))));
     $$("[data-prev]", form).forEach(b => b.addEventListener("click", () => show(Math.max(0, cur - 1))));
     $$("[data-plan-pick]").forEach(a => a.addEventListener("click", () => { pickedPlan = a.dataset.planPick; form.querySelector('input[value="Harbor Club membership"]').checked = !pickedPlan.startsWith("Commercial"); if (pickedPlan.startsWith("Commercial")) form.querySelector('input[value="Commercial / property maintenance"]').checked = true; show(0); }));
-    $$("[data-offer]").forEach(a => a.addEventListener("click", () => { extra = a.dataset.offer; show(0); }));
+    $$("[data-svc]").forEach(a => a.addEventListener("click", () => { const r = form.querySelector(`input[name="service"][value="${a.dataset.svc}"]`); if (r) r.checked = true; show(0); }));
     form.addEventListener("submit", e => {
       e.preventDefault();
       const name = $("#f-name"), phone = $("#f-phone"), email = $("#f-email"), bad = [];
@@ -471,6 +335,94 @@
     $("#copySummary").addEventListener("click", () => copyText($("#formSummary").textContent, $("#formSummary")));
     $("#formReset").addEventListener("click", () => { form.reset(); pickedPlan = ""; extra = ""; buildDays(); done.hidden = true; show(0); });
     $("#f-zip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5); });
+  })();
+
+  /* ---------------- live local weather ---------------- */
+  (() => {
+    const box = $("#wx"); if (!box) return;
+    const FALLBACK = { lat: 32.8656, lon: -79.9068, city: "Charleston", region: "SC", country: "US", approx: true, fallback: true };
+    const CODES = {
+      0: ["Clear", "Despejado", "sun"], 1: ["Mostly clear", "Mayormente despejado", "sun"], 2: ["Partly cloudy", "Parcialmente nublado", "cloudsun"], 3: ["Overcast", "Nublado", "cloud"],
+      45: ["Fog", "Niebla", "fog"], 48: ["Fog", "Niebla", "fog"], 51: ["Drizzle", "Llovizna", "rain"], 53: ["Drizzle", "Llovizna", "rain"], 55: ["Drizzle", "Llovizna", "rain"],
+      61: ["Light rain", "Lluvia ligera", "rain"], 63: ["Rain", "Lluvia", "rain"], 65: ["Heavy rain", "Lluvia fuerte", "rain"], 66: ["Freezing rain", "Lluvia helada", "rain"], 67: ["Freezing rain", "Lluvia helada", "rain"],
+      71: ["Light snow", "Nieve ligera", "snow"], 73: ["Snow", "Nieve", "snow"], 75: ["Heavy snow", "Nieve fuerte", "snow"], 77: ["Snow grains", "Granizo fino", "snow"],
+      80: ["Showers", "Chubascos", "rain"], 81: ["Showers", "Chubascos", "rain"], 82: ["Heavy showers", "Chubascos fuertes", "rain"], 85: ["Snow showers", "Nevadas", "snow"], 86: ["Snow showers", "Nevadas", "snow"],
+      95: ["Thunderstorm", "Tormenta", "storm"], 96: ["Thunderstorm", "Tormenta", "storm"], 99: ["Thunderstorm", "Tormenta", "storm"]
+    };
+    const ICONS = {
+      sun: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="9"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></svg>',
+      moon: '<svg viewBox="0 0 48 48"><path d="M33 30A13 13 0 0 1 20 13a13 13 0 1 0 13 17Z"/></svg>',
+      cloudsun: '<svg viewBox="0 0 48 48"><circle cx="18" cy="17" r="7"/><path d="M18 4v3M6 17H3M9.5 8.5l2 2M26.5 8.5l-2 2"/><path d="M15 38h20a7 7 0 0 0 0-14 10 10 0 0 0-19 3 5.5 5.5 0 0 0-1 11Z"/></svg>',
+      cloud: '<svg viewBox="0 0 48 48"><path d="M13 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0-1 13Z"/></svg>',
+      fog: '<svg viewBox="0 0 48 48"><path d="M8 18h32M5 26h38M10 34h28"/></svg>',
+      rain: '<svg viewBox="0 0 48 48"><path d="M13 28h22a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0-1 13Z"/><path d="M16 34l-2 6M24 34l-2 6M32 34l-2 6"/></svg>',
+      snow: '<svg viewBox="0 0 48 48"><path d="M24 6v36M8.4 15l31.2 18M39.6 15 8.4 33"/></svg>',
+      storm: '<svg viewBox="0 0 48 48"><path d="M13 26h22a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0-1 13Z"/><path d="m24 28-4 8h6l-3 7"/></svg>'
+    };
+    let unit = store.get("bh-unit") || "F", data = null;
+    const cacheGet = () => { try { const c = JSON.parse(store.get("bh-wx") || "null"); return c && Date.now() - c.at < 15 * 60e3 ? c : null; } catch { return null; } };
+    const timeout = (ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
+    const getJSON = (url) => fetch(url, { signal: timeout(6000) }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+    async function ipLocate() {
+      try { const j = await getJSON("https://get.geojs.io/v1/ip/geo.json"); if (j.latitude) return { lat: +j.latitude, lon: +j.longitude, city: j.city, region: j.region, country: j.country_code, approx: true }; } catch { /* try next */ }
+      try { const j = await getJSON("https://ipapi.co/json/"); if (j.latitude) return { lat: j.latitude, lon: j.longitude, city: j.city, region: j.region_code, country: j.country_code, approx: true }; } catch { /* fallback */ }
+      return null;
+    }
+    async function weatherFor(loc) {
+      const u = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat.toFixed(3)}&longitude=${loc.lon.toFixed(3)}&current=temperature_2m,relative_humidity_2m,weather_code,is_day&temperature_unit=fahrenheit&timezone=auto`;
+      const j = await getJSON(u);
+      return { tempF: j.current.temperature_2m, hum: j.current.relative_humidity_2m, code: j.current.weather_code, day: j.current.is_day === 1 };
+    }
+    function render() {
+      const place = data ? [data.loc.city, data.loc.region].filter(Boolean).join(", ") : "";
+      const tempF = data && data.w ? data.w.tempF : null;
+      const shown = tempF == null ? null : unit === "F" ? tempF : (tempF - 32) * 5 / 9;
+      $("#wxTemp").textContent = shown == null ? "--" : String(Math.round(shown));
+      $("#wxUnit").textContent = "°" + unit;
+      if (!data) return;
+      if (!data.w) {
+        $("#wxPlace").textContent = L("Weather unavailable right now", "Clima no disponible ahora");
+        $("#wxCond").textContent = ""; $("#wxTip").textContent = L("Our tip: 78°F when you're home in summer.", "Nuestro consejo: 78 °F en casa en verano."); $("#wxIcon").innerHTML = ICONS.cloud; return;
+      }
+      const c = CODES[data.w.code] || ["", "", "cloud"];
+      $("#wxPlace").textContent = place + (data.loc.fallback ? L(" (default)", " (predeterminado)") : "");
+      $("#wxCond").textContent = `${L(c[0], c[1])} · ${Math.round(data.w.hum)}% ${L("humidity", "humedad")}`;
+      $("#wxIcon").innerHTML = c[2] === "sun" && !data.w.day ? ICONS.moon : ICONS[c[2]];
+      const f = tempF;
+      let tip;
+      if (f >= 88) tip = L("Hot out there. Set 76–78°F and keep blinds closed.", "Hace calor. Pon 76–78 °F y cierra las persianas.");
+      else if (f >= 76) tip = L("Cooling weather. 78°F at home keeps bills in check.", "Clima de aire acondicionado. 78 °F en casa cuida tu factura.");
+      else if (f >= 62) tip = L("Mild day. A good time to give your system a break.", "Día templado. Buen momento para darle un descanso al equipo.");
+      else if (f >= 45) tip = L("Cool outside. 68°F for heating is the sweet spot.", "Fresco afuera. 68 °F de calefacción es lo ideal.");
+      else tip = L("Cold snap. Protect exposed pipes and keep heat at 68°F.", "Frío. Protege tuberías expuestas y mantén 68 °F.");
+      $("#wxTip").textContent = tip;
+      $("#wxPrecise").hidden = !data.loc.approx;
+      box.classList.toggle("is-hot", f >= 76); box.classList.toggle("is-cold", f < 55);
+      window.dispatchEvent(new CustomEvent("bh:weather", { detail: { temp: shown, unit, place } }));
+    }
+    async function load(loc) {
+      box.classList.add("is-loading");
+      try {
+        loc = loc || await ipLocate() || FALLBACK;
+        let w = null; try { w = await weatherFor(loc); } catch { w = null; }
+        data = { loc, w };
+        if (w) store.set("bh-wx", JSON.stringify({ at: Date.now(), loc, w }));
+      } finally { box.classList.remove("is-loading"); render(); }
+    }
+    $("#wxUnit").addEventListener("click", () => { unit = unit === "F" ? "C" : "F"; store.set("bh-unit", unit); render(); });
+    $("#wxPrecise").addEventListener("click", () => {
+      if (!navigator.geolocation) return;
+      $("#wxPlace").textContent = L("Locating…", "Ubicando…");
+      navigator.geolocation.getCurrentPosition(async pos => {
+        const loc = { lat: pos.coords.latitude, lon: pos.coords.longitude, approx: false };
+        try { const g = await getJSON(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${loc.lat}&longitude=${loc.lon}&localityLanguage=en`); loc.city = g.city || g.locality; loc.region = (g.principalSubdivisionCode || "").replace(/^US-/, ""); } catch { loc.city = L("Your location", "Tu ubicación"); }
+        load(loc);
+      }, () => { showToast(L("Location permission was not granted", "No se dio permiso de ubicación")); render(); }, { timeout: 10000, maximumAge: 600000 });
+    });
+    onLang(render);
+    const cached = cacheGet();
+    if (cached) { data = { loc: cached.loc, w: cached.w }; render(); } else load();
   })();
 
   /* ---------------- init ---------------- */

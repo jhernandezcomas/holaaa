@@ -1,419 +1,296 @@
-/* Blue Harbor — scroll-driven 3D explainers (Three.js r149, global THREE) */
+/* Blue Harbor — page-wide scroll journey (Three.js r149, global THREE).
+   One floating 3D object travels between [data-3d] anchors as you scroll,
+   morphing between a thermostat, condenser, compressor, water heater and fan. */
 (() => {
   "use strict";
-  const sections = Array.from(document.querySelectorAll(".x3d"));
-  if (!sections.length) return;
+  const canvas = document.getElementById("journey");
+  const anchors = Array.from(document.querySelectorAll("[data-3d]"));
+  if (!canvas || !anchors.length) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  let webgl = false;
-  try { const c = document.createElement("canvas"); webgl = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch { webgl = false; }
-  if (!window.THREE || !webgl) { sections.forEach(s => s.classList.add("x3d--static")); return; }
+  let ok = false;
+  try { const c = document.createElement("canvas"); ok = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))); } catch { ok = false; }
+  if (!window.THREE || !ok) { document.documentElement.classList.add("no-3d"); return; }
   const T = window.THREE;
+  document.documentElement.classList.add("has-3d");
 
+  const M = (color, metalness = .3, roughness = .5, extra = {}) => new T.MeshStandardMaterial(Object.assign({ color, metalness, roughness }, extra));
   const clamp01 = x => Math.max(0, Math.min(1, x));
-  const ease = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-  const seg = (p, a, b) => ease(clamp01((p - a) / (b - a)));
-  const M = (color, metalness = .2, roughness = .6, extra = {}) => new T.MeshStandardMaterial(Object.assign({ color, metalness, roughness }, extra));
-  const anchor = (parent, x, y, z) => { const o = new T.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
+  const easeOutBack = x => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  const copper = M(0xc8763a, .95, .28);
+  const steel = M(0xb9c2cc, .75, .32);
+  const dark = M(0x1a2029, .45, .45);
 
-  /* ------------------------------------------------------------------ */
-  /*  OUTDOOR AC CONDENSER                                               */
-  /* ------------------------------------------------------------------ */
-  function buildAC(scene) {
-    const root = new T.Group(); scene.add(root);
-    const casingM = M(0xb9c0c8, .45, .45);
-    const casingDark = M(0x5b6673, .4, .5);
-    const alumM = M(0xbfcad6, .85, .32);
-    const copperM = M(0xc8763a, .95, .28);
-    const blackM = M(0x15191f, .35, .55);
-    const padM = M(0x4a525c, 0, .95);
-    const compM = M(0x1f2b26, .55, .4, { emissive: 0x000000 });
-    const brassM = M(0xc9a43b, .9, .3);
-    const insulM = M(0x0e1013, 0, .9);
+  /* ---------- models (each normalised to ~2 units tall) ---------- */
+  function fit(g, size = 2) {
+    const box = new T.Box3().setFromObject(g), s = new T.Vector3(), c = new T.Vector3();
+    box.getSize(s); box.getCenter(c);
+    const k = size / Math.max(s.x, s.y, s.z);
+    const wrap = new T.Group(); g.position.sub(c); wrap.add(g); wrap.userData.k = k; return wrap;
+  }
 
-    // pad + base pan
-    const pad = new T.Mesh(new T.BoxGeometry(1.5, .08, 1.5), padM); pad.position.y = -.04; root.add(pad);
-    const base = new T.Mesh(new T.BoxGeometry(1.04, .07, 1.04), casingDark); base.position.y = .035; root.add(base);
-
-    // coil: aluminum fins + copper hairpins on 4 sides
-    const coil = new T.Group(); root.add(coil);
-    const FINS = 52, R = .43;
-    const finGeo = new T.BoxGeometry(.004, .72, .045);
-    const tubeGeo = new T.CylinderGeometry(.009, .009, .88, 10);
-    const coilSides = [];
-    const d = new T.Object3D();
-    for (let s = 0; s < 4; s++) {
-      const pivot = new T.Group(); pivot.rotation.y = s * Math.PI / 2; coil.add(pivot);
-      const side = new T.Group(); side.position.z = R; pivot.add(side);
-      const fins = new T.InstancedMesh(finGeo, alumM, FINS);
-      for (let k = 0; k < FINS; k++) { d.position.set(-R + (k / (FINS - 1)) * R * 2, .5, 0); d.updateMatrix(); fins.setMatrixAt(k, d.matrix); }
-      side.add(fins);
-      for (let h = 0; h < 9; h++) { const t = new T.Mesh(tubeGeo, copperM); t.rotation.z = Math.PI / 2; t.position.set(0, .18 + h * .08, 0); side.add(t); }
-      coilSides.push(side);
+  // Thermostat with a live canvas face
+  const faceCanvas = document.createElement("canvas"); faceCanvas.width = faceCanvas.height = 512;
+  const faceTex = new T.CanvasTexture(faceCanvas); faceTex.encoding = T.sRGBEncoding; faceTex.anisotropy = 4;
+  const wxState = { temp: null, unit: "F", place: "", cond: "", hot: 0 };
+  function drawFace(t = 0) {
+    const g = faceCanvas.getContext("2d"), W = 512, C = W / 2;
+    g.clearRect(0, 0, W, W);
+    const bg = g.createRadialGradient(C, C * .8, 20, C, C, C);
+    bg.addColorStop(0, "#173a6b"); bg.addColorStop(1, "#050f1f");
+    g.fillStyle = bg; g.beginPath(); g.arc(C, C, C, 0, Math.PI * 2); g.fill();
+    // ticks
+    for (let i = 0; i <= 40; i++) {
+      const a = Math.PI * .75 + (i / 40) * Math.PI * 1.5, r1 = 214, r2 = i % 5 ? 200 : 190;
+      g.strokeStyle = "rgba(255,255,255,.22)"; g.lineWidth = i % 5 ? 2 : 3;
+      g.beginPath(); g.moveTo(C + Math.cos(a) * r1, C + Math.sin(a) * r1); g.lineTo(C + Math.cos(a) * r2, C + Math.sin(a) * r2); g.stroke();
     }
-    const coilAnchor = anchor(coilSides[0], .1, .6, .03);
+    // arc proportional to outdoor temp (20–110°F)
+    const tf = wxState.temp == null ? null : (wxState.unit === "F" ? wxState.temp : wxState.temp * 9 / 5 + 32);
+    const f = tf == null ? .5 + Math.sin(t * 1.5) * .05 : clamp01((tf - 20) / 90);
+    const hot = tf == null ? 0 : clamp01((tf - 60) / 30);
+    const col1 = hot > .5 ? "#e0662f" : "#2a7de1", col2 = hot > .5 ? "#f2b27a" : "#7fd8ff";
+    const grad = g.createLinearGradient(0, W, W, 0); grad.addColorStop(0, col1); grad.addColorStop(1, col2);
+    g.lineCap = "round"; g.lineWidth = 16; g.strokeStyle = "rgba(255,255,255,.08)";
+    g.beginPath(); g.arc(C, C, 232, Math.PI * .75, Math.PI * 2.25); g.stroke();
+    g.strokeStyle = grad; g.shadowColor = col2; g.shadowBlur = 24;
+    g.beginPath(); g.arc(C, C, 232, Math.PI * .75, Math.PI * .75 + Math.PI * 1.5 * f); g.stroke(); g.shadowBlur = 0;
+    // texts
+    g.textAlign = "center"; g.fillStyle = col2; g.font = "600 26px 'JetBrains Mono', monospace";
+    g.fillText(document.documentElement.lang === "es" ? "AFUERA" : "OUTSIDE", C, 168);
+    g.fillStyle = "#ffffff"; g.font = "700 172px 'Bricolage Grotesque', 'Segoe UI', sans-serif";
+    const tt = wxState.temp == null ? "--" : String(Math.round(wxState.temp));
+    g.fillText(tt, C - 14, 318);
+    const tw = g.measureText(tt).width;
+    g.font = "500 44px 'Instrument Sans', sans-serif"; g.fillStyle = "rgba(255,255,255,.7)";
+    g.textAlign = "left"; g.fillText("°" + wxState.unit, C - 14 + tw / 2 + 4, 240); g.textAlign = "center";
+    g.font = "500 26px 'Instrument Sans', sans-serif"; g.fillStyle = "rgba(220,235,255,.85)";
+    const place = (wxState.place || "").slice(0, 26);
+    g.fillText(place, C, 370);
+    faceTex.needsUpdate = true;
+  }
+  window.addEventListener("bh:weather", e => { Object.assign(wxState, e.detail || {}); drawFace(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawFace());
+  drawFace();
 
-    // louvered side panels (each slides out along its normal)
+  function buildThermostat() {
+    const g = new T.Group();
+    const plate = new T.Mesh(new T.CylinderGeometry(1.32, 1.32, .06, 64), M(0xeef2f6, .1, .6)); plate.rotation.x = Math.PI / 2; plate.position.z = -.2; g.add(plate);
+    const body = new T.Mesh(new T.CylinderGeometry(1.08, 1.12, .3, 96), M(0xdfe5ec, .85, .22)); body.rotation.x = Math.PI / 2; g.add(body);
+    const bezel = new T.Mesh(new T.TorusGeometry(1.06, .045, 16, 120), M(0xf5f7fa, 1, .15)); bezel.position.z = .15; g.add(bezel);
+    const face = new T.Mesh(new T.CircleGeometry(1.0, 96), new T.MeshBasicMaterial({ map: faceTex, toneMapped: false })); face.position.z = .156; g.add(face);
+    const glass = new T.Mesh(new T.CircleGeometry(1.0, 64), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .08, roughness: 0, metalness: 0, clearcoat: 1 })); glass.position.z = .17; g.add(glass);
+    const glow = new T.Mesh(new T.TorusGeometry(1.2, .02, 8, 120), new T.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: .6 })); glow.position.z = -.12; g.add(glow);
+    const w = fit(g, 2.3);
+    w.userData.tick = (t, a) => { glow.material.opacity = .35 + .3 * Math.sin(t * 2); w.rotation.y = Math.sin(a * .8) * .45; w.rotation.x = Math.sin(a * .5) * .15 - .05; if ((t * 4 | 0) % 2 === 0 && wxState.temp == null) drawFace(t); };
+    return w;
+  }
+
+  function buildCondenser() {
+    const g = new T.Group();
+    const casing = M(0xc3c9d0, .5, .42);
+    const pad = new T.Mesh(new T.BoxGeometry(1.5, .08, 1.5), M(0x5a626c, 0, .9)); pad.position.y = -.04; g.add(pad);
     const panels = [];
-    const slatGeo = new T.BoxGeometry(.98, .018, .012);
-    const postGeo = new T.BoxGeometry(.05, .84, .05);
+    const slat = new T.BoxGeometry(.98, .018, .012), post = new T.BoxGeometry(.05, .84, .05);
     for (let s = 0; s < 4; s++) {
-      const p = new T.Group();
-      for (let k = 0; k < 26; k++) { const sl = new T.Mesh(slatGeo, casingM); sl.position.set(0, .1 + k * .031, 0); sl.rotation.x = -.35; p.add(sl); }
-      const post = new T.Mesh(postGeo, casingM); post.position.set(.49, .49, 0); p.add(post);
-      const pivot = new T.Group(); pivot.rotation.y = s * Math.PI / 2; root.add(pivot);
-      p.position.z = .5; pivot.add(p);
+      const piv = new T.Group(); piv.rotation.y = s * Math.PI / 2; g.add(piv);
+      const p = new T.Group(); p.position.z = .5; piv.add(p);
+      for (let k = 0; k < 24; k++) { const m = new T.Mesh(slat, casing); m.position.y = .12 + k * .032; m.rotation.x = -.35; p.add(m); }
+      const pm = new T.Mesh(post, casing); pm.position.set(.49, .49, 0); p.add(pm);
       panels.push(p);
     }
-
-    // top: frame + fan guard
-    const top = new T.Group(); top.position.y = .91; root.add(top);
-    const frameGeoA = new T.BoxGeometry(1.04, .05, .12), frameGeoB = new T.BoxGeometry(.12, .05, 1.04);
-    [[0, .46, frameGeoA], [0, -.46, frameGeoA]].forEach(([x, z, g]) => { const m = new T.Mesh(g, casingM); m.position.set(x, 0, z); top.add(m); });
-    [[.46, 0, frameGeoB], [-.46, 0, frameGeoB]].forEach(([x, z, g]) => { const m = new T.Mesh(g, casingM); m.position.set(x, 0, z); top.add(m); });
-    [.1, .19, .28, .37, .42].forEach(r => { const ring = new T.Mesh(new T.TorusGeometry(r, .006, 6, 64), blackM); ring.rotation.x = Math.PI / 2; ring.position.y = .03; top.add(ring); });
-    for (let k = 0; k < 12; k++) { const sp = new T.Mesh(new T.BoxGeometry(.84, .008, .008), blackM); sp.rotation.y = k * Math.PI / 12; sp.position.y = .03; top.add(sp); }
-    const hubCap = new T.Mesh(new T.CylinderGeometry(.06, .06, .02, 24), blackM); hubCap.position.y = .035; top.add(hubCap);
-    const topAnchor = anchor(top, 0, .06, .3);
-
-    // fan + motor
-    const fan = new T.Group(); fan.position.y = .8; root.add(fan);
-    const motor = new T.Mesh(new T.CylinderGeometry(.085, .085, .16, 28), M(0x2b3139, .6, .4)); motor.position.y = -.03; fan.add(motor);
-    const blades = new T.Group(); blades.position.y = .07; fan.add(blades);
-    const hub = new T.Mesh(new T.CylinderGeometry(.05, .05, .04, 20), blackM); blades.add(hub);
-    for (let k = 0; k < 3; k++) {
-      const arm = new T.Group(); arm.rotation.y = k * Math.PI * 2 / 3; blades.add(arm);
-      const b = new T.Mesh(new T.BoxGeometry(.3, .006, .14), M(0x1b1f25, .3, .45)); b.position.x = .2; b.rotation.x = .38; arm.add(b);
-    }
-    const fanAnchor = anchor(fan, .3, .02, .1);
-
-    // compressor
-    const comp = new T.Group(); comp.position.set(-.12, .07, .06); root.add(comp);
-    const shell = new T.Mesh(new T.CylinderGeometry(.15, .15, .32, 40), compM); shell.position.y = .2; comp.add(shell);
-    const capTop = new T.Mesh(new T.SphereGeometry(.15, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), compM); capTop.scale.y = .45; capTop.position.y = .36; comp.add(capTop);
-    const capBot = new T.Mesh(new T.SphereGeometry(.15, 32, 16, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), compM); capBot.scale.y = .35; capBot.position.y = .04; comp.add(capBot);
-    const feet = new T.Mesh(new T.CylinderGeometry(.18, .18, .02, 4), M(0x30363d, .5, .5)); feet.position.y = .0; comp.add(feet);
-    const term = new T.Mesh(new T.BoxGeometry(.08, .07, .05), blackM); term.position.set(0, .24, .16); comp.add(term);
-    const compAnchor = anchor(comp, .16, .32, .1);
-
-    // control box with capacitor & contactor
-    const ctrl = new T.Group(); ctrl.position.set(.3, .42, .3); ctrl.rotation.y = Math.PI / 4; root.add(ctrl);
-    const box = new T.Mesh(new T.BoxGeometry(.22, .3, .09), M(0x9aa5b1, .5, .4)); ctrl.add(box);
-    const cap = new T.Mesh(new T.CylinderGeometry(.035, .035, .12, 24), M(0xe7ebef, .9, .2)); cap.position.set(-.05, .02, .07); ctrl.add(cap);
-    const capT = new T.Mesh(new T.CylinderGeometry(.036, .036, .015, 24), M(0x333a42, .2, .6)); capT.position.set(-.05, .085, .07); ctrl.add(capT);
-    const contactor = new T.Mesh(new T.BoxGeometry(.07, .08, .05), M(0x2c3540, .3, .5)); contactor.position.set(.05, .03, .07); ctrl.add(contactor);
-    const coilC = new T.Mesh(new T.BoxGeometry(.04, .02, .055), M(0xd9a441, .4, .5)); coilC.position.set(.05, .08, .07); ctrl.add(coilC);
-    const ctrlAnchor = anchor(ctrl, .12, .12, .05);
-
-    // refrigerant circuit
-    const pipes = new T.Group(); root.add(pipes);
-    const curves = {
-      discharge: new T.CatmullRomCurve3([[-.12, .47, .06], [-.12, .62, .06], [.1, .72, -.1], [.38, .8, -.38], [.4, .82, -.4]].map(a => new T.Vector3(...a))),
-      liquid: new T.CatmullRomCurve3([[.4, .16, .38], [.46, .14, .46], [.62, .16, .62], [1.2, .18, .62]].map(a => new T.Vector3(...a))),
-      suction: new T.CatmullRomCurve3([[1.2, .3, .5], [.62, .28, .5], [.4, .26, .3], [.08, .22, .08], [-.02, .22, .06]].map(a => new T.Vector3(...a)))
+    const coil = new T.Mesh(new T.BoxGeometry(.86, .74, .86), M(0x8fa0b2, .8, .35)); coil.position.y = .5; g.add(coil);
+    const top = new T.Group(); top.position.y = .92; g.add(top);
+    const lid = new T.Mesh(new T.BoxGeometry(1.04, .05, 1.04), casing); top.add(lid);
+    [.12, .22, .32, .41].forEach(r => { const ring = new T.Mesh(new T.TorusGeometry(r, .007, 6, 64), dark); ring.rotation.x = Math.PI / 2; ring.position.y = .04; top.add(ring); });
+    const blades = new T.Group(); blades.position.y = .06; top.add(blades);
+    for (let k = 0; k < 3; k++) { const arm = new T.Group(); arm.rotation.y = k * Math.PI * 2 / 3; blades.add(arm); const b = new T.Mesh(new T.BoxGeometry(.32, .008, .14), dark); b.position.x = .2; b.rotation.x = .4; arm.add(b); }
+    const hub = new T.Mesh(new T.CylinderGeometry(.06, .06, .05, 20), dark); hub.position.y = .07; top.add(hub);
+    const line1 = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[.5, .2, .4], [.8, .2, .4], [1.1, .25, .3]].map(a => new T.Vector3(...a))), 20, .025, 8), dark); g.add(line1);
+    const line2 = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[.5, .13, .3], [.8, .13, .3], [1.1, .16, .2]].map(a => new T.Vector3(...a))), 20, .014, 8), copper); g.add(line2);
+    const w = fit(g, 2.2);
+    w.userData.tick = (t, a, focus) => {
+      blades.rotation.y = reduce ? 0 : t * 10;
+      const open = focus * .18;
+      panels.forEach(p => { p.position.z = .5 + open; });
+      top.position.y = .92 + open * 1.2;
+      w.rotation.y = .6 + a * 1.1; w.rotation.x = .32;
     };
-    const tube = (curve, r, mat) => { const m = new T.Mesh(new T.TubeGeometry(curve, 80, r, 10, false), mat); pipes.add(m); return m; };
-    tube(curves.discharge, .016, copperM);
-    tube(curves.liquid, .012, copperM);
-    tube(curves.suction, .022, insulM);
-    const valve1 = new T.Mesh(new T.BoxGeometry(.05, .06, .05), brassM); valve1.position.set(.62, .16, .62); pipes.add(valve1);
-    const valve2 = new T.Mesh(new T.BoxGeometry(.06, .07, .06), brassM); valve2.position.set(.62, .28, .5); pipes.add(valve2);
-    const pipeAnchor = anchor(pipes, .75, .3, .56);
-
-    // flow particles
-    const flows = [];
-    const mkFlow = (curve, color, count, speed) => {
-      const mat = new T.MeshBasicMaterial({ color, transparent: true, opacity: 0 });
-      const geo = new T.SphereGeometry(.018, 10, 8);
-      const arr = [];
-      for (let k = 0; k < count; k++) { const s = new T.Mesh(geo, mat); pipes.add(s); arr.push(s); }
-      flows.push({ curve, arr, mat, speed });
-    };
-    mkFlow(curves.discharge, 0xff8a4c, 14, .22);
-    mkFlow(curves.liquid, 0xffc27a, 10, .18);
-    mkFlow(curves.suction, 0x7fd8ff, 16, .2);
-
-    // heat shimmer particles leaving the top
-    const heat = [];
-    const heatMat = new T.MeshBasicMaterial({ color: 0xffa36b, transparent: true, opacity: 0 });
-    for (let k = 0; k < 40; k++) {
-      const s = new T.Mesh(new T.SphereGeometry(.012, 6, 6), heatMat);
-      s.userData = { a: Math.random() * Math.PI * 2, r: Math.random() * .38, o: Math.random() };
-      root.add(s); heat.push(s);
-    }
-
-    return {
-      root,
-      targetY: .45,
-      zoom: p => seg(p, .27, .56) * 1.1,
-      anchors: { fan: fanAnchor, top: topAnchor, coil: coilAnchor, comp: compAnchor, ctrl: ctrlAnchor, pipes: pipeAnchor },
-      update(p, t) {
-        const sTop = seg(p, .12, .26), sPanel = seg(p, .27, .42), sComp = seg(p, .44, .56), sCtrl = seg(p, .6, .72), sFlow = seg(p, .76, .86);
-        top.position.y = .91 + sTop * 1.05;
-        top.rotation.y = sTop * .5;
-        fan.position.y = .8 + sTop * .55;
-        blades.rotation.y = t * (reduce ? 0 : 9);
-        panels.forEach(pn => { pn.position.z = .5 + sPanel * .62 + sComp * .45; pn.rotation.x = -sPanel * .12; });
-        coilSides.forEach(cs => { cs.position.z = R + sComp * .5; });
-        comp.position.y = .07 + sComp * .18;
-        const glow = sComp * (1 - seg(p, .6, .7)) * (.55 + .45 * Math.sin(t * 4));
-        compM.emissive.setRGB(.05 * glow, .45 * glow, .9 * glow);
-        ctrl.position.set(.3 + sCtrl * .5, .42 + sCtrl * .25, .3 + sCtrl * .5);
-        ctrl.rotation.y = Math.PI / 4 + sCtrl * .4;
-        flows.forEach(f => {
-          f.mat.opacity = sFlow;
-          f.arr.forEach((s, k) => { const u = ((reduce ? 0 : t) * f.speed + k / f.arr.length) % 1; s.position.copy(f.curve.getPointAt(u)); });
-        });
-        const hOp = .65 * (sTop * (1 - sPanel * .6));
-        heatMat.opacity = hOp;
-        heat.forEach(s => {
-          const u = (t * .25 + s.userData.o) % 1;
-          s.position.set(Math.cos(s.userData.a + u) * s.userData.r, .95 + u * 1.4 + sTop * .3, Math.sin(s.userData.a + u) * s.userData.r);
-          s.scale.setScalar(1 - u * .7);
-        });
-      }
-    };
+    return w;
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  TANK WATER HEATER (cutaway)                                        */
-  /* ------------------------------------------------------------------ */
-  function buildWH(scene) {
-    const root = new T.Group(); scene.add(root);
-    const H = 1.35, RJ = .34, RI = .3, RT = .27;
-    const jacketM = M(0xc9d0d8, .35, .4, { side: T.DoubleSide });
-    const foamM = M(0xe0b23c, 0, .95, { side: T.DoubleSide });
-    const tankM = M(0x7d8a99, .7, .35, { side: T.DoubleSide, transparent: true, opacity: 1 });
-    const copperM = M(0xc8763a, .95, .28);
-    const brassM = M(0xc9a43b, .9, .3);
-
-    const plinth = new T.Mesh(new T.CylinderGeometry(RJ + .04, RJ + .06, .06, 48), M(0x6e7680, .2, .8)); plinth.position.y = .03; root.add(plinth);
-
-    // halves: back (static) and front (opens)
-    const half = (r, mat, start) => new T.Mesh(new T.CylinderGeometry(r, r, H, 64, 1, true, start, Math.PI), mat);
-    const jBack = half(RJ, jacketM, Math.PI / 2); jBack.position.y = .06 + H / 2; root.add(jBack);
-    const jFront = new T.Group(); root.add(jFront);
-    const jf = half(RJ, jacketM, -Math.PI / 2); jf.position.y = .06 + H / 2; jFront.add(jf);
-    const label = new T.Mesh(new T.PlaneGeometry(.2, .26), M(0x1f6fd1, .1, .6)); label.position.set(0, .7, RJ + .002); jFront.add(label);
-    const ctrlPanel = new T.Mesh(new T.BoxGeometry(.14, .1, .03), M(0x2a3038, .3, .5)); ctrlPanel.position.set(0, .25, RJ + .01); jFront.add(ctrlPanel);
-    const dial = new T.Mesh(new T.CylinderGeometry(.025, .025, .02, 20), M(0xd9443a, .2, .5)); dial.rotation.x = Math.PI / 2; dial.position.set(0, .25, RJ + .03); jFront.add(dial);
-
-    const fBack = half(RI, foamM, Math.PI / 2); fBack.position.y = .06 + H / 2; root.add(fBack);
-    const fFront = half(RI, foamM, -Math.PI / 2); fFront.position.y = .06 + H / 2; root.add(fFront);
-
-    const tBack = half(RT, tankM, Math.PI / 2); tBack.position.y = .06 + H / 2; root.add(tBack);
-    const tankFrontM = tankM.clone();
-    const tFront = half(RT, tankFrontM, -Math.PI / 2); tFront.position.y = .06 + H / 2; root.add(tFront);
-
-    const lid = new T.Mesh(new T.CylinderGeometry(RJ, RJ, .04, 64), jacketM); lid.position.y = .06 + H + .02; root.add(lid);
-
-    // water column with vertical temperature gradient
-    const waterGeo = new T.CylinderGeometry(RT - .01, RT - .01, H - .08, 48, 24, false);
-    const colors = []; const pos = waterGeo.attributes.position;
-    for (let k = 0; k < pos.count; k++) colors.push(0, 0, 0);
-    waterGeo.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-    const waterM = new T.MeshStandardMaterial({ vertexColors: true, transparent: true, opacity: .55, roughness: .2, metalness: 0, depthWrite: false });
-    const water = new T.Mesh(waterGeo, waterM); water.position.y = .06 + H / 2; root.add(water);
-    const cold = new T.Color(0x3d8fe0), hot = new T.Color(0xff6a3d), tmp = new T.Color();
-    const paintWater = heatAmt => {
-      const col = waterGeo.attributes.color;
-      for (let k = 0; k < pos.count; k++) {
-        const yN = (pos.getY(k) + (H - .08) / 2) / (H - .08); // 0 bottom, 1 top
-        const w = clamp01(heatAmt * (.35 + yN * .9));
-        tmp.copy(cold).lerp(hot, w);
-        col.setXYZ(k, tmp.r, tmp.g, tmp.b);
-      }
-      col.needsUpdate = true;
+  function buildCompressor() {
+    const g = new T.Group();
+    const shellM = M(0x1d4a3e, .6, .32);
+    const shell = new T.Mesh(new T.CylinderGeometry(.5, .5, 1.1, 64), shellM); shell.position.y = .55; g.add(shell);
+    const capT = new T.Mesh(new T.SphereGeometry(.5, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2), shellM); capT.scale.y = .5; capT.position.y = 1.1; g.add(capT);
+    const capB = new T.Mesh(new T.SphereGeometry(.5, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), shellM); capB.scale.y = .35; capB.position.y = 0; g.add(capB);
+    const weld = new T.Mesh(new T.TorusGeometry(.505, .02, 8, 64), steel); weld.rotation.x = Math.PI / 2; weld.position.y = .82; g.add(weld);
+    const base = new T.Mesh(new T.BoxGeometry(1.3, .06, 1.3), dark); base.position.y = -.2; g.add(base);
+    for (let i = 0; i < 4; i++) { const f = new T.Mesh(new T.CylinderGeometry(.07, .09, .12, 16), M(0x222831, .2, .8)); f.position.set(i < 2 ? -.5 : .5, -.12, i % 2 ? -.5 : .5); g.add(f); }
+    const term = new T.Mesh(new T.BoxGeometry(.3, .26, .14), dark); term.position.set(0, .7, .52); g.add(term);
+    const pipe = (pts, r) => g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a => new T.Vector3(...a))), 40, r, 10), copper));
+    pipe([[.0, 1.25, 0], [0, 1.55, 0], [.2, 1.7, 0], [.7, 1.7, 0], [.9, 1.55, 0]], .055);
+    pipe([[-.5, .6, 0], [-.75, .6, 0], [-.85, .9, 0], [-.85, 1.4, 0]], .07);
+    const glowM = new T.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: .0 });
+    const ring = new T.Mesh(new T.TorusGeometry(.6, .015, 8, 80), glowM); ring.rotation.x = Math.PI / 2; ring.position.y = .55; g.add(ring);
+    const w = fit(g, 2.1);
+    const bx = g.position.x;
+    w.userData.tick = (t, a, focus) => {
+      g.position.x = bx + (reduce ? 0 : Math.sin(t * 40) * .004 * focus);
+      glowM.opacity = focus * (.4 + .3 * Math.sin(t * 3)); ring.position.y = .55 + Math.sin(t * 1.5) * .35;
+      w.rotation.y = -.4 + a * 1.2; w.rotation.x = .18;
     };
-    paintWater(.4);
-
-    // dip tube (cold in)
-    const dip = new T.Mesh(new T.CylinderGeometry(.018, .018, H - .25, 14), M(0x9fd6ff, .1, .4, { transparent: true, opacity: .9 })); dip.position.set(-.1, .06 + H / 2 + .08, 0); root.add(dip);
-    const dipAnchor = anchor(root, -.1, .55, .05);
-
-    // heating elements (electric)
-    const elemM = M(0x8a8f96, .8, .35, { emissive: 0x000000 });
-    const mkElem = y => {
-      const g = new T.Group(); g.position.set(0, y, .05);
-      const loop = new T.Mesh(new T.TorusGeometry(.06, .012, 10, 32, Math.PI), elemM); loop.rotation.z = Math.PI / 2; loop.position.x = .12; g.add(loop);
-      const a = new T.Mesh(new T.CylinderGeometry(.012, .012, .2, 10), elemM); a.rotation.z = Math.PI / 2; a.position.set(.02, .06, 0); g.add(a);
-      const b = a.clone(); b.position.y = -.06; g.add(b);
-      root.add(g); return g;
-    };
-    mkElem(.35); mkElem(1.05);
-    const elemAnchor = anchor(root, .2, .35, .1);
-
-    // anode rod
-    const anodeM = M(0xa7adb4, .6, .55, { emissive: 0x000000 });
-    const anode = new T.Mesh(new T.CylinderGeometry(.022, .022, H - .3, 12), anodeM); anode.position.set(.1, .06 + H / 2 + .1, -.06); root.add(anode);
-    for (let k = 0; k < 10; k++) { const bump = new T.Mesh(new T.SphereGeometry(.018 + Math.random() * .01, 8, 6), anodeM); bump.position.set(.1 + (Math.random() - .5) * .03, .4 + k * .08, -.06 + (Math.random() - .5) * .03); root.add(bump); }
-    const anodeAnchor = anchor(root, .12, 1.1, -.04);
-
-    // sediment layer
-    const sedM = M(0x8a6a44, 0, .95, { emissive: 0x000000 });
-    const sed = new T.InstancedMesh(new T.IcosahedronGeometry(.016, 0), sedM, 260);
-    const dd = new T.Object3D();
-    for (let k = 0; k < 260; k++) {
-      const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * (RT - .03);
-      dd.position.set(Math.cos(a) * r, .1 + Math.random() * .05, Math.sin(a) * r);
-      dd.rotation.set(Math.random() * 3, Math.random() * 3, 0); dd.scale.setScalar(.6 + Math.random() * .9);
-      dd.updateMatrix(); sed.setMatrixAt(k, dd.matrix);
-    }
-    root.add(sed);
-    const sedAnchor = anchor(root, .18, .13, .12);
-
-    // T&P valve + discharge pipe
-    const tp = new T.Group(); tp.position.set(RJ + .02, 1.25, 0); root.add(tp);
-    const tpBody = new T.Mesh(new T.BoxGeometry(.08, .07, .07), brassM); tp.add(tpBody);
-    const lever = new T.Mesh(new T.BoxGeometry(.06, .012, .02), M(0x2c3540, .3, .5)); lever.position.set(.02, .05, 0); tp.add(lever);
-    const drain = new T.Mesh(new T.CylinderGeometry(.018, .018, 1.05, 12), copperM); drain.position.set(.07, -.55, 0); tp.add(drain);
-    const elbow = new T.Mesh(new T.TorusGeometry(.04, .018, 8, 16, Math.PI / 2), copperM); elbow.position.set(.03, .0, 0); elbow.rotation.z = -Math.PI / 2; tp.add(elbow);
-    const tpAnchor = anchor(tp, .08, .06, 0);
-
-    // top connections
-    const inlet = new T.Mesh(new T.CylinderGeometry(.025, .025, .4, 14), copperM); inlet.position.set(-.1, H + .3, 0); root.add(inlet);
-    const outlet = new T.Mesh(new T.CylinderGeometry(.025, .025, .4, 14), copperM); outlet.position.set(.14, H + .3, .08); root.add(outlet);
-    const ringC = new T.Mesh(new T.TorusGeometry(.035, .01, 8, 24), M(0x3d8fe0, .2, .5)); ringC.rotation.x = Math.PI / 2; ringC.position.set(-.1, H + .1, 0); root.add(ringC);
-    const ringH = new T.Mesh(new T.TorusGeometry(.035, .01, 8, 24), M(0xd9443a, .2, .5)); ringH.rotation.x = Math.PI / 2; ringH.position.set(.14, H + .1, .08); root.add(ringH);
-
-    // flow particles: cold down the dip tube, hot rising
-    const coldMat = new T.MeshBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: 0 });
-    const hotMat = new T.MeshBasicMaterial({ color: 0xffb07a, transparent: true, opacity: 0 });
-    const coldP = [], hotP = [];
-    for (let k = 0; k < 16; k++) { const s = new T.Mesh(new T.SphereGeometry(.014, 8, 6), coldMat); root.add(s); coldP.push(s); }
-    for (let k = 0; k < 46; k++) { const s = new T.Mesh(new T.SphereGeometry(.012, 8, 6), hotMat); s.userData = { a: Math.random() * 6.28, r: .05 + Math.random() * .17, o: Math.random() }; root.add(s); hotP.push(s); }
-
-    return {
-      root,
-      targetY: .8,
-      orbit: p => .55 - p * 1.0,
-      zoom: p => seg(p, .12, .28) * .5,
-      anchors: { jacket: anchor(jFront, .18, 1.05, RJ), dip: dipAnchor, elem: elemAnchor, anode: anodeAnchor, sed: sedAnchor, tp: tpAnchor },
-      update(p, t) {
-        const sOpen = seg(p, .12, .28), sDip = seg(p, .28, .42), sHeat = seg(p, .42, .58), sAnode = seg(p, .58, .7), sSed = seg(p, .7, .82), sTP = seg(p, .84, .94);
-        jFront.position.set(-sOpen * .95, 0, sOpen * .35); jFront.rotation.y = -sOpen * 1.2;
-        fFront.position.set(-sOpen * .55, .06 + H / 2, sOpen * .3); fFront.rotation.y = -sOpen * .7;
-        tFront.position.set(-sOpen * .25, .06 + H / 2, sOpen * .2); tankFrontM.opacity = 1 - sOpen * .88;
-        tankFrontM.depthWrite = sOpen < .5;
-        lid.position.y = .06 + H + .02 + sOpen * .12;
-        const heatGlow = sHeat * (1 - sAnode * .7);
-        elemM.emissive.setRGB(1 * heatGlow * (.75 + .25 * Math.sin(t * 5)), .35 * heatGlow, .05 * heatGlow);
-        paintWater(.25 + sHeat * .75);
-        const aGlow = sAnode * (1 - sSed) * (.6 + .4 * Math.sin(t * 4));
-        anodeM.emissive.setRGB(.1 * aGlow, .5 * aGlow, .9 * aGlow);
-        const sGlow = sSed * (1 - sTP) * (.6 + .4 * Math.sin(t * 4));
-        sedM.emissive.setRGB(.6 * sGlow, .35 * sGlow, .05 * sGlow);
-        tp.rotation.z = 0; tpBody.material.emissive = tpBody.material.emissive || new T.Color();
-        tpBody.material.emissive.setRGB(.6 * sTP * (.6 + .4 * Math.sin(t * 4)), .45 * sTP * (.6 + .4 * Math.sin(t * 4)), 0);
-        lever.rotation.z = sTP * -.5 * (Math.sin(t * 3) > .6 ? 1 : 0);
-
-        coldMat.opacity = sDip;
-        coldP.forEach((s, k) => { const u = ((reduce ? 0 : t) * .35 + k / coldP.length) % 1; s.position.set(-.1, H + .1 - u * (H - .15), 0); });
-        hotMat.opacity = sHeat * .9;
-        hotP.forEach(s => {
-          const u = ((reduce ? 0 : t) * .18 + s.userData.o) % 1;
-          s.position.set(Math.cos(s.userData.a + u * 2) * s.userData.r, .2 + u * (H - .2), Math.sin(s.userData.a + u * 2) * s.userData.r);
-        });
-      }
-    };
+    return w;
   }
 
-  /* ------------------------------------------------------------------ */
-  /*  STAGE RUNNER                                                       */
-  /* ------------------------------------------------------------------ */
-  function mount(section, build) {
-    const canvas = section.querySelector("canvas");
-    const sticky = section.querySelector(".x3d__sticky");
-    const steps = Array.from(section.querySelectorAll(".x3d__step"));
-    const dots = Array.from(section.querySelectorAll(".x3d__dots span"));
-    const labels = Array.from(section.querySelectorAll(".x3d__label"));
-    const bar = section.querySelector(".x3d__bar span");
-
-    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    renderer.outputEncoding = T.sRGBEncoding;
-    renderer.toneMapping = T.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = .9;
-    renderer.shadowMap.enabled = false;
-
-    const scene = new T.Scene();
-    const camera = new T.PerspectiveCamera(30, 1, .1, 100);
-    scene.add(new T.HemisphereLight(0xcfe8ff, 0x0b1a33, .9));
-    const key = new T.DirectionalLight(0xffffff, 1.6); key.position.set(3, 5, 4); scene.add(key);
-    const rim = new T.DirectionalLight(0x7fd8ff, 1.1); rim.position.set(-4, 2, -3); scene.add(rim);
-    const warm = new T.PointLight(0xf2b27a, .8, 8); warm.position.set(2, .5, -2); scene.add(warm);
-
-    const model = build(scene);
-    const v = new T.Vector3();
-    let progress = 0, smooth = 0, visible = false, w = 0, h = 0, raf = 0;
-    const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
-
-    function resize() {
-      w = sticky.clientWidth; h = sticky.clientHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      if (w >= 760) camera.setViewOffset(w, h, -w * .2, 0, w, h); else camera.clearViewOffset();
-      camera.updateProjectionMatrix();
-    }
-    function readProgress() {
-      const r = section.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      progress = total > 0 ? clamp01(-r.top / total) : 0;
-    }
-    function setStep(p) {
-      let idx = 0;
-      steps.forEach((s, i) => { if (p >= parseFloat(s.dataset.at)) idx = i; });
-      steps.forEach((s, i) => s.classList.toggle("is-active", i === idx));
-      dots.forEach((d, i) => d.classList.toggle("is-active", i <= idx));
-      const part = steps[idx] ? steps[idx].dataset.part : "";
-      labels.forEach(l => l.classList.toggle("is-on", l.dataset.part === part));
-      if (bar) bar.style.transform = `scaleY(${p})`;
-    }
-
-    const clock = new T.Clock();
-    function frame() {
-      raf = 0;
-      if (!visible) return;
-      const t = clock.getElapsedTime();
-      smooth += (progress - smooth) * (reduce ? 1 : .085);
-      ptr.sx += (ptr.x - ptr.sx) * .05; ptr.sy += (ptr.y - ptr.sy) * .05;
-      model.update(smooth, t);
-
-      const narrow = w < 760;
-      const dist = (narrow ? 8.2 : 4.9) + (model.zoom ? model.zoom(smooth) : 0);
-      const ang = (model.orbit ? model.orbit(smooth) : .75 + smooth * Math.PI * 1.35) + (reduce ? 0 : Math.sin(t * .25) * .06) + ptr.sx * .35;
-      const elev = .55 + Math.sin(smooth * Math.PI) * .35 - ptr.sy * .25;
-      const ty = model.targetY;
-      camera.position.set(Math.sin(ang) * dist, ty + elev * 1.6, Math.cos(ang) * dist);
-      camera.lookAt(0, ty - (narrow ? .35 : 0), 0);
-      renderer.render(scene, camera);
-
-      labels.forEach(l => {
-        const a = model.anchors[l.dataset.part]; if (!a) return;
-        a.getWorldPosition(v); v.project(camera);
-        l.style.transform = `translate(${(v.x * .5 + .5) * w}px, ${(-v.y * .5 + .5) * h}px)`;
-      });
-      raf = requestAnimationFrame(frame);
-    }
-    const kick = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
-
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { resize(); kick(); } }, { rootMargin: "100px" }).observe(section);
-    window.addEventListener("resize", () => { resize(); kick(); });
-    window.addEventListener("scroll", () => { readProgress(); setStep(progress); kick(); }, { passive: true });
-    sticky.addEventListener("pointermove", e => { const r = sticky.getBoundingClientRect(); ptr.x = (e.clientX - r.left) / r.width - .5; ptr.y = (e.clientY - r.top) / r.height - .5; });
-    sticky.addEventListener("pointerleave", () => { ptr.x = 0; ptr.y = 0; });
-
-    // clickable step dots jump to that stage
-    dots.forEach((d, i) => d.addEventListener("click", () => {
-      const at = parseFloat(steps[i].dataset.at) + .02;
-      const r = section.getBoundingClientRect();
-      const top = window.scrollY + r.top + at * (r.height - window.innerHeight);
-      window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-    }));
-
-    resize(); readProgress(); setStep(progress);
-    section.classList.add("x3d--ready");
+  function buildHeater() {
+    const g = new T.Group();
+    const jacket = M(0xe7ebf0, .35, .38);
+    const tank = new T.Mesh(new T.CylinderGeometry(.5, .5, 1.9, 72), jacket); tank.position.y = .95; g.add(tank);
+    const lid = new T.Mesh(new T.CylinderGeometry(.5, .5, .06, 72), M(0xd5dbe2, .5, .3)); lid.position.y = 1.93; g.add(lid);
+    const base = new T.Mesh(new T.CylinderGeometry(.54, .56, .08, 72), M(0x6e7680, .2, .8)); base.position.y = .0; g.add(base);
+    const label = new T.Mesh(new T.PlaneGeometry(.34, .44), M(0x1f6fd1, .1, .6)); label.position.set(0, 1.15, .501); g.add(label);
+    const panel = new T.Mesh(new T.BoxGeometry(.22, .14, .04), dark); panel.position.set(0, .4, .5); g.add(panel);
+    const knob = new T.Mesh(new T.CylinderGeometry(.04, .04, .03, 20), M(0xd9443a, .2, .5)); knob.rotation.x = Math.PI / 2; knob.position.set(0, .4, .53); g.add(knob);
+    const glowM = new T.MeshBasicMaterial({ color: 0xff8a4c, transparent: true, opacity: .0 });
+    const band = new T.Mesh(new T.CylinderGeometry(.505, .505, .5, 72, 1, true), glowM); band.position.y = .55; g.add(band);
+    const inP = new T.Mesh(new T.CylinderGeometry(.045, .045, .6, 16), copper); inP.position.set(-.2, 2.2, 0); g.add(inP);
+    const outP = new T.Mesh(new T.CylinderGeometry(.045, .045, .6, 16), copper); outP.position.set(.2, 2.2, 0); g.add(outP);
+    const tp = new T.Mesh(new T.BoxGeometry(.12, .1, .1), M(0xc9a43b, .9, .3)); tp.position.set(.52, 1.75, 0); g.add(tp);
+    const drain = new T.Mesh(new T.CylinderGeometry(.03, .03, 1.5, 12), copper); drain.position.set(.6, 1.0, 0); g.add(drain);
+    const bubM = new T.MeshBasicMaterial({ color: 0xffc29a, transparent: true, opacity: .0 });
+    const bubbles = [];
+    for (let i = 0; i < 18; i++) { const b = new T.Mesh(new T.SphereGeometry(.03, 8, 6), bubM); b.userData = { a: Math.random() * 6.28, o: Math.random() }; g.add(b); bubbles.push(b); }
+    const w = fit(g, 2.3);
+    w.userData.tick = (t, a, focus) => {
+      glowM.opacity = focus * (.25 + .15 * Math.sin(t * 2.5));
+      bubM.opacity = focus * .9;
+      bubbles.forEach(b => { const u = ((reduce ? 0 : t) * .25 + b.userData.o) % 1; b.position.set(Math.cos(b.userData.a) * .62, 2.0 + u * .9, Math.sin(b.userData.a) * .62 * .3); b.scale.setScalar(1 - u); });
+      w.rotation.y = .5 + a * 1.0; w.rotation.x = .1;
+    };
+    return w;
   }
 
-  sections.forEach(s => mount(s, s.dataset.model === "wh" ? buildWH : buildAC));
+  function buildFan() {
+    const g = new T.Group();
+    const shroud = new T.Mesh(new T.TorusGeometry(1, .08, 24, 96), M(0xdfe5ec, .8, .25)); g.add(shroud);
+    const shroud2 = new T.Mesh(new T.CylinderGeometry(1, 1, .3, 96, 1, true), M(0x9aa6b4, .7, .35, { side: T.DoubleSide })); shroud2.rotation.x = Math.PI / 2; g.add(shroud2);
+    const hub = new T.Mesh(new T.SphereGeometry(.18, 32, 16), M(0x2a3139, .6, .3)); hub.scale.z = .7; g.add(hub);
+    const rotor = new T.Group(); g.add(rotor);
+    const bladeShape = new T.Shape(); bladeShape.moveTo(0, 0); bladeShape.bezierCurveTo(.2, .1, .55, .35, .82, .18); bladeShape.bezierCurveTo(.9, .0, .7, -.18, .12, -.12); bladeShape.lineTo(0, 0);
+    const bladeGeo = new T.ExtrudeGeometry(bladeShape, { depth: .02, bevelEnabled: false });
+    for (let i = 0; i < 5; i++) { const b = new T.Mesh(bladeGeo, M(0x1f6fd1, .4, .35)); b.rotation.z = i * Math.PI * 2 / 5; b.rotation.y = .35; rotor.add(b); }
+    for (let i = 0; i < 6; i++) { const s = new T.Mesh(new T.BoxGeometry(2, .02, .02), dark); s.rotation.z = i * Math.PI / 6; s.position.z = .17; g.add(s); }
+    const airM = new T.MeshBasicMaterial({ color: 0x7fd8ff, transparent: true, opacity: 0 });
+    const air = []; for (let i = 0; i < 24; i++) { const p = new T.Mesh(new T.SphereGeometry(.025, 6, 6), airM); p.userData = { a: Math.random() * 6.28, r: .2 + Math.random() * .7, o: Math.random() }; g.add(p); air.push(p); }
+    const w = fit(g, 2.2);
+    w.userData.tick = (t, a, focus) => {
+      rotor.rotation.z = reduce ? 0 : -t * (4 + focus * 8);
+      airM.opacity = focus * .8;
+      air.forEach(p => { const u = ((reduce ? 0 : t) * .6 + p.userData.o) % 1; p.position.set(Math.cos(p.userData.a) * p.userData.r, Math.sin(p.userData.a) * p.userData.r, .2 + u * 1.6); p.scale.setScalar(1 - u * .8); });
+      w.rotation.y = -.5 + Math.sin(a) * .5; w.rotation.x = -.15;
+    };
+    return w;
+  }
+
+  /* ---------- renderer ---------- */
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  const scene = new T.Scene();
+  const camera = new T.PerspectiveCamera(30, 1, .1, 100); camera.position.set(0, 0, 12);
+  scene.add(new T.HemisphereLight(0xd6ecff, 0x1a2a44, 1.0));
+  const key = new T.DirectionalLight(0xffffff, 1.7); key.position.set(4, 6, 8); scene.add(key);
+  const rim = new T.DirectionalLight(0x7fd8ff, 1.2); rim.position.set(-6, 2, -4); scene.add(rim);
+  const warm = new T.PointLight(0xf2b27a, .7, 20); warm.position.set(5, -3, 4); scene.add(warm);
+
+  const models = { thermostat: buildThermostat(), condenser: buildCondenser(), compressor: buildCompressor(), heater: buildHeater(), fan: buildFan() };
+  const rig = new T.Group(); scene.add(rig);
+  Object.values(models).forEach(m => { m.userData.w = 0; m.scale.setScalar(0); rig.add(m); });
+
+  // ambient drifting particles (snowflakes & warm sparks)
+  const partGeo = new T.OctahedronGeometry(.05, 0);
+  const coolM = new T.MeshBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: .35 });
+  const warmM = new T.MeshBasicMaterial({ color: 0xf2b27a, transparent: true, opacity: .3 });
+  const parts = [];
+  for (let i = 0; i < 46; i++) {
+    const p = new T.Mesh(partGeo, Math.random() < .25 ? warmM : coolM);
+    p.userData = { x: (Math.random() - .5) * 2, y: Math.random(), z: -2 - Math.random() * 6, s: .5 + Math.random() * 1.5, sp: .2 + Math.random() * .8 };
+    scene.add(p); parts.push(p);
+  }
+
+  let vw = 0, vh = 0, hh = 0, hw = 0;
+  function resize() {
+    vw = window.innerWidth; vh = window.innerHeight;
+    renderer.setSize(vw, vh, false); camera.aspect = vw / vh; camera.updateProjectionMatrix();
+    hh = Math.tan(T.MathUtils.degToRad(15)) * 12; hw = hh * camera.aspect;
+  }
+  resize(); window.addEventListener("resize", resize);
+
+  const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+  window.addEventListener("pointermove", e => { ptr.x = e.clientX / vw - .5; ptr.y = e.clientY / vh - .5; }, { passive: true });
+
+  const cur = { x: 0, y: 0, s: 0, init: false };
+  const clock = new T.Clock();
+  let running = true;
+  document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(frame); });
+
+  function frame() {
+    if (!running) return;
+    const t = clock.getElapsedTime();
+    const sy = window.scrollY;
+
+    // weights for each anchor by distance to viewport centre
+    let sum = 0, tx = 0, ty = 0, ts = 0, maxW = 0;
+    const per = {};
+    const data = anchors.map(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0) return null;
+      const cy = r.top + r.height / 2, cx = r.left + r.width / 2;
+      const d = (cy - vh / 2) / (vh * .55);
+      const w = Math.exp(-d * d);
+      return { el, cx, cy, size: Math.min(r.width, r.height), w, m: el.dataset["3d"] };
+    }).filter(Boolean);
+    data.forEach(a => { sum += a.w; tx += a.cx * a.w; ty += a.cy * a.w; ts += a.size * a.w; maxW = Math.max(maxW, a.w); per[a.m] = (per[a.m] || 0) + a.w; });
+    if (sum > 1e-4) { tx /= sum; ty /= sum; ts /= sum; }
+    const presence = clamp01(maxW * 1.8);
+
+    const k = cur.init ? .14 : 1; cur.init = true;
+    cur.x += (tx - cur.x) * k; cur.y += (ty - cur.y) * k; cur.s += (ts - cur.s) * k;
+    ptr.sx += (ptr.x - ptr.sx) * .05; ptr.sy += (ptr.y - ptr.sy) * .05;
+
+    rig.position.set((cur.x / vw * 2 - 1) * hw, -(cur.y / vh * 2 - 1) * hh, 0);
+    const worldSize = cur.s / vh * 2 * hh;
+    rig.rotation.set(ptr.sy * .25, ptr.sx * .4, 0);
+
+    const a = sy / vh;
+    Object.entries(models).forEach(([name, m]) => {
+      const target = sum > 1e-4 ? (per[name] || 0) / sum : 0;
+      m.userData.w += (target - m.userData.w) * .12;
+      const w = m.userData.w;
+      const sc = Math.max(0, easeOutBack(clamp01(w))) * presence * worldSize / 2.2 * m.userData.k * .92;
+      m.scale.setScalar(Math.max(sc, 0.0001));
+      m.visible = sc > .001;
+      if (m.visible) {
+        m.userData.tick(t, a, w * presence);
+        m.rotation.y += (1 - w) * Math.PI * 1.2;
+        m.position.y = Math.sin(t * 1.1) * .06 * worldSize;
+      }
+    });
+
+    parts.forEach(p => {
+      const u = p.userData;
+      const span = hh * 3.2, raw = u.y * span + sy * .002 * u.sp * hh;
+      const yy = ((raw % span) + span) % span;
+      p.position.set(u.x * hw * 1.6, yy - span / 2, u.z);
+      p.rotation.set(t * u.sp, t * u.sp * .7, 0);
+      p.scale.setScalar(u.s);
+    });
+
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
