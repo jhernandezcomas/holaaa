@@ -2,513 +2,238 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blue Harbor Comfort Solutions</title>
 <meta name="description" content="Blue Harbor Comfort Solutions: HVAC maintenance, water heater service and preventive property maintenance for homes and businesses in Charleston, SC.">
-<meta name="theme-color" content="#071a33">
+<meta name="theme-color" content="#0b0f15">
 <meta property="og:title" content="Blue Harbor Comfort Solutions">
 <meta property="og:description" content="HVAC, water heater and preventive property maintenance in Charleston, SC.">
 <meta property="og:image" content="assets/img/hero-ravenel-bridge.jpg">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&family=Onest:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="preloader" id="preloader" aria-hidden="true">
-  <div class="preloader__inner">
-    <img src="assets/logo-mark.svg" alt="" class="preloader__logo" width="72" height="72">
-    <div class="preloader__name">Blue Harbor</div>
-    <div class="preloader__bar"><span></span></div>
-  </div>
-</div>
+<main class="stage pre" id="stage">
 
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-<canvas class="journey" id="journey" aria-hidden="true"></canvas>
-
-<!-- ============ HEADER ============ -->
-<header class="header" id="header">
-  <div class="topbar">
-    <div class="topbar__inner">
-      <span class="topbar__item"><span class="dot-live"></span><span data-es="Atendemos el área metropolitana de Charleston">Serving the Charleston metro area</span></span>
-      <span class="topbar__item topbar__hide-sm" data-es="Estimados escritos antes de cualquier trabajo">Written estimates before any work</span>
-      <a class="topbar__item topbar__link" href="#book" data-es="¿Urgente? Márcalo en tu solicitud →">Urgent? Flag it in your request →</a>
-    </div>
+  <!-- camera plates: one per scene -->
+  <div class="plates" aria-hidden="true">
+    <img class="plate is-on" data-plate="0" src="assets/img/hero-ravenel-bridge.jpg" alt="" fetchpriority="high" decoding="async">
+    <img class="plate" data-plate="1" src="assets/img/charleston-skyline.jpg" alt="" decoding="async">
+    <img class="plate" data-plate="2" src="assets/img/lowcountry-home.jpg" alt="" decoding="async">
+    <img class="plate" data-plate="3" src="assets/img/living-room-comfort.jpg" alt="" decoding="async">
+    <img class="plate" data-plate="4" src="assets/img/commercial-building.jpg" alt="" decoding="async">
   </div>
-  <div class="header__inner">
-    <a href="#top" class="brand" aria-label="Blue Harbor Comfort Solutions, home">
-      <img src="assets/logo-mark.svg" alt="" width="40" height="40">
-      <span class="brand__text"><span class="brand__name">Blue Harbor</span><span class="brand__sub">Comfort Solutions</span></span>
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="shade2" id="shade2" aria-hidden="true"></div>
+
+  <!-- foreground: giant word behind two marsh dunes -->
+  <div class="fg" id="fg" aria-hidden="true">
+    <div class="word" id="word"><span><i>H</i><i>a</i><i>r</i><i>b</i><i>o</i><i>r</i></span></div>
+    <svg class="mound mound-l" id="moundL" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
+    <svg class="mound mound-r" id="moundR" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#" class="logo" data-go="0" aria-label="Blue Harbor Comfort Solutions home">
+      <svg viewBox="0 0 56 56" aria-hidden="true">
+        <circle cx="28" cy="28" r="26"/>
+        <circle cx="28" cy="28" r="21" class="dash"/>
+        <path d="M28 12v20M19.3 17l17.4 10M36.7 17 19.3 27"/>
+        <path d="M16 38c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0 4 1.8 6 0" class="wave"/>
+        <path d="M18 44c1.7-1.5 3.3-1.5 5 0s3.3 1.5 5 0 3.3-1.5 5 0 3.3 1.5 5 0" class="wave"/>
+      </svg>
+      <span class="logo__txt"><b>Blue Harbor</b><em>Comfort Solutions</em></span>
     </a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#services" data-es="Servicios">Services</a>
-      <a href="#club">Harbor Club</a>
-      <a href="#tools" data-es="Herramientas">Tools</a>
-      <a href="#faq" data-es="Preguntas">FAQ</a>
-    </nav>
-    <div class="header__actions">
+    <ul class="links">
+      <li><a href="#services" data-go="1" data-es="Servicios">Services</a></li>
+      <li><a href="#club" data-go="2">Club</a></li>
+      <li><a href="#tools" data-go="3" data-es="Herramientas">Tools</a></li>
+      <li><a href="#book" data-go="4" data-es="Agendar">Book</a></li>
+    </ul>
+    <div class="nav__right">
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang__btn" data-lang="es" aria-pressed="false">ES</button>
-        <span class="lang__pill" aria-hidden="true"></span>
+        <button type="button" data-lang="en" class="is-on" aria-pressed="true">EN</button><span>/</span><button type="button" data-lang="es" aria-pressed="false">ES</button>
       </div>
-      <a href="#book" class="btn btn--primary btn--sm magnetic" data-es="Agendar servicio">Schedule service</a>
-      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+      <button type="button" class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-  <nav class="mobile-menu__nav" aria-label="Mobile">
-    <a href="#services" data-es="Servicios">Services</a>
-    <a href="#club">Harbor Club</a>
-    <a href="#tools" data-es="Herramientas">Tools</a>
-    <a href="#faq" data-es="Preguntas">FAQ</a>
-    <a href="#book" class="btn btn--primary" data-es="Agendar servicio">Schedule service</a>
+  <!-- glyph column = scene index -->
+  <nav class="glyphs" aria-label="Scenes">
+    <button type="button" data-go="0" aria-label="Home"><svg viewBox="0 0 16 16"><path d="M8 1v14M5 5h6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Services"><svg viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg></button>
+    <button type="button" data-go="2" aria-label="Harbor Club"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></button>
+    <button type="button" data-go="3" aria-label="Tools"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="1.4" class="f"/><circle cx="8" cy="2.5" r="1.1" class="f"/><circle cx="8" cy="13.5" r="1.1" class="f"/><circle cx="2.5" cy="8" r="1.1" class="f"/><circle cx="13.5" cy="8" r="1.1" class="f"/></svg></button>
+    <button type="button" data-go="4" aria-label="Book"><svg viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13"/></svg></button>
   </nav>
-  <p class="mobile-menu__foot">Charleston, SC · info@blueharborsolutions.com</p>
-</div>
 
-<main id="top">
+  <!-- ================= SCENE 0 · HERO ================= -->
+  <section class="sc sc-hero" data-scene="0" aria-label="Blue Harbor Comfort Solutions">
+    <h1 class="h-title"><span id="hTitle" data-es="Ingeniería de confort para el Lowcountry.">Engineering comfort for the Lowcountry.</span></h1>
+    <p class="h-body"><span data-es="Mantenimiento de aire acondicionado, calentadores de agua y propiedades en Charleston. Puntuales, transparentes y por escrito.">HVAC, water heater and property maintenance across Charleston. On time, transparent and in writing.</span></p>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero">
-  <div class="hero__media" aria-hidden="true">
-    <img src="assets/img/hero-ravenel-bridge.jpg" alt="" class="hero__img" fetchpriority="high">
-    <div class="hero__shade"></div>
-  </div>
-  <div class="hero__inner wrap">
-    <div class="hero__copy">
-      <p class="eyebrow eyebrow--light reveal-load" style="--d:.1s"><span class="dot-live"></span><span data-es="Charleston, Carolina del Sur · Desde 2026">Charleston, South Carolina · Est. 2026</span></p>
-      <h1 class="hero__title">
-        <span class="line"><span class="word" data-es="Confort">Lowcountry</span></span>
-        <span class="line"><span class="word" data-es="Lowcountry,">comfort,</span> <span class="word word--accent" data-es="diseñado">engineered</span></span>
-        <span class="line"><span class="word" data-es="para durar.">to last.</span></span>
-      </h1>
-      <p class="hero__lead reveal-load" style="--d:.9s" data-es="Mantenimiento de aire acondicionado, calentadores de agua y cuidado preventivo para hogares y negocios en el área de Charleston. Puntuales, transparentes y con todo por escrito.">HVAC maintenance, water heater service and preventive care for homes and businesses across the Charleston area. On time, transparent and documented in writing.</p>
-      <div class="hero__ctas reveal-load" style="--d:1.05s">
-        <a href="#book" class="btn btn--primary btn--lg magnetic"><span data-es="Agendar mantenimiento">Book a tune-up</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#club" class="btn btn--glass btn--lg magnetic" data-es="Ver Harbor Club">See Harbor Club</a>
-      </div>
+    <a href="#book" class="wxcard" data-go="4" id="wx" aria-label="Local weather. Book a tune-up">
+      <span class="wxcard__img" aria-hidden="true"></span>
+      <span class="wxcard__in">
+        <span class="wxcard__top"><span class="wxcard__ic" id="wxIcon"></span><span class="wxcard__lbl" data-es="Afuera">Outside</span></span>
+        <span class="wxcard__temp"><span id="wxTemp">--</span><span class="u" id="wxUnit">°F</span></span>
+        <span class="wxcard__place" id="wxPlace">&nbsp;</span>
+      </span>
+    </a>
+    <p class="wxtip" id="wxTip">&nbsp;</p>
+
+    <div class="caps">
+      <div class="cap c1"><div class="mi"><b>01</b><span data-es="Llegada a tiempo,<br>ventana confirmada.">On-time arrival,<br>confirmed window.</span></div></div>
+      <div class="cap c2"><div class="mi"><b>02</b><span data-es="Precio por escrito<br>antes del trabajo.">Written price<br>before any work.</span></div></div>
+      <div class="cap c3"><div class="mi"><b>03</b><span data-es="Tu casa queda<br>limpia, siempre.">Your home is<br>left clean, always.</span></div></div>
+      <div class="cap c4"><div class="mi"><b>04</b><span data-es="Si algo falla,<br>volvemos.">If it isn't right,<br>we come back.</span></div></div>
     </div>
+  </section>
 
-    <!-- 3D thermostat stage + live local weather -->
-    <div class="hero__stage reveal-load" style="--d:.6s">
-      <div class="stage3d stage3d--hero" data-3d="thermostat" aria-hidden="true"></div>
-      <div class="wx" id="wx" aria-live="polite">
-        <div class="wx__row">
-          <span class="wx__icon" id="wxIcon" aria-hidden="true"></span>
-          <div class="wx__main">
-            <span class="wx__label mono" data-es="Afuera ahora">Outside now</span>
-            <span class="wx__temp"><span id="wxTemp">--</span><button type="button" class="wx__unit mono" id="wxUnit" aria-label="Switch units">°F</button></span>
-          </div>
-          <div class="wx__meta">
-            <span class="wx__place" id="wxPlace" data-es="Buscando tu ubicación…">Finding your location…</span>
-            <span class="wx__cond" id="wxCond">&nbsp;</span>
-          </div>
-        </div>
-        <p class="wx__tip" id="wxTip">&nbsp;</p>
-        <button type="button" class="wx__precise" id="wxPrecise" data-es="Usar mi ubicación exacta">Use my precise location</button>
-      </div>
+  <!-- ================= SCENE 1 · SERVICES ================= -->
+  <section class="sc sc-side" data-scene="1" aria-label="Services">
+    <h2 class="s-title" data-in data-lag="0" data-es="Todo lo que<br>mantiene tu casa<br>cómoda.">Everything that<br>keeps your home<br>comfortable.</h2>
+    <p class="s-para" data-in data-lag="100" data-es="Aire acondicionado, bombas de calor, calentadores de agua y mantenimiento de propiedades residenciales y comerciales en todo Charleston. Revisamos, limpiamos y documentamos cada equipo para que los problemas pequeños nunca se vuelvan emergencias.">Air conditioning, heat pumps, water heaters and preventive maintenance for residential and commercial properties across Charleston. We inspect, clean and document every system so small problems never become emergencies.</p>
+    <a href="#book" class="s-arrow" data-go="4" data-in data-lag="100" aria-label="Book a service"><svg viewBox="0 0 26 26"><path d="M3 23 23 3M8 3h15v15"/></svg></a>
+    <div class="cards">
+      <a href="#book" class="card" data-go="4" data-svc="AC / heat pump tune-up" data-in data-lag="0"><span class="card__img" style="background-image:url(assets/img/tech-residential-condenser.jpg)"></span><span class="card__lbl" data-es="AC y bombas de calor">AC &amp; heat pumps</span></a>
+      <a href="#book" class="card" data-go="4" data-svc="Water heater service" data-in data-lag="150"><span class="card__img" style="background-image:url(assets/img/water-heater-piping.jpg)"></span><span class="card__lbl" data-es="Calentadores">Water heaters</span></a>
+      <a href="#book" class="card" data-go="4" data-svc="Commercial / property maintenance" data-in data-lag="300"><span class="card__img" style="background-image:url(assets/img/tech-commercial-gauges.jpg)"></span><span class="card__lbl" data-es="Comercial">Commercial</span></a>
     </div>
-  </div>
-  <a href="#promise" class="hero__scroll" aria-label="Scroll down"><span class="hero__mouse"><span></span></span></a>
-</section>
+  </section>
 
-<!-- ============ PROMISE STRIP ============ -->
-<section class="promise" id="promise">
-  <div class="wrap promise__grid">
-    <div class="promise__item" data-reveal><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 13v11l7 4"/></svg><div><strong data-es="Llegada a tiempo">On-time arrival</strong><span data-es="Ventana confirmada, avisos si algo cambia.">Confirmed window, updates if anything changes.</span></div></div>
-    <div class="promise__item" data-reveal><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="11" y="6" width="26" height="36" rx="4"/><path d="M17 17h14M17 24h14M17 31h8"/></svg><div><strong data-es="Precio antes del trabajo">Price before work</strong><span data-es="Estimado por escrito. Sin sorpresas.">Written estimate. No surprises.</span></div></div>
-    <div class="promise__item" data-reveal><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M14 40V22l10-8 10 8v18"/><path d="M20 40v-9h8v9"/></svg><div><strong data-es="Tu casa, limpia">Your home, left clean</strong><span data-es="Cubrebotas y limpieza al terminar.">Shoe covers and a clean-up.</span></div></div>
-    <div class="promise__item" data-reveal><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 9 11v11c0 9 6.5 17 15 21 8.5-4 15-12 15-21V11L24 5Z"/><path d="m17 24 5 5 9-10"/></svg><div><strong data-es="Lo dejamos bien">We make it right</strong><span data-es="Si algo no quedó bien, volvemos.">If something isn't right, we come back.</span></div></div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="section services" id="services">
-  <div class="wrap split">
-    <div class="split__stage"><div class="stage3d" data-3d="condenser" aria-hidden="true"></div></div>
-    <div class="split__body">
-      <p class="eyebrow" data-reveal data-es="Lo que hacemos">What we do</p>
-      <h2 class="section__title" data-reveal data-es="Todo lo que mantiene tu edificio cómodo.">Everything that keeps your building comfortable.</h2>
-      <div class="svc-list">
-        <a href="#book" class="svc-row" data-reveal data-svc="AC / heat pump tune-up">
-          <span class="svc-row__ic"><svg viewBox="0 0 32 32"><path d="M16 4v24M6 10l20 12M26 10 6 22"/></svg></span>
-          <span class="svc-row__txt"><strong data-es="AC y bombas de calor">AC &amp; heat pumps</strong><span data-es="Limpieza de serpentines, refrigerante, prueba eléctrica y drenaje.">Coil cleaning, refrigerant, electrical and drain checks.</span></span>
-          <span class="svc-row__go" aria-hidden="true">→</span>
-        </a>
-        <a href="#book" class="svc-row" data-reveal data-svc="Water heater service">
-          <span class="svc-row__ic"><svg viewBox="0 0 32 32"><rect x="9" y="4" width="14" height="24" rx="5"/><path d="M13 20c0-2 3-3 3-6 0 3 3 4 3 6a3 3 0 0 1-6 0Z"/></svg></span>
-          <span class="svc-row__txt"><strong data-es="Calentadores de agua">Water heaters</strong><span data-es="Drenado, ánodo, válvula de seguridad y equipos sin tanque.">Flushing, anode, safety valve and tankless care.</span></span>
-          <span class="svc-row__go" aria-hidden="true">→</span>
-        </a>
-        <a href="#book" class="svc-row" data-reveal data-svc="Harbor Club membership">
-          <span class="svc-row__ic"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg></span>
-          <span class="svc-row__txt"><strong data-es="Mantenimiento preventivo">Preventive maintenance</strong><span data-es="Visitas de primavera y otoño con historial de servicio.">Spring and fall visits with a service history.</span></span>
-          <span class="svc-row__go" aria-hidden="true">→</span>
-        </a>
-        <a href="#book" class="svc-row" data-reveal data-svc="Commercial / property maintenance">
-          <span class="svc-row__ic"><svg viewBox="0 0 32 32"><path d="M5 28V8l11-4 11 4v20M11 13h3M18 13h3M11 19h3M18 19h3"/></svg></span>
-          <span class="svc-row__txt"><strong data-es="Propiedades residenciales y comerciales">Residential &amp; commercial properties</strong><span data-es="Arrendadores, alquileres, oficinas, locales y HOAs.">Landlords, rentals, offices, retail and HOAs.</span></span>
-          <span class="svc-row__go" aria-hidden="true">→</span>
-        </a>
-        <a href="#book" class="svc-row" data-reveal data-svc="Refrigeration">
-          <span class="svc-row__ic"><svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="3"/><path d="M7 13h18M11 8v2M11 17v4"/></svg></span>
-          <span class="svc-row__txt"><strong data-es="Refrigeración">Refrigeration</strong><span data-es="Cuidado preventivo para equipos de refrigeración comercial.">Preventive care for commercial refrigeration.</span></span>
-          <span class="svc-row__go" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HARBOR CLUB ============ -->
-<section class="section club" id="club">
-  <div class="wrap">
-    <header class="club__head">
-      <div>
-        <p class="eyebrow" data-reveal data-es="Membresía de mantenimiento">Maintenance membership</p>
-        <h2 class="section__title" data-reveal data-es="Únete al Harbor Club.">Join the Harbor Club.</h2>
-        <p class="section__lead" data-reveal data-es="Mantenimiento programado, prioridad en la agenda y precios de miembro. Nosotros llevamos el calendario.">Scheduled maintenance, priority booking and member pricing. We keep the calendar for you.</p>
-        <div class="seg" role="tablist" aria-label="Property type" data-reveal>
-          <button type="button" role="tab" class="seg__btn is-active" aria-selected="true" data-plan="res" data-es="Residencial">Residential</button>
-          <button type="button" role="tab" class="seg__btn" aria-selected="false" data-plan="com" data-es="Comercial">Commercial</button>
-          <span class="seg__pill" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="stage3d stage3d--sm" data-3d="compressor" aria-hidden="true"></div>
-    </header>
-
-    <div class="plan-set is-active" data-set="res">
-      <article class="plan" data-reveal>
-        <h3>Harbor Essential</h3>
-        <p class="plan__for" data-es="Un sistema, una vez al año">One system, once a year</p>
-        <ul><li data-es="1 mantenimiento de AC al año">1 AC tune-up per year</li><li data-es="1 drenado del calentador">1 water heater flush</li><li data-es="Reporte con fotos">Report with photos</li></ul>
-        <a href="#book" class="btn btn--ghost" data-plan-pick="Harbor Essential" data-es="Elegir plan">Choose plan</a>
-      </article>
-      <article class="plan plan--featured" data-reveal>
+  <!-- ================= SCENE 2 · HARBOR CLUB ================= -->
+  <section class="sc sc-side" data-scene="2" aria-label="Harbor Club">
+    <h2 class="s-title" data-in data-lag="0" data-es="Únete al<br>Harbor<br>Club.">Join the<br>Harbor<br>Club.</h2>
+    <p class="s-para" data-in data-lag="100" data-es="Una membresía de mantenimiento pensada para el clima de Charleston. Nosotros llevamos el calendario: visitas de primavera y otoño, prioridad en la agenda y precios de miembro.">A maintenance membership built for the Charleston climate. We keep the calendar for you: spring and fall visits, priority booking and member pricing.</p>
+    <p class="s-offer" data-in data-lag="100"><b data-es="Oferta de lanzamiento">Launch offer</b> <span data-es="Precio especial en tu primer mantenimiento.">Opening pricing on your first tune-up.</span></p>
+    <div class="cards cards--plans">
+      <a href="#book" class="card plan" data-go="4" data-plan="Harbor Essential" data-in data-lag="0">
+        <span class="plan__k">Essential</span>
+        <span class="plan__l"><span data-es="1 mantenimiento de AC al año">1 AC tune-up a year</span><span data-es="1 drenado del calentador">1 water heater flush</span><span data-es="Reporte con fotos">Report with photos</span></span>
+        <span class="card__lbl" data-es="Elegir">Choose</span>
+      </a>
+      <a href="#book" class="card plan plan--hot" data-go="4" data-plan="Harbor Plus" data-in data-lag="150">
         <span class="plan__badge" data-es="Más popular">Most popular</span>
-        <h3>Harbor Plus</h3>
-        <p class="plan__for" data-es="Pensado para el clima de Charleston">Built for the Charleston climate</p>
-        <ul><li data-es="2 visitas de HVAC: primavera y otoño">2 HVAC visits: spring and fall</li><li data-es="Servicio completo del calentador">Full water heater service</li><li data-es="Prioridad en la agenda">Priority scheduling</li><li data-es="Descuento de miembro en reparaciones">Member discount on repairs</li></ul>
-        <a href="#book" class="btn btn--primary magnetic" data-plan-pick="Harbor Plus" data-es="Elegir plan">Choose plan</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3>Harbor Premier</h3>
-        <p class="plan__for" data-es="Varios sistemas o propiedades">Multiple systems or properties</p>
-        <ul><li data-es="Harbor Plus en cada sistema">Harbor Plus on every system</li><li data-es="Inspecciones entre inquilinos">Turnover inspections</li><li data-es="Un solo contacto">One point of contact</li></ul>
-        <a href="#book" class="btn btn--ghost" data-plan-pick="Harbor Premier" data-es="Elegir plan">Choose plan</a>
-      </article>
+        <span class="plan__k">Plus</span>
+        <span class="plan__l"><span data-es="2 visitas: primavera y otoño">2 visits: spring and fall</span><span data-es="Servicio completo del calentador">Full water heater service</span><span data-es="Prioridad y descuento de miembro">Priority and member discount</span></span>
+        <span class="card__lbl" data-es="Elegir">Choose</span>
+      </a>
+      <a href="#book" class="card plan" data-go="4" data-plan="Harbor Premier" data-in data-lag="300">
+        <span class="plan__k">Premier</span>
+        <span class="plan__l"><span data-es="Plus en cada sistema">Plus on every system</span><span data-es="Arrendadores y comercios">Landlords and businesses</span><span data-es="Un solo contacto">One point of contact</span></span>
+        <span class="card__lbl" data-es="Elegir">Choose</span>
+      </a>
     </div>
-    <div class="plan-set" data-set="com" hidden>
-      <article class="plan" data-reveal>
-        <h3 data-es="Local comercial">Storefront</h3>
-        <p class="plan__for" data-es="Comercios y oficinas pequeñas">Small retail and offices</p>
-        <ul><li data-es="Revisión trimestral de filtros">Quarterly filter checks</li><li data-es="2 inspecciones de HVAC al año">2 HVAC inspections a year</li><li data-es="Servicio del calentador">Water heater service</li></ul>
-        <a href="#book" class="btn btn--ghost" data-plan-pick="Commercial · Storefront" data-es="Pedir cotización">Get a quote</a>
-      </article>
-      <article class="plan plan--featured" data-reveal>
-        <span class="plan__badge" data-es="Recomendado">Recommended</span>
-        <h3>Property Partner</h3>
-        <p class="plan__for" data-es="Administradores y HOAs">Property managers and HOAs</p>
-        <ul><li data-es="Calendario para cada edificio">Schedule for every building</li><li data-es="Unidades de techo y split">Rooftop and split systems</li><li data-es="Inventario de equipos con fotos">Equipment inventory with photos</li><li data-es="Resumen mensual">Monthly summary</li></ul>
-        <a href="#book" class="btn btn--primary magnetic" data-plan-pick="Commercial · Property Partner" data-es="Pedir cotización">Get a quote</a>
-      </article>
-      <article class="plan" data-reveal>
-        <h3 data-es="A la medida">Custom Scope</h3>
-        <p class="plan__for" data-es="Equipos o calendarios especiales">Unusual equipment or schedules</p>
-        <ul><li data-es="Recorrido del sitio">Site walk-through</li><li data-es="Plan escrito para tu sitio">Written site plan</li><li data-es="Coordinación con especialistas">Specialist coordination</li></ul>
-        <a href="#book" class="btn btn--ghost" data-plan-pick="Commercial · Custom Scope" data-es="Pedir cotización">Get a quote</a>
-      </article>
-    </div>
-    <p class="club__offer" data-reveal><span class="mono" data-es="Oferta de lanzamiento">Launch offer</span> <span data-es="Precio especial de apertura en tu primer mantenimiento. Pregunta al agendar.">Opening-season pricing on your first tune-up. Ask when you book.</span></p>
-  </div>
-</section>
+  </section>
 
-<!-- ============ TOOLS ============ -->
-<section class="section tools" id="tools">
-  <div class="wrap">
-    <header class="tools__head">
-      <div class="stage3d stage3d--sm" data-3d="heater" aria-hidden="true"></div>
-      <div>
-        <p class="eyebrow" data-reveal data-es="Herramientas para tu hogar">Homeowner tools</p>
-        <h2 class="section__title" data-reveal data-es="Respuestas rápidas, sin llamar.">Quick answers, no phone call needed.</h2>
-      </div>
-    </header>
-    <div class="tabs" data-reveal>
-      <div class="tabs__list" role="tablist" aria-label="Tools">
-        <button type="button" role="tab" class="tab is-active" aria-selected="true" data-tab="check" data-es="Chequeo">System check</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="replace" data-es="¿Reparar o reemplazar?">Repair or replace?</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="filter" data-es="Filtro">Filter schedule</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="age" data-es="Edad del calentador">Water heater age</button>
-        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="savings" data-es="Ahorro">Savings</button>
+  <!-- ================= SCENE 3 · TOOLS ================= -->
+  <section class="sc sc-side" data-scene="3" aria-label="Homeowner tools">
+    <h2 class="s-title" data-in data-lag="0" data-es="Respuestas<br>rápidas, sin<br>llamar.">Quick<br>answers, no<br>phone call.</h2>
+    <p class="s-para" data-in data-lag="100" data-es="Herramientas de Blue Harbor para saber cuándo dar mantenimiento, si conviene reparar o reemplazar, y si llegamos a tu zona.">Blue Harbor tools to know when your system needs care, whether to repair or replace, and whether we cover your area.</p>
+    <div class="panel" data-in data-lag="150">
+      <div class="tabs" role="tablist" aria-label="Tools">
+        <button type="button" role="tab" class="tab is-on" aria-selected="true" data-tab="check" data-es="Chequeo">System check</button>
+        <button type="button" role="tab" class="tab" aria-selected="false" data-tab="replace" data-es="¿Reparar?">Repair or replace</button>
         <button type="button" role="tab" class="tab" aria-selected="false" data-tab="zip" data-es="Cobertura">Coverage</button>
       </div>
-
-      <div class="tabs__panel is-active" data-panel="check" role="tabpanel">
+      <div class="tp is-on" data-tp="check">
         <div class="quiz" id="quiz">
-          <div class="quiz__progress"><span id="quizBar"></span></div>
-          <div class="quiz__step is-active" data-step="0">
-            <p class="quiz__q mono"><span data-es="Pregunta">Question</span> 1 / 3</p>
-            <h3 data-es="¿Cuándo fue el último servicio de tu AC?">When was your AC last serviced?</h3>
-            <div class="quiz__opts">
-              <button type="button" class="opt" data-score="0" data-es="Hace menos de 6 meses">Less than 6 months ago</button>
-              <button type="button" class="opt" data-score="1" data-es="Entre 6 y 12 meses">6 to 12 months ago</button>
-              <button type="button" class="opt" data-score="2" data-es="Hace más de un año">More than a year ago</button>
-              <button type="button" class="opt" data-score="2" data-es="La verdad no sé">I honestly don't know</button>
-            </div>
-          </div>
-          <div class="quiz__step" data-step="1">
-            <p class="quiz__q mono"><span data-es="Pregunta">Question</span> 2 / 3</p>
-            <h3 data-es="¿Has notado alguno de estos?">Have you noticed any of these?</h3>
-            <div class="quiz__opts">
-              <button type="button" class="opt" data-score="2" data-es="Poco flujo de aire o aire tibio">Weak airflow or warm air</button>
-              <button type="button" class="opt" data-score="3" data-es="Hielo en las líneas o agua cerca de la unidad">Ice on the lines or water near the unit</button>
-              <button type="button" class="opt" data-score="1" data-es="Facturas de luz más altas">Higher power bills than last year</button>
-              <button type="button" class="opt" data-score="0" data-es="Todo parece normal">Everything seems normal</button>
-            </div>
-          </div>
-          <div class="quiz__step" data-step="2">
-            <p class="quiz__q mono"><span data-es="Pregunta">Question</span> 3 / 3</p>
-            <h3 data-es="¿Cómo está tu calentador de agua?">How is your water heater doing?</h3>
-            <div class="quiz__opts">
-              <button type="button" class="opt" data-score="2" data-es="Ruidos o golpeteos">Rumbling or popping sounds</button>
-              <button type="button" class="opt" data-score="3" data-es="Agua oxidada o humedad en la base">Rusty water or moisture at the base</button>
-              <button type="button" class="opt" data-score="1" data-es="El agua caliente se acaba antes">Hot water runs out sooner</button>
-              <button type="button" class="opt" data-score="0" data-es="Funciona bien">Works fine</button>
-            </div>
-          </div>
-          <div class="quiz__step quiz__result" data-step="3">
-            <div class="gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60a50 50 0 0 1 100 0" class="gauge__track"/><path d="M10 60a50 50 0 0 1 100 0" class="gauge__fill" id="gaugeFill"/></svg><span class="gauge__label mono" id="gaugeLabel">—</span></div>
-            <h3 id="resultTitle">—</h3>
-            <p id="resultText">—</p>
-            <div class="quiz__actions">
-              <a href="#book" class="btn btn--primary magnetic" data-es="Agendar esta visita">Book this visit</a>
-              <button type="button" class="btn btn--ghost" id="quizRestart" data-es="Empezar de nuevo">Start over</button>
-            </div>
-          </div>
+          <div class="qs is-on" data-q="0"><p class="qn">1 / 3</p><h3 data-es="¿Cuándo fue el último servicio de tu AC?">When was your AC last serviced?</h3>
+            <div class="opts"><button type="button" data-s="0" data-es="Hace menos de 6 meses">Under 6 months ago</button><button type="button" data-s="1" data-es="6 a 12 meses">6 to 12 months</button><button type="button" data-s="2" data-es="Más de un año / no sé">Over a year / not sure</button></div></div>
+          <div class="qs" data-q="1"><p class="qn">2 / 3</p><h3 data-es="¿Has notado algo raro?">Noticed anything off?</h3>
+            <div class="opts"><button type="button" data-s="2" data-es="Poco aire o aire tibio">Weak or warm air</button><button type="button" data-s="3" data-es="Hielo o agua cerca de la unidad">Ice or water near the unit</button><button type="button" data-s="0" data-es="Todo normal">All normal</button></div></div>
+          <div class="qs" data-q="2"><p class="qn">3 / 3</p><h3 data-es="¿Y el calentador de agua?">And the water heater?</h3>
+            <div class="opts"><button type="button" data-s="2" data-es="Ruidos o agua oxidada">Noises or rusty water</button><button type="button" data-s="1" data-es="El agua caliente dura menos">Hot water runs out sooner</button><button type="button" data-s="0" data-es="Funciona bien">Works fine</button></div></div>
+          <div class="qs qr" data-q="3"><p class="qn" id="qrLbl">—</p><h3 id="qrT">—</h3><p id="qrD">—</p>
+            <div class="qr__act"><a href="#book" data-go="4" class="pill pill--solid" data-es="Agendar">Book a visit</a><button type="button" class="pill" id="qrAgain" data-es="Repetir">Start over</button></div></div>
         </div>
       </div>
-
-      <div class="tabs__panel" data-panel="replace" role="tabpanel" hidden>
-        <div class="tool">
-          <div class="tool__inputs">
-            <label class="range"><span><span data-es="Edad del equipo">System age</span> <strong class="mono" id="rrAgeOut">10</strong></span><input type="range" id="rrAge" min="0" max="25" value="10"></label>
-            <label class="range"><span><span data-es="Costo de la reparación">Repair estimate</span> <strong class="mono" id="rrCostOut">$450</strong></span><input type="range" id="rrCost" min="100" max="3000" step="50" value="450"></label>
-            <p class="tool__hint" data-es="Regla de los $5,000: edad × costo. Por encima de 5,000, suele convenir reemplazar.">The $5,000 rule of thumb: age × repair cost. Above 5,000, replacement usually makes more sense.</p>
-          </div>
-          <div class="tool__out">
-            <div class="dial-out" id="rrDial"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60a50 50 0 0 1 100 0" class="gauge__track"/><path d="M10 60a50 50 0 0 1 100 0" class="gauge__fill" id="rrFill"/></svg><span class="mono dial-out__n" id="rrScore">4,500</span></div>
-            <h4 id="rrTitle">—</h4><p id="rrText">—</p>
-          </div>
-        </div>
+      <div class="tp" data-tp="replace">
+        <label class="rng"><span><span data-es="Edad del equipo">System age</span><b id="rrA">10</b></span><input type="range" id="rrAge" min="0" max="25" value="10"></label>
+        <label class="rng"><span><span data-es="Costo de reparación">Repair cost</span><b id="rrC">$450</b></span><input type="range" id="rrCost" min="100" max="3000" step="50" value="450"></label>
+        <div class="rr"><b id="rrS">4,500</b><span id="rrT">—</span></div>
+        <p class="hint" data-es="Regla de los $5,000: edad × costo. Más de 5,000 → considera reemplazar.">$5,000 rule: age × cost. Above 5,000 → consider replacing.</p>
       </div>
-
-      <div class="tabs__panel" data-panel="filter" role="tabpanel" hidden>
-        <div class="tool">
-          <div class="tool__inputs">
-            <label class="select"><span data-es="Tipo de filtro">Filter type</span>
-              <select id="flType"><option value="30" data-es="1&quot; fibra de vidrio">1" fiberglass</option><option value="90" selected data-es="1&quot; plisado">1" pleated</option><option value="180" data-es="4&quot; media">4" media</option></select>
-            </label>
-            <div class="stepper"><span data-es="Mascotas">Pets</span><div><button type="button" data-step="-1" aria-label="Fewer pets">−</button><output class="mono" id="flPets">0</output><button type="button" data-step="1" aria-label="More pets">+</button></div></div>
-            <label class="switch"><input type="checkbox" id="flAllergy"><span data-es="Alguien con alergias o asma">Someone with allergies or asthma</span></label>
-            <label class="select"><span data-es="Último cambio">Last changed</span><input type="date" id="flDate"></label>
-          </div>
-          <div class="tool__out">
-            <div class="filter-viz" aria-hidden="true"><span id="flDirt"></span></div>
-            <h4><span data-es="Cambia tu filtro cada">Change your filter every</span> <span class="mono" id="flDays">90</span> <span data-es="días">days</span></h4>
-            <p id="flNext">—</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabs__panel" data-panel="age" role="tabpanel" hidden>
-        <div class="tool">
-          <div class="tool__inputs">
-            <label class="select"><span data-es="Tipo">Type</span>
-              <select id="whType"><option value="gas" data-es="Tanque de gas">Gas tank</option><option value="elec" selected data-es="Tanque eléctrico">Electric tank</option><option value="tankless" data-es="Sin tanque">Tankless</option></select>
-            </label>
-            <label class="range"><span><span data-es="Año de instalación">Year installed</span> <strong class="mono" id="whYearOut">2016</strong></span><input type="range" id="whYear" min="1996" max="2026" value="2016"></label>
-          </div>
-          <div class="tool__out">
-            <div class="life"><div class="life__bar"><span id="whBar"></span><i id="whMark"></i></div><div class="life__scale mono"><span>0</span><span id="whMax">15</span></div></div>
-            <h4 id="whTitle">—</h4><p id="whText">—</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabs__panel" data-panel="savings" role="tabpanel" hidden>
-        <div class="tool">
-          <div class="tool__inputs">
-            <label class="range"><span><span data-es="Factura mensual">Monthly bill</span> <strong class="mono" id="svBillOut">$180</strong></span><input type="range" id="svBill" min="50" max="600" step="10" value="180"></label>
-            <label class="range"><span><span data-es="Grados de ajuste">Setback</span> <strong class="mono" id="svDegOut">7°F</strong></span><input type="range" id="svDeg" min="0" max="10" value="7"></label>
-            <label class="range"><span><span data-es="Horas al día">Hours per day</span> <strong class="mono" id="svHrsOut">8 h</strong></span><input type="range" id="svHrs" min="0" max="16" value="8"></label>
-            <p class="tool__hint" data-es="Estimado basado en la guía del Departamento de Energía (~1% por grado por cada 8 horas).">Estimate based on Department of Energy guidance (~1% per degree per 8 hours).</p>
-          </div>
-          <div class="tool__out">
-            <span class="eyebrow" data-es="Ahorro anual estimado">Estimated yearly savings</span>
-            <div class="big-num mono" id="svOut">$0</div>
-            <p id="svText">—</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabs__panel" data-panel="zip" role="tabpanel" hidden>
-        <div class="tool">
-          <div class="tool__inputs">
-            <label class="select"><span data-es="Tu código postal">Your ZIP code</span><input type="text" id="zipIn" inputmode="numeric" maxlength="5" placeholder="29492"></label>
-            <button type="button" class="btn btn--primary" id="zipBtn" data-es="Verificar">Check coverage</button>
-          </div>
-          <div class="tool__out">
-            <div class="zip-badge" id="zipBadge"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-12.5 14-24a14 14 0 1 0-28 0c0 11.5 14 24 14 24Z"/><circle cx="24" cy="20" r="5"/></svg></div>
-            <h4 id="zipTitle" data-es="Escribe tu código postal">Enter your ZIP code</h4>
-            <p id="zipText" data-es="Atendemos el área Tri-County de Charleston.">We serve the Charleston Tri-County area.</p>
-          </div>
-        </div>
+      <div class="tp" data-tp="zip">
+        <div class="zip"><input type="text" id="zipIn" inputmode="numeric" maxlength="5" placeholder="29492" aria-label="ZIP code"><button type="button" class="pill pill--solid" id="zipBtn" data-es="Verificar">Check</button></div>
+        <p class="zip__r" id="zipR" data-es="Atendemos el área Tri-County de Charleston.">We serve the Charleston Tri-County area.</p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ BOOKING ============ -->
-<section class="section book" id="book">
-  <div class="book__bg" aria-hidden="true"></div>
-  <div class="wrap book__grid">
-    <div class="book__copy">
-      <p class="eyebrow eyebrow--light" data-reveal data-es="Agenda en línea">Book online</p>
-      <h2 class="section__title section__title--light" data-reveal data-es="Agenda en menos de un minuto.">Book in under a minute.</h2>
-      <p class="book__lead" data-reveal data-es="Elige el servicio y un horario. Confirmamos tu ventana de llegada.">Pick a service and a time window. We confirm your arrival window.</p>
-      <div class="stage3d stage3d--book" data-3d="fan" aria-hidden="true"></div>
-      <div class="ccard" data-reveal><span class="ccard__k mono" data-es="Correo">Email</span><span class="ccard__v" id="emailText">info@blueharborsolutions.com</span><button type="button" class="ccard__copy" id="copyEmail" data-es="Copiar">Copy</button></div>
-    </div>
-
-    <form class="wizard" id="wizard" novalidate data-reveal>
-      <ol class="wizard__steps" aria-hidden="true">
-        <li class="is-active"><span>1</span><em data-es="Servicio">Service</em></li>
-        <li><span>2</span><em data-es="Horario">Time</em></li>
-        <li><span>3</span><em data-es="Datos">Details</em></li>
-      </ol>
-      <fieldset class="wz is-active" data-wz="0">
-        <legend data-es="¿Qué necesitas?">What do you need?</legend>
-        <div class="svc-pick">
-          <label><input type="radio" name="service" value="AC / heat pump tune-up" checked><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24M6 10l20 12M26 10 6 22"/></svg><b data-es="Mantenimiento de AC">AC tune-up</b></span></label>
-          <label><input type="radio" name="service" value="AC not cooling / repair diagnosis"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v14"/><circle cx="16" cy="25" r="1.5"/><circle cx="16" cy="16" r="13"/></svg><b data-es="El AC no enfría">AC not cooling</b></span></label>
-          <label><input type="radio" name="service" value="Water heater service"><span><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="5"/><path d="M13 20c0-2 3-3 3-6 0 3 3 4 3 6a3 3 0 0 1-6 0Z"/></svg><b data-es="Calentador de agua">Water heater</b></span></label>
-          <label><input type="radio" name="service" value="Harbor Club membership"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 5 7v8c0 7 5 12 11 14 6-2 11-7 11-14V7L16 3Z"/></svg><b>Harbor Club</b></span></label>
-          <label><input type="radio" name="service" value="Commercial / property maintenance"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V8l11-4 11 4v20M11 13h3M18 13h3M11 19h3M18 19h3"/></svg><b data-es="Comercial">Commercial</b></span></label>
-          <label><input type="radio" name="service" value="Other"><span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="24" cy="16" r="2"/></svg><b data-es="Otro">Other</b></span></label>
+  <!-- ================= SCENE 4 · BOOK ================= -->
+  <section class="sc sc-side" data-scene="4" aria-label="Book service">
+    <h2 class="s-title" data-in data-lag="0" data-es="Agenda tu<br>visita con<br>Blue Harbor.">Book your<br>Blue Harbor<br>visit.</h2>
+    <p class="s-para" data-in data-lag="100" data-es="Elige el servicio y una ventana de llegada. Tu solicitud se prepara como un correo para nuestro equipo y te confirmamos el horario.">Pick a service and an arrival window. Your request is prepared as an email to our team, and we confirm the time with you.</p>
+    <p class="s-mail" data-in data-lag="100"><span id="mailTxt">info@blueharborsolutions.com</span><button type="button" class="pill" id="copyMail" data-es="Copiar">Copy</button></p>
+    <form class="panel wiz" id="wiz" novalidate data-in data-lag="150">
+      <ol class="wiz__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+      <div class="wz is-on" data-wz="0">
+        <h3 data-es="¿Qué necesitas?">What do you need?</h3>
+        <div class="chips">
+          <label><input type="radio" name="svc" value="AC / heat pump tune-up" checked><span data-es="Mantenimiento AC">AC tune-up</span></label>
+          <label><input type="radio" name="svc" value="AC not cooling"><span data-es="El AC no enfría">AC not cooling</span></label>
+          <label><input type="radio" name="svc" value="Water heater service"><span data-es="Calentador">Water heater</span></label>
+          <label><input type="radio" name="svc" value="Harbor Club membership"><span>Harbor Club</span></label>
+          <label><input type="radio" name="svc" value="Commercial / property maintenance"><span data-es="Comercial">Commercial</span></label>
         </div>
-        <label class="switch switch--urgent"><input type="checkbox" id="wzUrgent"><span data-es="Es urgente (sin aire, fuga de agua)">It's urgent (no cooling, water leak)</span></label>
-        <div class="wz__nav"><span></span><button type="button" class="btn btn--primary" data-next data-es="Continuar">Continue</button></div>
-      </fieldset>
-      <fieldset class="wz" data-wz="1">
-        <legend data-es="Elige un día y una ventana">Pick a day and a window</legend>
-        <div class="days" id="wzDays" role="radiogroup" aria-label="Day"></div>
-        <div class="windows" role="radiogroup" aria-label="Time window">
-          <label><input type="radio" name="window" value="8–11 AM" checked><span><b data-es="Mañana">Morning</b><i class="mono">8–11 AM</i></span></label>
-          <label><input type="radio" name="window" value="11 AM–2 PM"><span><b data-es="Mediodía">Midday</b><i class="mono">11–2 PM</i></span></label>
-          <label><input type="radio" name="window" value="2–5 PM"><span><b data-es="Tarde">Afternoon</b><i class="mono">2–5 PM</i></span></label>
+        <label class="urgent"><input type="checkbox" id="urgent"><span data-es="Es urgente">It's urgent</span></label>
+        <div class="wz__nav"><span></span><button type="button" class="pill pill--solid" data-next data-es="Continuar">Continue</button></div>
+      </div>
+      <div class="wz" data-wz="1">
+        <h3 data-es="Día y ventana">Day and window</h3>
+        <div class="days" id="days"></div>
+        <div class="chips">
+          <label><input type="radio" name="win" value="8–11 AM" checked><span>8–11 AM</span></label>
+          <label><input type="radio" name="win" value="11 AM–2 PM"><span>11–2 PM</span></label>
+          <label><input type="radio" name="win" value="2–5 PM"><span>2–5 PM</span></label>
         </div>
-        <p class="wz__hint" data-es="Es una ventana preferida. La confirmamos contigo.">This is a preferred window. We confirm it with you.</p>
-        <div class="wz__nav"><button type="button" class="btn btn--ghost" data-prev data-es="Atrás">Back</button><button type="button" class="btn btn--primary" data-next data-es="Continuar">Continue</button></div>
-      </fieldset>
-      <fieldset class="wz" data-wz="2">
-        <legend data-es="Tus datos">Your details</legend>
-        <div class="form__row">
-          <div class="field"><input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="f-name" data-es="Nombre completo">Full name</label></div>
-          <div class="field"><input id="f-phone" name="phone" type="tel" placeholder=" " autocomplete="tel" required><label for="f-phone" data-es="Teléfono">Phone</label></div>
+        <div class="wz__nav"><button type="button" class="pill" data-prev data-es="Atrás">Back</button><button type="button" class="pill pill--solid" data-next data-es="Continuar">Continue</button></div>
+      </div>
+      <div class="wz" data-wz="2">
+        <h3 data-es="Tus datos">Your details</h3>
+        <div class="fields">
+          <input id="fName" type="text" autocomplete="name" placeholder="Full name" data-ph-es="Nombre completo" aria-label="Full name">
+          <input id="fPhone" type="tel" autocomplete="tel" placeholder="Phone" data-ph-es="Teléfono" aria-label="Phone">
+          <input id="fEmail" type="email" autocomplete="email" placeholder="Email" data-ph-es="Correo" aria-label="Email">
+          <input id="fZip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP" aria-label="ZIP code">
         </div>
-        <div class="form__row">
-          <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email" data-es="Correo electrónico">Email</label></div>
-          <div class="field"><input id="f-zip" name="zip" type="text" inputmode="numeric" placeholder=" " maxlength="5"><label for="f-zip" data-es="Código postal">ZIP code</label></div>
-        </div>
-        <div class="field"><textarea id="f-msg" name="message" rows="3" placeholder=" "></textarea><label for="f-msg" data-es="Cuéntanos del equipo o el problema">Tell us about the equipment or issue</label></div>
-        <p class="form__err" id="formErr" role="alert" hidden></p>
-        <div class="wz__nav"><button type="button" class="btn btn--ghost" data-prev data-es="Atrás">Back</button><button type="submit" class="btn btn--primary magnetic" data-es="Preparar solicitud">Prepare request</button></div>
-      </fieldset>
-      <div class="form__done" id="formDone" hidden>
-        <div class="form__check"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg></div>
+        <p class="err" id="err" hidden></p>
+        <div class="wz__nav"><button type="button" class="pill" data-prev data-es="Atrás">Back</button><button type="submit" class="pill pill--solid" data-es="Preparar solicitud">Prepare request</button></div>
+      </div>
+      <div class="wz" data-wz="3">
         <h3 data-es="Tu solicitud está lista">Your request is ready</h3>
-        <p data-es="Envíala desde tu app de correo, o cópiala y envíala a info@blueharborsolutions.com.">Send it from your email app, or copy it and email it to info@blueharborsolutions.com.</p>
-        <pre class="form__summary" id="formSummary"></pre>
-        <div class="form__doneActions">
-          <a class="btn btn--primary" id="mailtoLink" href="mailto:info@blueharborsolutions.com" data-es="Abrir en mi correo">Open in email app</a>
-          <button type="button" class="btn btn--ghost" id="copySummary" data-es="Copiar">Copy request</button>
-          <button type="button" class="btn btn--ghost" id="formReset" data-es="Nueva solicitud">New request</button>
-        </div>
+        <pre class="sum" id="sum"></pre>
+        <div class="wz__nav"><a class="pill pill--solid" id="mailto" href="mailto:info@blueharborsolutions.com" data-es="Abrir correo">Open email</a><button type="button" class="pill" id="copySum" data-es="Copiar">Copy</button><button type="button" class="pill" id="newReq" data-es="Nueva">New</button></div>
       </div>
     </form>
-  </div>
-</section>
+    <p class="legal" data-in data-lag="300"><span>© <span id="yr">2026</span> Blue Harbor Comfort Solutions · Charleston, SC 29492</span><span data-es="Servicios sujetos a los requisitos de licencia de Carolina del Sur. Fotos: Pexels y Unsplash. Clima: Open-Meteo.">Services subject to South Carolina licensing requirements. Photos: Pexels and Unsplash. Weather: Open-Meteo.</span></p>
+  </section>
 
-<!-- ============ FAQ ============ -->
-<section class="section faq" id="faq">
-  <div class="wrap faq__grid">
-    <header class="section__head">
-      <p class="eyebrow" data-reveal data-es="Preguntas">Questions</p>
-      <h2 class="section__title" data-reveal data-es="Bueno saberlo.">Good to know.</h2>
-      <p class="brands-line" data-reveal data-es="Damos servicio a todas las marcas principales: Carrier, Trane, Lennox, Goodman, Rheem, Daikin, A. O. Smith, Rinnai y más.">We service all major brands: Carrier, Trane, Lennox, Goodman, Rheem, Daikin, A. O. Smith, Rinnai and more.</p>
-    </header>
-    <div class="acc" data-reveal>
-      <details class="acc__item" open><summary data-es="¿Cada cuánto se debe dar servicio al AC?">How often should an AC be serviced?</summary><div class="acc__body"><p data-es="Dos veces al año en el clima de Charleston: en primavera y en otoño.">Twice a year in the Charleston climate: spring and fall.</p></div></details>
-      <details class="acc__item"><summary data-es="¿Cuánto cuesta un mantenimiento?">How much does a tune-up cost?</summary><div class="acc__body"><p data-es="Depende del número y tipo de equipos. Siempre recibes el precio por escrito antes de empezar.">It depends on the number and type of systems. You always get the price in writing before we start.</p></div></details>
-      <details class="acc__item"><summary data-es="¿Instalan sistemas nuevos?">Do you install new systems?</summary><div class="acc__body"><p data-es="Hoy nos enfocamos en mantenimiento. Para instalaciones te conectamos con contratistas licenciados de confianza.">Our focus today is maintenance. For installations we connect you with trusted licensed contractors.</p></div></details>
-      <details class="acc__item"><summary data-es="¿Trabajan con administradores de propiedades?">Do you work with property managers?</summary><div class="acc__body"><p data-es="Sí. Programamos visitas en varias propiedades y enviamos un resumen por dirección.">Yes. We schedule visits across multiple properties and send a summary per address.</p></div></details>
-      <details class="acc__item"><summary>¿Hablan español?</summary><div class="acc__body"><p data-es="¡Sí! Atendemos en inglés y en español.">Yes, we serve customers in English and Spanish.</p></div></details>
-    </div>
-  </div>
-</section>
+  <div class="counter" aria-hidden="true"><b id="cNow">01</b><span></span><em>05</em></div>
+  <div class="hint-scroll" id="hintScroll" aria-hidden="true"><span></span><em data-es="Desliza">Scroll</em></div>
 
+  <!-- overlay menu -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <ul>
+      <li><a href="#" data-go="0"><b>00</b><span data-es="Inicio">Home</span></a></li>
+      <li><a href="#services" data-go="1"><b>01</b><span data-es="Servicios">Services</span></a></li>
+      <li><a href="#club" data-go="2"><b>02</b><span>Harbor Club</span></a></li>
+      <li><a href="#tools" data-go="3"><b>03</b><span data-es="Herramientas">Tools</span></a></li>
+      <li><a href="#book" data-go="4"><b>04</b><span data-es="Agendar">Book</span></a></li>
+    </ul>
+    <p>info@blueharborsolutions.com · Charleston, SC</p>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="wrap footer__grid">
-    <div class="footer__brand">
-      <a href="#top" class="brand brand--light"><img src="assets/logo-mark.svg" alt="" width="44" height="44"><span class="brand__text"><span class="brand__name">Blue Harbor</span><span class="brand__sub">Comfort Solutions</span></span></a>
-      <p data-es="Mantenimiento de propiedades residenciales y comerciales, mantenimiento preventivo, y mantenimiento de sistemas HVAC y de calentamiento de agua en Charleston, SC.">Residential and commercial property maintenance, preventive maintenance, and HVAC and water heating system maintenance in Charleston, SC.</p>
-    </div>
-    <div class="footer__col">
-      <h4 data-es="Servicios">Services</h4>
-      <a href="#services" data-es="Mantenimiento de AC">AC maintenance</a>
-      <a href="#services" data-es="Calentadores de agua">Water heaters</a>
-      <a href="#club">Harbor Club</a>
-      <a href="#tools" data-es="Herramientas">Homeowner tools</a>
-    </div>
-    <div class="footer__col">
-      <h4 data-es="Compañía">Company</h4>
-      <a href="#book" data-es="Agendar servicio">Schedule service</a>
-      <a href="#faq" data-es="Preguntas">FAQ</a>
-      <a href="mailto:info@blueharborsolutions.com?subject=Careers" data-es="Trabaja con nosotros">Careers</a>
-    </div>
-    <div class="footer__col">
-      <h4 data-es="Contacto">Contact</h4>
-      <span>info@blueharborsolutions.com</span>
-      <span>Charleston, SC 29492</span>
-      <span>English · Español</span>
-    </div>
-  </div>
-  <div class="wrap footer__legal">
-    <p>© <span id="year">2026</span> Blue Harbor Comfort Solutions. <span data-es="Todos los derechos reservados.">All rights reserved.</span></p>
-    <p class="footer__lic" data-es="Los servicios se prestan sujetos a los requisitos de licencia aplicables en Carolina del Sur. Las marcas mencionadas pertenecen a sus dueños; no implican afiliación. Clima: Open-Meteo.">Services are provided subject to applicable South Carolina licensing requirements. Brand names belong to their owners and do not imply affiliation. Weather data: Open-Meteo.</p>
-    <p class="footer__credit" data-es="Fotografía: Pexels y Unsplash. Gráficos 3D con Three.js.">Photography: Pexels and Unsplash. 3D graphics built with Three.js.</p>
-  </div>
-</footer>
-
-<div class="actionbar" id="actionbar">
-  <a href="#tools" class="actionbar__btn" data-es="Herramientas">Tools</a>
-  <a href="#book" class="btn btn--primary actionbar__cta" data-es="Agendar servicio">Schedule service</a>
-</div>
-<a href="#top" class="to-top" id="toTop" aria-label="Back to top">
-  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="to-top__track"/><circle cx="24" cy="24" r="21" class="to-top__ring" id="toTopRing"/><path d="M24 31V17M17 23l7-7 7 7" class="to-top__arrow"/></svg>
-</a>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="assets/vendor/three.min.js"></script>
 <script src="main.js"></script>
-<script src="scene3d.js"></script>
 </body>
 </html>
