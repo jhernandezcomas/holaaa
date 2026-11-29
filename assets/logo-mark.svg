@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bh-bg" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A7DE1"/>
+      <stop offset="1" stop-color="#0A2347"/>
+    </linearGradient>
+    <linearGradient id="bh-flake" x1="20" y1="8" x2="44" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BFEFFF"/>
+      <stop offset=".55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F2B27A"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bh-bg)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.5"/>
+  <g stroke="url(#bh-flake)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 9.5v24"/>
+    <path d="M21.6 15.5l20.8 12"/>
+    <path d="M42.4 15.5l-20.8 12"/>
+    <path d="M28.2 11.6 32 14.6l3.8-3"/>
+    <path d="M28.2 31.4 32 28.4l3.8 3"/>
+  </g>
+  <g stroke-width="2.8" stroke-linecap="round">
+    <path d="M11 42.5c3.5-3.2 7-3.2 10.5 0s7 3.2 10.5 0 7-3.2 10.5 0 7 3.2 10.5 0" stroke="#8FDcff"/>
+    <path d="M11 51c3.5-3.2 7-3.2 10.5 0s7 3.2 10.5 0 7-3.2 10.5 0 7 3.2 10.5 0" stroke="#8FDCFF" stroke-opacity=".5"/>
+  </g>
+</svg>
