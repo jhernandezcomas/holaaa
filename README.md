@@ -1,19 +1,27 @@
 # Blue Harbor Comfort Solutions — website
 
-Cinematic, bilingual (EN/ES) site for **Blue Harbor Comfort Solutions** (AC repair & maintenance, Charleston, SC).
-No document scroll: one wheel tick, swipe or arrow key moves between six full-screen scenes, each with its own video:
+Bilingual (EN/ES) site for **Blue Harbor Comfort Solutions**: AC repair and maintenance for homes and businesses in Charleston, SC.
 
-1. Home — rooftop AC fans (aerial), "Harbor" wordmark behind cloud banks, live outdoor temperature
-2. Heat — why Lowcountry summers are hard on AC, service cards
-3. Tune-up — the 8 key checks, written report
-4. Hear your AC — synthesized symptom sounds with likely cause and urgency
-5. Harbor Club — membership plans and launch offer
-6. Book — 3-step booking wizard (prepares an email), filter reminder (.ics)
+The page is one long scroll with smooth scrolling (Lenis) and scroll animations (GSAP). It has these sections:
 
-- `index.html` — the whole page (inline CSS and JS)
-- `assets/vid/` — AC footage: real clips (Mixkit) plus animated AC photos with spinning fans (generated from Pexels/Unsplash stills)
-- `assets/img/` — AC photography from Pexels and Unsplash
-- `blue-harbor-website.html` — self-contained build (videos and images inlined)
-- `scroll-version.html` — earlier scroll-driven version
+1. **Home**: full-screen AC video with the big "Blue Harbor" name (nothing covers it) and the live outdoor temperature.
+2. **Promises**: on-time arrival, price before work, a clean home, and we come back if something isn't right.
+3. **Services**: tune-ups, repair, commercial AC and water heaters. On desktop the cards scroll sideways; on phones they stack.
+4. **How we work**: four steps, with the video changing for each step.
+5. **Tune-up checklist**: 8 checks that tick off as you scroll.
+6. **Numbers**: animated counters over an AC video.
+7. **Service area**: town list, a ZIP code checker and an animated map.
+8. **FAQ**
+9. **Request service**: a 3-step form that prepares an email to info@blueharborsolutions.com.
+10. **Footer**: includes a filter-change reminder you can download (.ics).
 
-No build step: serve the folder with any static host.
+## Files
+
+- `index.html`: the whole page (CSS and JS are inline).
+- `assets/vid/`: AC videos.
+- `assets/img/`: AC photos from Pexels and Unsplash.
+- `blue-harbor-website.html`: a self-contained build with the videos, images and libraries all inside one file.
+- `site-preview.html`: the version used for the claude.ai preview.
+- `scroll-version.html`: an earlier version.
+
+There is no build step: serve the folder with any static host. The page respects `prefers-reduced-motion`.
