@@ -5,20 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blue Harbor Comfort Solutions</title>
 <meta name="description" content="Blue Harbor Comfort Solutions: AC repair and maintenance in Charleston, SC.">
-<meta name="theme-color" content="#0b1018">
+<meta name="theme-color" content="#061316">
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&family=Onest:wght@400;500&display=swap">
 <style>
-/* Two-state cinematic stage, designed on a 1440×810 frame (1u = 1px there). */
+/* Palette "Heat & Frost": deep teal night, aqua for cooling, coral for heat.
+   Cinematic stage with six scenes, designed on a 1440×810 frame (1u = 1px there). */
 :root {
-  --deep: #0b1018;
-  --dark: #161d28;
-  --accent: #5d3827;
-  --soft: #c5794b;
-  --ice: #9fd8f5;
-  --light: #e8eef3;
+  --deep: #061316;
+  --dark: #0d2026;
+  --teal: #0f6e74;
+  --aqua: #7fe3e0;
+  --coral: #ff7a59;
+  --sun: #ffb46b;
+  --light: #f1f6f4;
+  --t86: rgba(241,246,244,.86);
+  --t40: rgba(241,246,244,.4);
+  --t18: rgba(241,246,244,.18);
   --u: min(100vw / 1440, 100vh / 810);
   --s: calc(100vw / 1440);
   --mb: 0px;
@@ -33,259 +38,343 @@ body { overscroll-behavior: none; font-family: var(--body); -webkit-font-smoothi
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 ul, ol { list-style: none; }
-:focus-visible { outline: 2px solid var(--soft); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
 
 .stage { position: fixed; inset: 0; overflow: hidden; background: var(--deep); }
-.plate, .cam { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform-origin: center; }
-.plate-h1 { object-position: 45% 62%; filter: brightness(.62) saturate(.78) contrast(1.08); }
-.plate-s2 { opacity: 0; filter: brightness(.5) saturate(.75) contrast(1.1); }
-.cam { opacity: 0; }
-.cam-on .cam { opacity: 1; }
-.tint { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 60% 40%, rgba(159,216,245,.10), transparent 60%), linear-gradient(180deg, rgba(11,16,24,.15), rgba(93,56,39,.12)); mix-blend-mode: soft-light; }
-.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(11,16,24,.72) 0%, rgba(11,16,24,.18) 22%, rgba(11,16,24,0) 40%, rgba(11,16,24,0) 75%, rgba(11,16,24,.35) 100%); }
-.is-s2 .shade, .to-s2 .shade { background: linear-gradient(90deg, rgba(11,16,24,.78) 0%, rgba(11,16,24,.35) 40%, rgba(11,16,24,0) 65%), linear-gradient(180deg, rgba(11,16,24,.72) 0%, rgba(11,16,24,.18) 22%, rgba(11,16,24,0) 40%, rgba(11,16,24,0) 75%, rgba(11,16,24,.35) 100%); }
+.plates { position: absolute; inset: 0; }
+.plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: center; opacity: 0; will-change: transform, opacity, filter; }
+.plate.on { opacity: 1; }
+.grade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(15,110,116,.28), rgba(6,19,22,.15) 45%, rgba(255,122,89,.14)); mix-blend-mode: soft-light; }
+.sweep { position: absolute; inset: -20%; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,122,89,.2) 47%, rgba(127,227,224,.18) 53%, transparent 65%); mix-blend-mode: screen; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,19,22,.72) 0%, rgba(6,19,22,.18) 22%, rgba(6,19,22,0) 40%, rgba(6,19,22,0) 75%, rgba(6,19,22,.45) 100%); }
+.shade2 { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(90deg, rgba(6,19,22,.9) 0%, rgba(6,19,22,.62) 36%, rgba(6,19,22,.22) 62%, rgba(6,19,22,.5) 100%), linear-gradient(180deg, rgba(6,19,22,.65), rgba(6,19,22,0) 26%, rgba(6,19,22,0) 72%, rgba(6,19,22,.7)); }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-/* foreground: big word behind two marsh dunes */
-.fg { position: absolute; left: 0; right: 0; bottom: 0; height: calc(810 * var(--s)); overflow: hidden; pointer-events: none; }
+/* foreground */
+.fg { position: absolute; left: 0; right: 0; bottom: 0; height: calc(810 * var(--s)); overflow: hidden; pointer-events: none; z-index: 2; }
 .word { position: absolute; left: calc(-44 * var(--s)); top: calc(452 * var(--s)); font: 600 calc(340.6 * var(--s))/1 var(--wide); font-stretch: 125%; letter-spacing: -.035em; color: var(--light); white-space: nowrap; }
 .word span { display: inline-block; transform: scaleX(1.05); transform-origin: top left; }
 .word i { display: inline-block; font-style: normal; }
 .mounds { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(810 * var(--s) * .64 + var(--mb)); overflow: visible; }
 
 /* nav */
-.nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: calc(86 * var(--u)); display: flex; align-items: center; justify-content: space-between; padding: 0 calc(30 * var(--u)) 0 calc(26 * var(--u)); }
+.nav { position: absolute; z-index: 6; left: 0; right: 0; top: 0; height: calc(86 * var(--u)); display: flex; align-items: center; justify-content: space-between; padding: 0 calc(30 * var(--u)) 0 calc(26 * var(--u)); }
+.logo { display: flex; align-items: center; gap: calc(12 * var(--u)); }
 .logo svg { width: max(40px, calc(52 * var(--u))); height: auto; display: block; fill: none; stroke: var(--light); stroke-width: 1.6; stroke-linecap: round; }
 .logo .dash { stroke-width: .8; stroke-dasharray: 1.5 3; }
-.links { position: absolute; left: calc(436 * var(--u)); top: 50%; transform: translateY(-50%); display: flex; gap: calc(80 * var(--u)); }
+.logo .w { stroke: var(--aqua); }
+.logo b { font: 600 max(12px, calc(14 * var(--u)))/1.1 var(--wide); font-stretch: 115%; letter-spacing: .02em; text-transform: uppercase; }
+.logo b em { display: block; font: 400 max(9px, calc(9 * var(--u)))/1.3 var(--body); letter-spacing: .24em; color: var(--coral); font-style: normal; }
+.links { position: absolute; left: calc(436 * var(--u)); top: 50%; transform: translateY(-50%); display: flex; gap: calc(64 * var(--u)); }
 .links li { overflow: hidden; }
-.links a, .links button { display: inline-block; padding: 6px 0; line-height: 14px; font-size: max(11px, calc(12.5 * var(--u))); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; opacity: .92; transition: opacity .3s; }
-.links a:hover, .links button:hover { opacity: .6; }
-.nav__r { display: flex; align-items: center; gap: calc(28 * var(--u)); }
-.lang { font-size: max(11px, calc(12 * var(--u))); font-weight: 500; letter-spacing: .04em; padding: 6px 2px; opacity: .92; }
+.links button { display: inline-block; padding: 6px 0; line-height: 14px; font-size: max(11px, calc(12.5 * var(--u))); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; opacity: .92; transition: opacity .3s, color .3s; }
+.links button:hover { opacity: .6; }
+.links button.on { color: var(--aqua); }
+.nav__r { display: flex; align-items: center; gap: calc(26 * var(--u)); }
+.lang { font-size: max(11px, calc(12 * var(--u))); font-weight: 500; letter-spacing: .04em; padding: 6px 2px; }
+.cta { height: max(32px, calc(36 * var(--u))); padding: 0 calc(18 * var(--u)); display: inline-flex; align-items: center; border-radius: 999px; background: var(--coral); color: var(--deep); font-size: max(11px, calc(12 * var(--u))); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; transition: background .3s; }
+.cta:hover { background: var(--sun); }
 .menu { width: max(28px, calc(32 * var(--u))); height: max(28px, calc(24 * var(--u))); display: flex; flex-direction: column; justify-content: center; gap: max(6px, calc(9 * var(--u))); }
 .menu span { display: block; height: 1.5px; background: var(--light); }
 
-/* glyphs */
-.glyphs { position: absolute; z-index: 4; left: calc(32 * var(--u)); top: calc(211 * var(--u)); display: flex; flex-direction: column; gap: calc(13.8 * var(--u)); }
-.glyphs svg { width: max(11px, calc(17 * var(--u))); height: auto; display: block; fill: none; stroke: rgba(232,238,243,.8); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.glyphs svg .f { fill: rgba(232,238,243,.8); stroke: none; }
+/* glyph rail = scene navigation */
+.glyphs { position: absolute; z-index: 5; left: calc(32 * var(--u)); top: calc(211 * var(--u)); display: flex; flex-direction: column; gap: calc(13.8 * var(--u)); }
+.glyphs button { width: 24px; height: 24px; margin: -4px; display: grid; place-items: center; color: rgba(241,246,244,.8); opacity: .5; transition: opacity .4s, color .4s; }
+.glyphs button.on { opacity: 1; color: var(--aqua); }
+.glyphs button:hover { opacity: 1; }
+.glyphs svg { width: max(11px, calc(17 * var(--u))); height: auto; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.glyphs svg .f { fill: currentColor; stroke: none; }
+.counter { position: absolute; z-index: 5; right: calc(30 * var(--u)); top: 50%; transform: translateY(-50%); display: grid; justify-items: center; gap: 10px; font: 300 max(11px, calc(12 * var(--u)))/1 var(--wide); letter-spacing: .08em; }
+.counter span { width: 1px; height: calc(80 * var(--u)); background: var(--t40); position: relative; overflow: hidden; }
+.counter span::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--cp, 16%); background: linear-gradient(var(--aqua), var(--coral)); transition: height 1.2s var(--ease-out); }
+.counter em { font-style: normal; color: var(--t40); }
+.hint { position: absolute; z-index: 5; left: 50%; bottom: calc(72 * var(--u)); transform: translateX(-50%); display: grid; justify-items: center; gap: 8px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(241,246,244,.82); transition: opacity .6s; }
+.hint i { width: 1px; height: 34px; background: linear-gradient(var(--light), transparent); animation: drip 1.8s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes drip { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.pre .hint, .stage:not([data-scene="0"]) .hint { opacity: 0; }
+
+/* scenes */
+.sc { position: absolute; inset: 0; z-index: 3; pointer-events: none; visibility: hidden; }
+.sc.vis { visibility: visible; }
+.sc a, .sc button, .sc input, .sc label, .sc form, .sc .panel { pointer-events: auto; }
+.side [data-in] { opacity: 0; }
+.side.shown [data-in] { opacity: 1; }
+.kick { position: absolute; left: calc(74 * var(--u)); top: calc(96 * var(--u)); font-size: max(11px, calc(11.5 * var(--u))); letter-spacing: .16em; text-transform: uppercase; color: var(--coral); }
+.side h2 { position: absolute; left: calc(74 * var(--u)); top: calc(124 * var(--u)); font: 400 calc(37.7 * var(--u))/calc(43 * var(--u)) var(--wide); font-stretch: 90%; text-transform: uppercase; }
+.side h2 em { font-style: normal; color: var(--aqua); }
+.para { position: absolute; left: calc(74 * var(--u)); top: calc(289 * var(--u)); width: calc(260 * var(--u)); font-size: max(11px, calc(14.2 * var(--u))); line-height: 1.5; color: var(--t86); }
+.arrow { position: absolute; left: calc(73 * var(--u)); top: calc(560 * var(--u)); display: flex; align-items: center; gap: 12px; font-size: max(11px, calc(12 * var(--u))); letter-spacing: .06em; text-transform: uppercase; }
+.arrow svg { width: max(24px, calc(26 * var(--u))); height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; transition: transform .6s var(--ease-out); }
+.arrow:hover svg { transform: translate(3px, -3px); }
 
 /* hero */
-.h1 { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-.h1 a, .h1 button { pointer-events: auto; }
 .h1 h1 { position: absolute; left: calc(38 * var(--u)); top: calc(93 * var(--u)); overflow: hidden; padding-bottom: .08em; font: 400 calc(48.4 * var(--u))/1.2 var(--wide); font-stretch: 100%; letter-spacing: -.012em; word-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .h1 h1 span, .h1 .body span { display: block; }
-.h1 .body { position: absolute; left: calc(1210 * var(--u)); top: calc(99 * var(--u)); width: calc(194 * var(--u)); overflow: hidden; font-size: max(11px, calc(12.6 * var(--u))); line-height: 1.36; color: rgba(232,238,243,.86); }
-.vcard { position: absolute; left: calc(92 * var(--u)); top: calc(206 * var(--u)); width: calc(164 * var(--u)); height: calc(114 * var(--u)); border: 1px solid rgba(232,238,243,.18); background: var(--dark) url(assets/img/ac-unit-brick.jpg) 45% 55% / cover; overflow: hidden; display: grid; place-items: center; }
-.vcard::before { content: ""; position: absolute; inset: 0; background: rgba(11,16,24,.38); transition: background .4s; }
-.vcard:hover::before { background: rgba(11,16,24,.2); }
-.vcard svg { position: relative; width: max(16px, calc(26 * var(--u))); height: auto; fill: none; stroke: var(--light); stroke-width: 1.4; stroke-linejoin: round; }
-.vcard em { position: absolute; left: 8px; bottom: 6px; font-style: normal; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: rgba(232,238,243,.9); }
+.h1 h1 em { font-style: normal; color: var(--aqua); }
+.h1 .body { position: absolute; left: calc(1210 * var(--u)); top: calc(99 * var(--u)); width: calc(194 * var(--u)); overflow: hidden; font-size: max(11px, calc(12.6 * var(--u))); line-height: 1.36; color: var(--t86); }
+.vcard { position: absolute; left: calc(92 * var(--u)); top: calc(206 * var(--u)); width: calc(164 * var(--u)); height: calc(114 * var(--u)); min-width: 120px; min-height: 84px; border: 1px solid var(--t18); background: var(--dark); overflow: hidden; display: grid; place-items: center; }
+.vcard video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vcard::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(6,19,22,.35); transition: background .4s; }
+.vcard:hover::before { background: rgba(6,19,22,.1); }
+.vcard svg { position: relative; z-index: 2; width: max(16px, calc(26 * var(--u))); height: auto; fill: none; stroke: var(--light); stroke-width: 1.4; stroke-linejoin: round; }
+.vcard em { position: absolute; z-index: 2; left: 8px; bottom: 6px; font-style: normal; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
 .caps { position: absolute; left: 0; right: 0; bottom: calc(14 * var(--u)); height: calc(40 * var(--u)); }
 .cap { position: absolute; bottom: 0; overflow: hidden; }
 .cap:nth-child(1) { left: calc(37 * var(--u)); } .cap:nth-child(2) { left: calc(411 * var(--u)); } .cap:nth-child(3) { left: calc(786 * var(--u)); } .cap:nth-child(4) { left: calc(1173 * var(--u)); }
 .mi { display: flex; align-items: center; gap: calc(14 * var(--u)); }
 .mi b { font: 300 calc(33.3 * var(--u))/1 var(--wide); font-stretch: 104%; }
-.mi span { border-left: 1px solid rgba(232,238,243,.4); padding-left: calc(12 * var(--u)); font-size: max(11px, calc(11.6 * var(--u))); line-height: 1.3; color: rgba(232,238,243,.82); }
+.mi span { border-left: 1px solid var(--t40); padding-left: calc(12 * var(--u)); font-size: max(11px, calc(11.6 * var(--u))); line-height: 1.3; color: rgba(241,246,244,.82); }
+.mi .hot { color: var(--coral); }
 
-/* section 2 */
-.s2 { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.s2 a, .s2 button { pointer-events: auto; }
-.s2 .ui { opacity: 0; }
-.is-s2 .s2 .ui { opacity: 1; }
-.is-s2 .h1 .hui { opacity: 0; }
-.s2 h2 { position: absolute; left: calc(74 * var(--u)); top: calc(124 * var(--u)); font: 400 calc(37.7 * var(--u))/calc(43 * var(--u)) var(--wide); font-stretch: 90%; text-transform: uppercase; }
-.s2 .para { position: absolute; left: calc(74 * var(--u)); top: calc(289 * var(--u)); width: calc(246 * var(--u)); font-size: max(11px, calc(14.2 * var(--u))); line-height: 1.5; color: rgba(232,238,243,.86); }
-.arrow { position: absolute; left: calc(73 * var(--u)); top: calc(472 * var(--u)); display: flex; align-items: center; gap: 12px; font-size: max(11px, calc(12 * var(--u))); letter-spacing: .06em; text-transform: uppercase; }
-.arrow svg { width: max(24px, calc(26 * var(--u))); height: auto; fill: none; stroke: var(--light); stroke-width: 1.5; transition: transform .6s var(--ease-out); }
-.arrow:hover svg { transform: translate(3px, -3px); }
+/* scene 1: heat stats + cards */
+.stats { position: absolute; left: calc(704 * var(--u)); top: calc(150 * var(--u)); display: flex; gap: calc(40 * var(--u)); }
+.stat { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--t40); width: calc(190 * var(--u)); min-width: 120px; }
+.stat b { font: 300 calc(64 * var(--u))/1 var(--wide); font-stretch: 104%; color: var(--sun); }
+.stat b small { font-size: .4em; }
+.stat span { font-size: max(11px, calc(12.5 * var(--u))); line-height: 1.4; color: var(--t86); }
 .cards { position: absolute; left: calc(704 * var(--u)); top: calc(480 * var(--u)); display: flex; gap: calc(19 * var(--u)); }
-.card { position: relative; width: calc(216 * var(--u)); height: calc(246 * var(--u)); background: var(--dark); border: 1px solid rgba(232,238,243,.12); overflow: hidden; display: block; text-align: left; }
-.card i { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .9s var(--ease-out); filter: brightness(.85) saturate(.85); }
+.card { position: relative; width: calc(216 * var(--u)); height: calc(246 * var(--u)); background: var(--dark); border: 1px solid rgba(241,246,244,.12); overflow: hidden; display: block; text-align: left; flex: none; }
+.card i { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform .9s var(--ease-out); }
 .card:hover i { transform: scale(1.05); }
-.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,16,24,0) 55%, rgba(11,16,24,.55) 100%); pointer-events: none; }
+.card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,19,22,0) 50%, rgba(6,19,22,.7) 100%); pointer-events: none; }
 .card b { position: absolute; z-index: 1; left: calc(16 * var(--u)); bottom: calc(14 * var(--u)); font-size: max(11px, calc(16.5 * var(--u))); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.card small { position: absolute; z-index: 1; right: calc(14 * var(--u)); top: calc(12 * var(--u)); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--aqua); }
 
-/* pre-intro */
-.pre .h1 h1 span, .pre .h1 .body span, .pre .vcard, .pre .mi, .pre .links a, .pre .links button, .pre .menu, .pre .lang, .pre .glyphs, .pre .fg { opacity: 0; }
-.pre .plate-h1 { transform: scale(1.3); }
-.rm.is-s2 .fg { display: none; }
-.rm.is-s2 .plate-s2 { opacity: 1; }
+/* scene 2: tune-up checklist */
+.check { position: absolute; left: calc(690 * var(--u)); top: calc(130 * var(--u)); width: calc(670 * var(--u)); display: grid; grid-template-columns: 1fr 1fr; gap: 0 calc(40 * var(--u)); padding: calc(10 * var(--u)) calc(24 * var(--u)) calc(16 * var(--u)); background: rgba(6,19,22,.72); border: 1px solid var(--t18); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.check li { display: flex; gap: 14px; align-items: baseline; padding: calc(14 * var(--u)) 0; border-bottom: 1px solid var(--t18); font-size: max(12px, calc(15 * var(--u))); }
+.check li b { font: 300 max(12px, calc(13 * var(--u)))/1 var(--wide); color: var(--aqua); min-width: 2ch; }
+.check li span small { display: block; margin-top: 4px; font-size: max(11px, calc(12 * var(--u))); color: rgba(241,246,244,.66); }
+.badge { position: absolute; left: calc(704 * var(--u)); top: calc(600 * var(--u)); display: flex; align-items: center; gap: 16px; padding: 14px 20px 14px 14px; border: 1px solid var(--t18); background: rgba(6,19,22,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.badge svg { width: 40px; height: 40px; fill: none; stroke: var(--aqua); stroke-width: 1.6; flex: none; }
+.badge p { font-size: max(12px, calc(13.5 * var(--u))); line-height: 1.4; color: var(--t86); max-width: 420px; }
+.badge p b { color: var(--light); font-weight: 500; }
 
-/* overlays: menu, booking, sounds */
-.ov { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(8,12,18,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
-.ov.open { opacity: 1; visibility: visible; transition: opacity .5s; }
-.ov__box { position: relative; width: min(640px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 28px; background: #0e151f; border: 1px solid rgba(232,238,243,.18); transform: translateY(24px); transition: transform .7s var(--ease-out); }
-.ov.open .ov__box { transform: none; }
-.ov__x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; display: grid; place-items: center; font-size: 20px; opacity: .8; }
-.ov h3 { font: 400 22px/1.15 var(--wide); font-stretch: 92%; text-transform: uppercase; margin-bottom: 16px; padding-right: 36px; }
-.ov .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); margin-bottom: 8px; display: block; }
-.menu-ov .ov__box { background: transparent; border: 0; width: min(900px, 100%); }
-.menu-ov ul { display: grid; gap: 6px; }
-.menu-ov li { overflow: hidden; }
-.menu-ov li a, .menu-ov li button { display: flex; align-items: baseline; gap: 20px; font: 400 clamp(30px, 6vw, 72px)/1.1 var(--wide); text-transform: uppercase; transform: translateY(105%); transition: transform .8s var(--ease-out), color .3s; text-align: left; }
-.menu-ov.open li a, .menu-ov.open li button { transform: none; }
-.menu-ov li:nth-child(2) a, .menu-ov li:nth-child(2) button { transition-delay: .06s; } .menu-ov li:nth-child(3) button { transition-delay: .12s; } .menu-ov li:nth-child(4) button { transition-delay: .18s; }
-.menu-ov li b { font: 300 .3em var(--wide); color: var(--soft); }
-.menu-ov li a:hover, .menu-ov li button:hover { color: var(--soft); }
-.menu-ov p { margin-top: 30px; font-size: 12px; letter-spacing: .08em; color: rgba(232,238,243,.7); }
+/* scene 3: sounds */
+.snds { position: absolute; left: calc(704 * var(--u)); top: calc(140 * var(--u)); display: grid; grid-template-columns: repeat(2, calc(300 * var(--u))); gap: calc(19 * var(--u)); }
+.snd { position: relative; height: calc(220 * var(--u)); min-height: 120px; border: 1px solid rgba(241,246,244,.14); background: rgba(13,32,38,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden; text-align: left; transition: border-color .3s, background .3s; }
+.snd canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.snd b { position: absolute; left: calc(16 * var(--u)); top: calc(14 * var(--u)); font: 300 max(20px, calc(33.3 * var(--u)))/1 var(--wide); }
+.snd span { position: absolute; left: calc(16 * var(--u)); bottom: calc(14 * var(--u)); font-size: max(11px, calc(15 * var(--u))); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.snd i { position: absolute; right: calc(16 * var(--u)); bottom: calc(14 * var(--u)); width: 32px; height: 32px; border: 1.5px solid var(--light); border-radius: 50%; display: grid; place-items: center; }
+.snd i::before { content: ""; border-left: 9px solid var(--light); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+.snd.on, .snd:hover { border-color: var(--coral); background: rgba(13,32,38,.85); }
+.snd.on i { background: var(--coral); border-color: var(--coral); }
+.snd.on i::before { border: 0; width: 8px; height: 10px; margin: 0; border-left: 3px solid var(--deep); border-right: 3px solid var(--deep); }
+.sndr { position: absolute; left: calc(74 * var(--u)); top: calc(470 * var(--u)); width: calc(420 * var(--u)); min-width: 260px; padding-top: 16px; border-top: 1px solid var(--t18); }
+.sndr .k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); }
+.sndr h4 { margin: 10px 0 8px; font: 400 max(17px, calc(24 * var(--u)))/1.15 var(--wide); text-transform: uppercase; font-stretch: 92%; }
+.sndr p { font-size: max(12px, calc(13.5 * var(--u))); line-height: 1.5; color: var(--t86); }
+.sndr button { margin-top: 12px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--coral); padding: 4px 0; }
+.lvl { display: inline-block; padding: 3px 8px; margin-left: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--deep); vertical-align: middle; }
+.lvl--hi { background: var(--coral); } .lvl--mid { background: var(--sun); }
 
+/* scene 4: plans */
+.plans { position: absolute; left: calc(704 * var(--u)); top: calc(170 * var(--u)); display: flex; gap: calc(19 * var(--u)); }
+.plan { position: relative; width: calc(216 * var(--u)); min-width: 150px; height: calc(400 * var(--u)); min-height: 280px; padding: calc(22 * var(--u)); display: flex; flex-direction: column; gap: 14px; text-align: left; border: 1px solid var(--t18); background: linear-gradient(170deg, rgba(13,32,38,.82), rgba(6,19,22,.9)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color .5s, translate .9s var(--ease-out); flex: none; }
+.plan:hover { border-color: var(--aqua); translate: 0 -6px; }
+.plan--hot { border-color: rgba(127,227,224,.6); background: linear-gradient(170deg, rgba(15,110,116,.6), rgba(6,19,22,.92)); }
+.plan__k { font: 400 max(20px, calc(32 * var(--u)))/1 var(--wide); font-stretch: 90%; text-transform: uppercase; }
+.plan__sub { font-size: max(11px, calc(12 * var(--u))); color: rgba(241,246,244,.7); }
+.plan ul { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--t18); font-size: max(11px, calc(13 * var(--u))); line-height: 1.35; color: var(--t86); }
+.plan li::before { content: "— "; color: var(--aqua); }
+.plan__go { margin-top: auto; font-size: max(11px, calc(12.5 * var(--u))); letter-spacing: .06em; text-transform: uppercase; color: var(--aqua); }
+.plan__badge { position: absolute; top: 12px; right: 12px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--deep); background: var(--aqua); padding: 3px 7px; }
+.offer { position: absolute; left: calc(74 * var(--u)); top: calc(560 * var(--u)); width: calc(260 * var(--u)); min-width: 220px; font-size: max(11px, calc(12.5 * var(--u))); line-height: 1.5; color: var(--t86); }
+.offer b { display: inline-block; margin-bottom: 6px; font-weight: 500; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--deep); background: var(--coral); padding: 3px 8px; }
+
+/* scene 5: booking */
+.panel { position: absolute; left: calc(704 * var(--u)); top: calc(120 * var(--u)); width: calc(620 * var(--u)); min-width: 330px; padding: max(18px, calc(26 * var(--u))); background: rgba(6,19,22,.8); border: 1px solid var(--t18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.panel h3 { font: 400 max(17px, calc(23 * var(--u)))/1.15 var(--wide); text-transform: uppercase; font-stretch: 92%; margin-bottom: 14px; }
+.wdots { display: flex; gap: 6px; margin-bottom: 16px; }
+.wdots li { flex: 1; height: 2px; background: var(--t18); position: relative; overflow: hidden; }
+.wdots li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--aqua), var(--coral)); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
+.wdots li.on::after { transform: scaleX(1); }
+.wz { display: none; } .wz.on { display: block; animation: wzIn .5s var(--ease-out); }
+@keyframes wzIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips label { position: relative; cursor: pointer; }
 .chips input, .days input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-.chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid rgba(232,238,243,.18); font-size: 13px; transition: all .3s; }
-.chips input:checked + span, .days input:checked + span { background: var(--light); color: var(--deep); border-color: var(--light); }
-.chips input:focus-visible + span, .days input:focus-visible + span { outline: 2px solid var(--soft); outline-offset: 2px; }
+.chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border: 1px solid var(--t18); font-size: max(12px, calc(13 * var(--u))); transition: all .3s; }
+.chips input:checked + span, .days input:checked + span { background: var(--aqua); color: var(--deep); border-color: var(--aqua); }
+.chips input:focus-visible + span, .days input:focus-visible + span { outline: 2px solid var(--coral); outline-offset: 2px; }
+.urgent { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: var(--t86); cursor: pointer; }
+.urgent input { accent-color: var(--coral); width: 16px; height: 16px; }
 .days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
 .days label { position: relative; flex: none; cursor: pointer; }
-.days span { display: grid; justify-items: center; width: 56px; padding: 8px 0; border: 1px solid rgba(232,238,243,.18); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; transition: all .3s; }
+.days span { display: grid; justify-items: center; width: 56px; padding: 8px 0; border: 1px solid var(--t18); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; transition: all .3s; }
 .days span b { font: 400 20px/1.1 var(--wide); }
-.urgent { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13px; color: rgba(232,238,243,.86); cursor: pointer; }
-.urgent input { accent-color: var(--soft); width: 16px; height: 16px; }
-.plans { display: grid; gap: 8px; margin-bottom: 18px; }
-.plans[hidden] { display: none; }
-.plan-row { display: grid; grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; text-align: left; padding: 12px 14px; border: 1px solid rgba(232,238,243,.18); min-height: 44px; transition: border-color .3s, background .3s; }
-.plan-row b { font: 400 17px/1 var(--wide); text-transform: uppercase; font-stretch: 90%; }
-.plan-row span { font-size: 12.5px; color: rgba(232,238,243,.86); }
-.plan-row:hover { border-color: var(--soft); }
-.plan-row.is-on { border-color: var(--light); background: rgba(232,238,243,.08); }
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.fields input { height: 44px; padding: 0 14px; background: rgba(232,238,243,.05); border: 1px solid rgba(232,238,243,.18); color: var(--light); font: 400 15px var(--body); border-radius: 0; min-width: 0; }
-.fields input:focus { outline: none; border-color: var(--soft); }
-.wz { display: none; } .wz.on { display: block; animation: wzIn .5s var(--ease-out); }
-@keyframes wzIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.wdots { display: flex; gap: 6px; margin-bottom: 18px; }
-.wdots li { flex: 1; height: 2px; background: rgba(232,238,243,.18); position: relative; overflow: hidden; }
-.wdots li::after { content: ""; position: absolute; inset: 0; background: var(--soft); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease-out); }
-.wdots li.on::after { transform: scaleX(1); }
-.wnav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; }
-.wbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 1px solid rgba(232,238,243,.4); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; transition: all .3s; }
-.wbtn--s { background: var(--light); color: var(--deep); border-color: var(--light); }
-.wbtn--s:hover { background: var(--soft); border-color: var(--soft); color: #fff; }
-.err { margin-top: 10px; color: #f0a07a; font-size: 13px; }
-.sum { max-height: 180px; overflow: auto; padding: 12px 14px; background: rgba(232,238,243,.05); border: 1px solid rgba(232,238,243,.18); font: 400 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: rgba(232,238,243,.86); }
-.snds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-.snd { position: relative; height: 120px; border: 1px solid rgba(232,238,243,.14); background: rgba(22,29,40,.7); overflow: hidden; text-align: left; transition: border-color .3s; }
-.snd canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.snd b { position: absolute; left: 12px; top: 10px; font: 300 22px/1 var(--wide); }
-.snd span { position: absolute; left: 12px; bottom: 10px; font-size: 12px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
-.snd.on, .snd:hover { border-color: var(--soft); }
-.sndr p { font-size: 14px; line-height: 1.5; color: rgba(232,238,243,.86); }
-.sndr h4 { font: 400 18px/1.2 var(--wide); text-transform: uppercase; margin: 6px 0 8px; }
-.lvl { display: inline-block; padding: 3px 8px; margin-left: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--deep); vertical-align: middle; }
-.lvl--hi { background: #e2685a; } .lvl--mid { background: #e8b65a; }
-.toast { position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; background: var(--light); color: var(--deep); font-size: 13px; font-weight: 500; transition: all .4s var(--ease-out); pointer-events: none; }
+.fields input { height: 44px; padding: 0 14px; background: rgba(241,246,244,.05); border: 1px solid var(--t18); color: var(--light); font: 400 15px var(--body); border-radius: 0; min-width: 0; }
+.fields input:focus { outline: none; border-color: var(--aqua); }
+.wnav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 18px; }
+#planTag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--aqua); }
+.wbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--t40); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; transition: all .3s; }
+.wbtn--s { background: var(--coral); color: var(--deep); border-color: var(--coral); }
+.wbtn--s:hover { background: var(--sun); border-color: var(--sun); }
+.err { margin-top: 10px; color: var(--coral); font-size: 13px; }
+.sum { max-height: 170px; overflow: auto; padding: 12px 14px; background: rgba(241,246,244,.05); border: 1px solid var(--t18); font: 400 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--t86); }
+.legal { position: absolute; left: calc(74 * var(--u)); right: calc(30 * var(--u)); bottom: calc(18 * var(--u)); display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 11px; color: rgba(241,246,244,.55); }
+.legal button { color: var(--light); border-bottom: 1px solid var(--t40); font-size: 11px; }
+.mail { position: absolute; left: calc(74 * var(--u)); top: calc(500 * var(--u)); display: grid; gap: 10px; font-size: max(12px, calc(14 * var(--u))); }
+.mail span { color: var(--t86); }
+.mail b { font-weight: 500; user-select: all; }
+
+/* pre-intro */
+.pre .h1 h1 span, .pre .h1 .body span, .pre .vcard, .pre .mi, .pre .links button, .pre .menu, .pre .lang, .pre .cta, .pre .glyphs, .pre .fg, .pre .counter, .pre .logo b { opacity: 0; }
+.pre .plate[data-p="0"] { transform: scale(1.3); }
+
+/* menu overlay */
+.ov { position: fixed; inset: 0; z-index: 20; display: grid; align-content: center; padding: 0 8vw; background: rgba(6,19,22,.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .9s cubic-bezier(.76,0,.24,1), visibility 0s .9s; }
+.ov.open { clip-path: inset(0); visibility: visible; transition: clip-path .9s cubic-bezier(.76,0,.24,1); }
+.ov ul { display: grid; gap: 4px; }
+.ov li { overflow: hidden; }
+.ov li button { display: flex; align-items: baseline; gap: 20px; font: 400 clamp(30px, 6vw, 72px)/1.1 var(--wide); text-transform: uppercase; transform: translateY(105%); transition: transform .8s var(--ease-out), color .3s; }
+.ov.open li button { transform: none; }
+.ov li:nth-child(2) button { transition-delay: .05s; } .ov li:nth-child(3) button { transition-delay: .1s; } .ov li:nth-child(4) button { transition-delay: .15s; } .ov li:nth-child(5) button { transition-delay: .2s; } .ov li:nth-child(6) button { transition-delay: .25s; }
+.ov li b { font: 300 .3em var(--wide); color: var(--coral); }
+.ov li button:hover { color: var(--aqua); }
+.ov__x { position: absolute; top: 24px; right: 28px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; min-height: 24px; }
+.ov p { margin-top: 30px; font-size: 12px; letter-spacing: .06em; color: rgba(241,246,244,.7); }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 30; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; background: var(--aqua); color: var(--deep); font-size: 13px; font-weight: 500; transition: all .4s var(--ease-out); pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- phones & portrait ---------- */
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
   :root { --u: calc(100vw / 390); --mb: 96px; }
   .nav { height: auto; padding: 16px 18px 0; flex-wrap: wrap; }
-  .logo svg { width: 42px; }
-  .links { position: static; transform: none; order: 3; width: 100%; justify-content: space-between; gap: 8px; margin-top: 4px; }
-  .links a, .links button { font-size: 11px; }
+  .logo svg { width: 40px; } .logo b { display: none; }
+  .links { position: static; transform: none; order: 3; width: 100%; justify-content: space-between; gap: 6px; margin-top: 6px; }
+  .links button { font-size: 11px; }
+  .nav__r { gap: 14px; }
+  .cta { height: 32px; padding: 0 14px; font-size: 11px; }
   .menu { width: 30px; height: 28px; gap: 7px; }
-  .shade { background: linear-gradient(180deg, rgba(11,16,24,.9) 0%, rgba(11,16,24,.62) 30%, rgba(11,16,24,.25) 48%, rgba(11,16,24,0) 60%, rgba(11,16,24,.45) 100%) !important; }
-  .h1 h1 { left: 18px; right: 18px; top: 118px; white-space: normal; font-size: min(26px, 6.4vw); line-height: 1.2; }
-  .h1 .body { left: 18px; top: calc(118px + 3 * 1.2 * min(26px, 6.4vw) + 14px); width: min(300px, 60vw); font-size: 12.5px; }
-  .vcard { left: auto; right: 18px; top: calc(118px + 3 * 1.2 * min(26px, 6.4vw) + 14px); width: min(120px, 26vw); height: min(84px, 18vw); }
-  .glyphs { flex-direction: row; left: 18px; top: 94px; gap: 12px; }
+  .shade { background: linear-gradient(180deg, rgba(6,19,22,.9) 0%, rgba(6,19,22,.62) 30%, rgba(6,19,22,.25) 48%, rgba(6,19,22,0) 60%, rgba(6,19,22,.5) 100%); }
+  .shade2 { background: linear-gradient(180deg, rgba(6,19,22,.92) 0%, rgba(6,19,22,.72) 40%, rgba(6,19,22,.6) 70%, rgba(6,19,22,.9) 100%); }
+  .glyphs { flex-direction: row; left: 18px; top: 100px; gap: 14px; }
   .glyphs svg { width: 13px; }
+  .counter, .hint { display: none; }
+  .h1 h1 { left: 18px; right: 18px; top: 128px; white-space: normal; font-size: min(26px, 6.4vw); line-height: 1.2; }
+  .h1 .body { left: 18px; top: calc(128px + 3 * 1.2 * min(26px, 6.4vw) + 14px); width: min(300px, 56vw); font-size: 12.5px; }
+  .vcard { left: auto; right: 18px; top: calc(128px + 3 * 1.2 * min(26px, 6.4vw) + 14px); width: min(130px, 30vw); height: 88px; }
   .caps { left: 18px; right: 18px; bottom: 16px; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .cap { position: static; }
   .mi { gap: 10px; } .mi b { font-size: 22px; } .mi span { font-size: 11px; }
   .fg { height: calc(100vw * 810 / 1440 + 192px); }
-  .s2 h2 { left: 18px; top: 118px; font-size: min(24px, 6vw); line-height: 1.28; }
-  .s2 .para { left: 18px; top: calc(118px + 3 * 1.28 * min(24px, 6vw) + 14px); width: min(330px, calc(100vw - 36px)); font-size: 12.5px; }
-  .arrow { left: 18px; top: auto; bottom: calc(20px + (100vw - 52px) / 3 * 246 / 216 + 14px); }
+  .kick { left: 18px; top: 132px; }
+  .side h2 { left: 18px; top: 152px; font-size: min(24px, 6vw); line-height: 1.25; }
+  .para { left: 18px; top: calc(152px + 3 * 1.25 * min(24px, 6vw) + 12px); width: calc(100vw - 36px); font-size: 12.5px; }
+  .arrow { left: auto; right: 18px; top: 152px; }
+  .stats { left: 18px; right: 18px; top: auto; bottom: calc(24px + (100vw - 52px) / 3 * 246 / 216 + 20px); gap: 14px; }
+  .stat { width: auto; flex: 1; min-width: 0; } .stat b { font-size: 30px; } .stat span { font-size: 11px; }
   .cards { left: 18px; right: 18px; top: auto; bottom: 20px; gap: 8px; }
   .card { width: calc((100vw - 52px) / 3); height: calc((100vw - 52px) / 3 * 246 / 216); }
-  .card b { font-size: 11px; left: 8px; bottom: 8px; }
-  .fields { grid-template-columns: 1fr; }
-  .ov__box { padding: 22px 18px; }
+  .card b { font-size: 11px; left: 8px; bottom: 8px; } .card small { display: none; }
+  .check { left: 18px; right: 18px; width: auto; top: auto; bottom: 104px; grid-template-columns: 1fr; padding: 4px 14px; }
+  .check li { padding: 8px 0; font-size: 13px; } .check li span small { display: none; }
+  .badge { left: 18px; right: 18px; top: auto; bottom: 20px; padding: 10px; } .badge svg { width: 30px; height: 30px; } .badge p { font-size: 12px; }
+  .sc[data-sc="2"] .para, .sc[data-sc="3"] .para, .sc[data-sc="5"] .para { display: none; }
+  .snds { left: 18px; right: 18px; top: auto; bottom: 20px; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .snd { height: 104px; min-height: 0; } .snd b { font-size: 20px; } .snd span { font-size: 11px; } .snd i { width: 28px; height: 28px; }
+  .sndr { left: 18px; right: 18px; width: auto; min-width: 0; top: calc(152px + 3 * 1.25 * min(24px, 6vw) + 10px); } .sndr p { font-size: 12.5px; } .sndr h4 { font-size: 16px; }
+  .plans { left: 0; right: 0; top: auto; bottom: 20px; padding: 0 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .plan { width: 70vw; height: 300px; min-height: 0; scroll-snap-align: start; }
+  .offer { left: 18px; top: calc(152px + 3 * 1.25 * min(24px, 6vw) + 108px); width: calc(100vw - 36px); }
+  .panel { left: 18px; right: 18px; width: auto; min-width: 0; top: auto; bottom: 46px; padding: 16px; }
+  .fields input { height: 40px; font-size: 14px; }
+  .mail { left: 18px; top: calc(152px + 3 * 1.25 * min(24px, 6vw) + 12px); font-size: 12.5px; }
+  .legal { left: 18px; right: 18px; bottom: 12px; gap: 2px 12px; }
+  .legal .long { display: none; }
 }
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) {
   :root { --u: calc(100vw / 760); --mb: 76px; }
-  .h1 h1 { font-size: min(40px, 5.4vw); top: 130px; }
-  .h1 .body { font-size: 14px; width: 300px; top: calc(130px + 3 * 1.2 * min(40px, 5.4vw) + 14px); }
-  .vcard { width: 200px; height: 140px; top: calc(130px + 3 * 1.2 * min(40px, 5.4vw) + 14px); }
-  .links { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: auto; gap: 36px; }
-  .links a, .links button { font-size: 12px; }
+  .h1 h1 { font-size: min(40px, 5.4vw); }
+  .links { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: auto; gap: 30px; }
   .caps { grid-template-columns: repeat(4, 1fr); }
   .fg { height: calc(100vw * 810 / 1440 + 152px); }
-  .s2 h2 { font-size: min(34px, 4.6vw); }
-  .cards { gap: 14px; }
+  .side h2 { font-size: min(34px, 4.6vw); }
   .card { width: calc((100vw - 92px) / 3); height: calc((100vw - 92px) / 3 * 246 / 216); }
+  .panel { left: 60px; right: 60px; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
   :root { --u: calc(100vh / 470); --mb: 36px; }
-  .links { position: absolute; left: 50%; transform: translate(-50%, -50%); gap: 22px; }
+  .links { position: absolute; left: 50%; transform: translate(-50%, -50%); gap: 20px; }
   .h1 h1 { width: 58vw; white-space: normal; font-size: clamp(15px, 2.6vw, 22px); }
   .h1 .body { left: auto; right: 30px; font-size: 11px; }
-  .vcard, .glyphs, .arrow { display: none; }
-  .caps { bottom: 8px; }
+  .vcard, .glyphs, .arrow, .counter, .hint, .check li span small { display: none; }
   .fg { height: calc(810 * var(--s) + 36px); }
-  .cards { left: auto; right: 30px; top: auto; bottom: 16px; }
-  .card { width: min(150px, 15vw); height: calc(min(150px, 15vw) * 246 / 216); }
+  .panel { top: 60px; bottom: 10px; overflow: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .card i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .card i { transition: none; } .hint i { animation: none; } }
 </style>
 </head>
 <body>
-<main class="stage pre" id="stage">
-  <img class="plate plate-h1" id="plateH" src="assets/img/hero-ac-tech.jpg" alt="" fetchpriority="high" decoding="async">
-  <img class="plate plate-s2" id="plateS" src="assets/img/ac-industrial.jpg" alt="" decoding="async">
-  <canvas class="cam" id="cam" width="1280" height="720" aria-hidden="true"></canvas>
-  <div class="tint" aria-hidden="true"></div>
+<main class="stage pre" id="stage" data-scene="0">
+  <div class="plates" aria-hidden="true">
+    <video class="plate on" data-p="0" src="assets/vid/charleston-drone.mp4" poster="assets/vid/charleston-drone.jpg" muted playsinline loop autoplay preload="auto"></video>
+    <video class="plate" data-p="1" src="assets/vid/heatwave.mp4" poster="assets/vid/heatwave.jpg" muted playsinline loop preload="none"></video>
+    <video class="plate" data-p="2" src="assets/vid/rooftop-ac.mp4" poster="assets/vid/rooftop-ac.jpg" muted playsinline loop preload="none"></video>
+    <video class="plate" data-p="3" src="assets/vid/cooling-fans.mp4" poster="assets/vid/cooling-fans.jpg" muted playsinline loop preload="none"></video>
+    <video class="plate" data-p="4" src="assets/vid/ice-melt.mp4" poster="assets/vid/ice-melt.jpg" muted playsinline loop preload="none"></video>
+    <video class="plate" data-p="5" src="assets/vid/ac-dial.mp4" poster="assets/vid/ac-dial.jpg" muted playsinline loop preload="none"></video>
+  </div>
+  <div class="grade" aria-hidden="true"></div>
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
+  <div class="shade2" id="shade2" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <div class="fg" id="fg" aria-hidden="true">
     <div class="word" id="word"><span><i>H</i><i>a</i><i>r</i><i>b</i><i>o</i><i>r</i></span></div>
-    <svg class="mounds mound-l" id="moundL" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
-    <svg class="mounds mound-r" id="moundR" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
+    <svg class="mounds" id="moundL" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
+    <svg class="mounds" id="moundR" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
   </div>
 
   <header class="nav">
-    <a href="#" class="logo" aria-label="Blue Harbor Comfort Solutions home" id="logo">
+    <a href="#" class="logo" id="logo" aria-label="Blue Harbor Comfort Solutions home">
       <svg viewBox="0 0 56 56" aria-hidden="true">
         <circle cx="28" cy="28" r="26"/><circle cx="28" cy="28" r="21" class="dash"/>
         <path d="M28 14v20M19.3 19l17.4 10M36.7 19 19.3 29M25 16.5l3 2 3-2M25 31.5l3-2 3 2" stroke-width="1.8"/>
-        <path d="M17 41c1.8-1.6 3.7-1.6 5.5 0s3.7 1.6 5.5 0 3.7-1.6 5.5 0 3.7 1.6 5.5 0"/>
-        <path d="M20 45c1.3-1.1 2.7-1.1 4 0s2.7 1.1 4 0 2.7-1.1 4 0 2.7 1.1 4 0"/>
+        <path class="w" d="M17 41c1.8-1.6 3.7-1.6 5.5 0s3.7 1.6 5.5 0 3.7-1.6 5.5 0 3.7 1.6 5.5 0"/>
+        <path class="w" d="M20 45c1.3-1.1 2.7-1.1 4 0s2.7 1.1 4 0 2.7-1.1 4 0 2.7 1.1 4 0"/>
       </svg>
+      <b>Blue Harbor<em>Comfort Solutions</em></b>
     </a>
     <ul class="links">
-      <li><button type="button" data-go="s2" data-es="Reparaciones">Repairs</button></li>
-      <li><button type="button" data-go="s2" data-es="Mantenimiento">Tune-ups</button></li>
-      <li><button type="button" data-open="book" data-plan="Harbor Plus">Club</button></li>
-      <li><button type="button" data-open="sounds" data-es="Sonidos">Sounds</button></li>
-      <li><button type="button" data-open="book" data-es="Agendar">Book</button></li>
+      <li><button type="button" data-go="1" data-es="Calor">Heat</button></li>
+      <li><button type="button" data-go="2" data-es="Mantenimiento">Tune-up</button></li>
+      <li><button type="button" data-go="3" data-es="Sonidos">Sounds</button></li>
+      <li><button type="button" data-go="4">Club</button></li>
+      <li><button type="button" data-go="5" data-es="Agendar">Book</button></li>
     </ul>
     <div class="nav__r">
       <button type="button" class="lang" id="langBtn">ES</button>
+      <button type="button" class="cta" data-go="5" data-es="Agendar">Book now</button>
       <button type="button" class="menu" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
     </div>
   </header>
 
-  <div class="glyphs" aria-hidden="true">
-    <svg viewBox="0 0 16 16"><path d="M8 1v14M5 5h6"/></svg>
-    <svg viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg>
-    <svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg>
-    <svg viewBox="0 0 16 16"><circle class="f" cx="8" cy="8" r="1.3"/><circle class="f" cx="8" cy="2.6" r="1.1"/><circle class="f" cx="8" cy="13.4" r="1.1"/><circle class="f" cx="2.6" cy="8" r="1.1"/><circle class="f" cx="13.4" cy="8" r="1.1"/></svg>
-    <svg viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13"/></svg>
-    <svg viewBox="0 0 16 16"><path class="f" d="M8 0.8 9.6 6.4 15.2 8 9.6 9.6 8 15.2 6.4 9.6 0.8 8 6.4 6.4Z"/></svg>
-    <svg viewBox="0 0 16 16"><path d="M8 1.5 14.5 14H1.5Z"/><path d="M5.5 10.5h5"/></svg>
-  </div>
+  <nav class="glyphs" aria-label="Scenes">
+    <button type="button" data-go="0" aria-label="Home"><svg viewBox="0 0 16 16"><path d="M8 1v14M5 5h6"/></svg></button>
+    <button type="button" data-go="1" aria-label="Heat"><svg viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg></button>
+    <button type="button" data-go="2" aria-label="Tune-up"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg></button>
+    <button type="button" data-go="3" aria-label="Sounds"><svg viewBox="0 0 16 16"><circle class="f" cx="8" cy="8" r="1.3"/><circle class="f" cx="8" cy="2.6" r="1.1"/><circle class="f" cx="8" cy="13.4" r="1.1"/><circle class="f" cx="2.6" cy="8" r="1.1"/><circle class="f" cx="13.4" cy="8" r="1.1"/></svg></button>
+    <button type="button" data-go="4" aria-label="Harbor Club"><svg viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13"/></svg></button>
+    <button type="button" data-go="5" aria-label="Book"><svg viewBox="0 0 16 16"><path class="f" d="M8 .8 9.6 6.4 15.2 8 9.6 9.6 8 15.2 6.4 9.6.8 8 6.4 6.4Z"/></svg></button>
+  </nav>
+  <div class="counter" aria-hidden="true"><b id="cNow">01</b><span></span><em>06</em></div>
+  <div class="hint" aria-hidden="true"><i></i><span data-es="Desliza">Scroll</span></div>
 
-  <!-- HERO -->
-  <section class="h1" aria-label="Blue Harbor AC repair and maintenance">
-    <h1 class="hui"><span id="hTitle" data-es="Aire frío. Reparaciones honestas.">Cold air, clean coils, honest repairs.</span></h1>
-    <p class="body hui"><span id="hBody" data-es="Reparación y mantenimiento de aire acondicionado en Charleston, a tiempo y explicado por escrito.">AC repair and maintenance across Charleston, done on time and explained in writing.</span></p>
-    <button type="button" class="vcard hui" id="vcard" data-open="sounds" aria-label="Hear your AC">
+  <!-- 0 · HERO -->
+  <section class="sc h1 vis" data-sc="0" aria-label="Blue Harbor AC repair and maintenance">
+    <h1><span id="hTitle" data-es="Aire <em>frío</em>. Reparaciones honestas.">Cold air, <em>clean coils</em>, honest repairs.</span></h1>
+    <p class="body"><span id="hBody" data-es="Reparación y mantenimiento de aire acondicionado en Charleston, a tiempo y explicado por escrito.">AC repair and maintenance across Charleston, done on time and explained in writing.</span></p>
+    <button type="button" class="vcard" id="vcard" data-go="3" aria-label="Hear your AC">
+      <video src="assets/vid/cooling-fans.mp4" muted playsinline loop autoplay preload="metadata"></video>
       <svg id="play" viewBox="0 0 24 24"><path d="M7 4 19 12 7 20Z"/></svg>
       <em data-es="Escucha tu AC">Hear your AC</em>
     </button>
-    <div class="caps hui">
+    <div class="caps">
       <div class="cap"><div class="mi"><b>01</b><span data-es="Llegada a tiempo,<br>ventana confirmada.">On-time arrival,<br>confirmed window.</span></div></div>
       <div class="cap"><div class="mi"><b>02</b><span data-es="Precio por escrito<br>antes del trabajo.">Written price<br>before any work.</span></div></div>
       <div class="cap"><div class="mi"><b>03</b><span data-es="Tu casa queda<br>limpia, siempre.">Your home is<br>left clean, always.</span></div></div>
@@ -293,60 +382,81 @@ ul, ol { list-style: none; }
     </div>
   </section>
 
-  <!-- SECTION 2 -->
-  <section class="s2" aria-label="Inside every AC tune-up">
-    <h2 class="ui" id="s2T" data-es="Por dentro<br>de cada<br>mantenimiento.">Inside<br>every AC<br>tune-up.</h2>
-    <p class="para ui" id="s2P" data-es="Limpiamos el serpentín, probamos el capacitor y el contactor, revisamos las presiones del refrigerante, drenamos la línea de condensado y medimos la diferencia de temperatura. Recibes lecturas y fotos por escrito, para que siempre sepas qué necesita tu equipo.">We clean the coil, test the capacitor and contactor, check refrigerant pressures, flush the condensate drain and measure the temperature split. You get the readings and photos in writing, so you always know what your system needs.</p>
-    <button type="button" class="arrow ui" id="s2A" data-open="book" aria-label="Book a visit"><svg viewBox="0 0 26 26"><path d="M3 23 23 3M8 3h15v15"/></svg><span data-es="Agendar">Book a visit</span></button>
+  <!-- 1 · HEAT -->
+  <section class="sc side" data-sc="1" aria-label="Why maintenance matters">
+    <p class="kick" data-in data-lag="0" data-es="Por qué importa">Why it matters</p>
+    <h2 data-in data-lag="0" data-es="El verano aquí<br>es <em>caliente</em><br>y húmedo.">Summer here<br>runs <em>hot</em><br>and humid.</h2>
+    <p class="para" data-in data-lag="100" data-es="En Charleston tu aire acondicionado trabaja casi todo el año. La sal, el polen y la humedad tapan el serpentín y el drenaje. Un equipo limpio enfría mejor, gasta menos y dura más.">In Charleston your AC runs most of the year. Salt air, pollen and humidity clog the coil and the drain. A clean system cools better, costs less to run and lasts longer.</p>
+    <div class="stats">
+      <div class="stat" data-in data-lag="0"><b>91<small>°F</small></b><span data-es="Máxima promedio en julio en Charleston">Average July high in Charleston</span></div>
+      <div class="stat" data-in data-lag="100"><b>2<small>×</small></b><span data-es="Mantenimientos al año que recomendamos">Tune-ups a year we recommend</span></div>
+      <div class="stat" data-in data-lag="200"><b>24</b><span data-es="Puntos revisados en cada visita">Points checked on every visit</span></div>
+    </div>
     <div class="cards">
-      <button type="button" class="card ui" data-open="book" data-svc="AC not cooling / repair"><i style="background-image:url(assets/img/tech-ac-hose.jpg)"></i><b data-es="Reparaciones">Repairs</b></button>
-      <button type="button" class="card ui" data-open="book" data-svc="AC tune-up"><i style="background-image:url(assets/img/tech-commercial-gauges.jpg)"></i><b data-es="Mantenimiento">Tune-ups</b></button>
-      <button type="button" class="card ui" data-open="book" data-plan="Harbor Plus"><i style="background-image:url(assets/img/heat-pump-wall.jpg)"></i><b>Harbor Club</b></button>
+      <button type="button" class="card" data-in data-lag="0" data-go="5" data-svc="AC not cooling / repair"><i style="background-image:url(assets/img/tech-ac-hose.jpg)"></i><small>01</small><b data-es="Reparaciones">Repairs</b></button>
+      <button type="button" class="card" data-in data-lag="150" data-go="5" data-svc="AC tune-up"><i style="background-image:url(assets/img/tech-commercial-gauges.jpg)"></i><small>02</small><b data-es="Mantenimiento">Tune-ups</b></button>
+      <button type="button" class="card" data-in data-lag="300" data-go="4"><i style="background-image:url(assets/img/heat-pump-wall.jpg)"></i><small>03</small><b>Harbor Club</b></button>
     </div>
   </section>
-</main>
 
-<!-- MENU -->
-<div class="ov menu-ov" id="ovMenu" aria-hidden="true">
-  <div class="ov__box">
-    <button type="button" class="ov__x" data-close aria-label="Close">×</button>
-    <ul>
-      <li><a href="#" data-go="h1"><b>01</b><span data-es="Inicio">Home</span></a></li>
-      <li><button type="button" data-go="s2"><b>02</b><span data-es="Mantenimiento">Tune-ups</span></button></li>
-      <li><button type="button" data-open="sounds"><b>03</b><span data-es="Escucha tu AC">Hear your AC</span></button></li>
-      <li><button type="button" data-open="book"><b>04</b><span data-es="Agendar">Book</span></button></li>
-    </ul>
-    <p><span>info@blueharborsolutions.com · Charleston, SC</span> · <button type="button" id="icsBtn" style="text-decoration:underline" data-es="Recordatorio de filtro">Filter reminder</button> · <span data-es="Servicios sujetos a licencias de SC · Fotos: Pexels">Services subject to SC licensing · Photos: Pexels</span></p>
-  </div>
-</div>
+  <!-- 2 · TUNE-UP -->
+  <section class="sc side" data-sc="2" aria-label="Inside every tune-up">
+    <p class="kick" data-in data-lag="0" data-es="El servicio">The service</p>
+    <h2 data-in data-lag="0" data-es="Por dentro<br>de cada<br><em>mantenimiento</em>.">Inside<br>every AC<br><em>tune-up</em>.</h2>
+    <p class="para" data-in data-lag="100" data-es="Revisamos el equipo de punta a punta, medimos lo que importa y fotografiamos todo lo que necesite atención. Cualquier reparación se cotiza primero.">We test the system end to end, measure what matters and photograph anything that needs attention. Any repair is quoted first, never assumed.</p>
+    <button type="button" class="arrow" data-in data-lag="100" data-go="5"><svg viewBox="0 0 26 26"><path d="M3 23 23 3M8 3h15v15"/></svg><span data-es="Agendar un mantenimiento">Book a tune-up</span></button>
+    <ol class="check">
+      <li data-in data-lag="0"><b>01</b><span data-es="Limpieza del serpentín<small>Quita sal, polen y pelusa</small>">Condenser coil cleaning<small>Removes salt, pollen and lint</small></span></li>
+      <li data-in data-lag="60"><b>02</b><span data-es="Capacitor y contactor<small>La falla más común en verano</small>">Capacitor &amp; contactor test<small>The most common summer failure</small></span></li>
+      <li data-in data-lag="120"><b>03</b><span data-es="Presiones del refrigerante<small>Detecta fugas a tiempo</small>">Refrigerant pressures<small>Catches leaks early</small></span></li>
+      <li data-in data-lag="180"><b>04</b><span data-es="Drenaje de condensado<small>Evita agua y moho</small>">Condensate drain flush<small>Prevents water damage and mold</small></span></li>
+      <li data-in data-lag="240"><b>05</b><span data-es="Diferencia de temperatura<small>Mide si enfría como debe</small>">Temperature split (ΔT)<small>Shows if it cools as it should</small></span></li>
+      <li data-in data-lag="300"><b>06</b><span data-es="Motor y aspas<small>Rodamientos y vibración</small>">Fan motor &amp; blades<small>Bearings and vibration</small></span></li>
+      <li data-in data-lag="360"><b>07</b><span data-es="Conexiones eléctricas<small>Apriete y prueba</small>">Electrical connections<small>Tightened and tested</small></span></li>
+      <li data-in data-lag="420"><b>08</b><span data-es="Filtro y termostato<small>Cambio y calibración</small>">Filter &amp; thermostat<small>Replaced and calibrated</small></span></li>
+    </ol>
+    <div class="badge" data-in data-lag="300"><svg viewBox="0 0 40 40"><rect x="8" y="5" width="24" height="30" rx="3"/><path d="M14 14h12M14 20h12M14 26h7"/></svg><p data-es="<b>Reporte por escrito</b> con lecturas y fotos al terminar cada visita.">A <b>written report</b> with readings and photos after every visit.</p></div>
+  </section>
 
-<!-- SOUNDS -->
-<div class="ov" id="ovSounds" aria-hidden="true" role="dialog" aria-label="Hear your AC">
-  <div class="ov__box">
-    <button type="button" class="ov__x" data-close aria-label="Close">×</button>
-    <span class="k" data-es="Exclusivo de Blue Harbor">Only at Blue Harbor</span>
-    <h3 data-es="Escucha lo que tu AC te dice">Hear what your AC is telling you</h3>
+  <!-- 3 · SOUNDS -->
+  <section class="sc side" data-sc="3" aria-label="Hear your AC">
+    <p class="kick" data-in data-lag="0" data-es="Exclusivo de Blue Harbor">Only at Blue Harbor</p>
+    <h2 data-in data-lag="0" data-es="Escucha lo<br>que tu AC<br>te <em>dice</em>.">Hear what<br>your AC is<br><em>telling you</em>.</h2>
+    <p class="para" data-in data-lag="100" data-es="Los aires acondicionados avisan antes de fallar. Toca un sonido, compáralo con el tuyo y te decimos qué suele significar.">Air conditioners warn you before they fail. Tap a sound, compare it with yours and we'll tell you what it usually means.</p>
     <div class="snds">
-      <button type="button" class="snd" data-snd="buzz"><canvas></canvas><b>01</b><span data-es="Zumbido">Buzzing</span></button>
-      <button type="button" class="snd" data-snd="hiss"><canvas></canvas><b>02</b><span data-es="Siseo">Hissing</span></button>
-      <button type="button" class="snd" data-snd="rattle"><canvas></canvas><b>03</b><span data-es="Traqueteo">Rattling</span></button>
-      <button type="button" class="snd" data-snd="squeal"><canvas></canvas><b>04</b><span data-es="Chillido">Squealing</span></button>
+      <button type="button" class="snd" data-in data-lag="0" data-snd="buzz"><canvas></canvas><b>01</b><span data-es="Zumbido">Buzzing</span><i></i></button>
+      <button type="button" class="snd" data-in data-lag="120" data-snd="hiss"><canvas></canvas><b>02</b><span data-es="Siseo">Hissing</span><i></i></button>
+      <button type="button" class="snd" data-in data-lag="240" data-snd="rattle"><canvas></canvas><b>03</b><span data-es="Traqueteo">Rattling</span><i></i></button>
+      <button type="button" class="snd" data-in data-lag="360" data-snd="squeal"><canvas></canvas><b>04</b><span data-es="Chillido">Squealing</span><i></i></button>
     </div>
-    <div class="sndr" aria-live="polite">
-      <span class="k" id="sndK" data-es="Toca un sonido">Tap a sound</span>
+    <div class="sndr" data-in data-lag="150" aria-live="polite">
+      <p class="k" id="sndK" data-es="Toca un sonido">Tap a sound</p>
       <h4 id="sndT" data-es="Sube el volumen">Turn your volume up</h4>
-      <p id="sndD" data-es="Cada sonido es una simulación. Compáralo con el tuyo y te decimos qué suele significar.">Each sound is a simulation. Compare it with yours and we'll tell you what it usually means.</p>
-      <div class="wnav"><span></span><button type="button" class="wbtn wbtn--s" data-open="book" data-svc="Strange AC noise" data-es="Agendar revisión">Book a check</button></div>
+      <p id="sndD" data-es="Cada sonido es una simulación creada para esta página.">Each sound is a simulation made for this page.</p>
+      <button type="button" data-go="5" data-svc="Strange AC noise" data-es="Agendar una revisión →">Book a check →</button>
     </div>
-  </div>
-</div>
+  </section>
 
-<!-- BOOKING -->
-<div class="ov" id="ovBook" aria-hidden="true" role="dialog" aria-label="Book a visit">
-  <div class="ov__box">
-    <button type="button" class="ov__x" data-close aria-label="Close">×</button>
-    <span class="k" data-es="Agenda en línea">Book online</span>
-    <form id="wiz" novalidate>
+  <!-- 4 · CLUB -->
+  <section class="sc side" data-sc="4" aria-label="Harbor Club">
+    <p class="kick" data-in data-lag="0" data-es="Membresía">Membership</p>
+    <h2 data-in data-lag="0" data-es="Fresco todo<br>el año con<br><em>Harbor Club</em>.">Stay cool<br>all year with<br><em>Harbor Club</em>.</h2>
+    <p class="para" data-in data-lag="100" data-es="Nosotros llevamos el calendario: visitas programadas, prioridad en la agenda y precios de miembro.">We keep the calendar for you: scheduled visits, priority booking and member pricing.</p>
+    <p class="offer" data-in data-lag="150"><b data-es="Oferta de lanzamiento">Launch offer</b><br><span data-es="Precio especial de apertura en tu primer mantenimiento. Pregunta al agendar.">Opening-season pricing on your first tune-up. Ask when you book.</span></p>
+    <div class="plans">
+      <button type="button" class="plan" data-in data-lag="0" data-go="5" data-plan="Harbor Essential"><span class="plan__k">Essential</span><span class="plan__sub" data-es="Un sistema, una vez al año">One system, once a year</span><ul><li data-es="1 mantenimiento de AC al año">1 AC tune-up a year</li><li data-es="Reporte con fotos">Photo report</li><li data-es="Recordatorios de filtro">Filter reminders</li></ul><span class="plan__go" data-es="Elegir →">Choose →</span></button>
+      <button type="button" class="plan plan--hot" data-in data-lag="150" data-go="5" data-plan="Harbor Plus"><span class="plan__badge" data-es="Popular">Popular</span><span class="plan__k">Plus</span><span class="plan__sub" data-es="Para el clima de Charleston">Built for Charleston</span><ul><li data-es="2 visitas: primavera y otoño">2 visits: spring and fall</li><li data-es="Drenaje tratado en cada visita">Drain treatment each visit</li><li data-es="Prioridad en la agenda">Priority booking</li><li data-es="Descuento de miembro">Member discount on repairs</li></ul><span class="plan__go" data-es="Elegir →">Choose →</span></button>
+      <button type="button" class="plan" data-in data-lag="300" data-go="5" data-plan="Harbor Premier"><span class="plan__k">Premier</span><span class="plan__sub" data-es="Varios sistemas o propiedades">Multiple systems or properties</span><ul><li data-es="Plus en cada sistema">Plus on every system</li><li data-es="Inspecciones entre inquilinos">Turnover inspections</li><li data-es="Un solo contacto">One point of contact</li></ul><span class="plan__go" data-es="Elegir →">Choose →</span></button>
+    </div>
+  </section>
+
+  <!-- 5 · BOOK -->
+  <section class="sc side" data-sc="5" aria-label="Book a visit">
+    <p class="kick" data-in data-lag="0" data-es="Agenda en línea">Book online</p>
+    <h2 data-in data-lag="0" data-es="Agenda tu<br>visita de<br><em>Blue Harbor</em>.">Book your<br>Blue Harbor<br><em>AC visit</em>.</h2>
+    <p class="para" data-in data-lag="100" data-es="Elige el servicio y una ventana de llegada. Tu solicitud se prepara como un correo para nuestro equipo y te confirmamos el horario.">Pick a service and an arrival window. Your request is prepared as an email to our team, and we confirm the time with you.</p>
+    <p class="mail" data-in data-lag="120"><span data-es="¿Prefieres escribirnos?">Rather write to us?</span><b>info@blueharborsolutions.com</b></p>
+    <form class="panel" id="wiz" novalidate data-in data-lag="150">
       <ol class="wdots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
       <div class="wz on" data-wz="0">
         <h3 data-es="¿Qué necesitas?">What do you need?</h3>
@@ -357,13 +467,8 @@ ul, ol { list-style: none; }
           <label><input type="radio" name="svc" value="Harbor Club membership"><span>Harbor Club</span></label>
           <label><input type="radio" name="svc" value="Commercial AC"><span data-es="AC comercial">Commercial AC</span></label>
         </div>
-        <div class="plans" id="plans" hidden style="margin-top:14px">
-          <button type="button" class="plan-row" data-p="Harbor Essential"><b>Essential</b><span data-es="1 mantenimiento al año + reporte con fotos">1 tune-up a year + photo report</span></button>
-          <button type="button" class="plan-row" data-p="Harbor Plus"><b>Plus</b><span data-es="Primavera y otoño, prioridad y descuento">Spring &amp; fall, priority, member discount</span></button>
-          <button type="button" class="plan-row" data-p="Harbor Premier"><b>Premier</b><span data-es="Plus en cada sistema">Plus on every system</span></button>
-        </div>
         <label class="urgent"><input type="checkbox" id="urgent"><span data-es="Es urgente (sin aire en casa)">It's urgent (no cooling at home)</span></label>
-        <div class="wnav"><span></span><button type="button" class="wbtn wbtn--s" data-next data-es="Continuar">Continue</button></div>
+        <div class="wnav"><span id="planTag"></span><button type="button" class="wbtn wbtn--s" data-next data-es="Continuar">Continue</button></div>
       </div>
       <div class="wz" data-wz="1">
         <h3 data-es="Día y ventana de llegada">Day and arrival window</h3>
@@ -392,7 +497,21 @@ ul, ol { list-style: none; }
         <div class="wnav"><a class="wbtn wbtn--s" id="mailto" href="mailto:info@blueharborsolutions.com" data-es="Abrir mi correo">Open email</a><button type="button" class="wbtn" id="copySum" data-es="Copiar">Copy</button><button type="button" class="wbtn" id="newReq" data-es="Nueva">New</button></div>
       </div>
     </form>
-  </div>
+    <p class="legal" data-in data-lag="300"><span>© <span id="yr">2026</span> Blue Harbor Comfort Solutions · Charleston, SC</span><button type="button" id="icsBtn" data-es="Recordatorio de filtro">Filter reminder</button><span class="long" data-es="Servicios sujetos a licencias de SC · Video: Mixkit, Pexels · Clima: Open-Meteo">Services subject to SC licensing · Video: Mixkit, Pexels · Weather: Open-Meteo</span></p>
+  </section>
+</main>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <button type="button" class="ov__x" id="ovX" data-es="Cerrar">Close</button>
+  <ul>
+    <li><button type="button" data-go="0"><b>01</b><span data-es="Inicio">Home</span></button></li>
+    <li><button type="button" data-go="1"><b>02</b><span data-es="Calor">Heat</span></button></li>
+    <li><button type="button" data-go="2"><b>03</b><span data-es="Mantenimiento">Tune-up</span></button></li>
+    <li><button type="button" data-go="3"><b>04</b><span data-es="Escucha tu AC">Hear your AC</span></button></li>
+    <li><button type="button" data-go="4"><b>05</b><span>Harbor Club</span></button></li>
+    <li><button type="button" data-go="5"><b>06</b><span data-es="Agendar">Book</span></button></li>
+  </ul>
+  <p>info@blueharborsolutions.com · Charleston, SC</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -404,26 +523,27 @@ const stage = $("#stage");
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* */ } } };
 const QOUT = "cubic-bezier(.25,1,.5,1)", COUT = "cubic-bezier(.33,1,.68,1)", CIN = "cubic-bezier(.32,0,.67,0)";
+const N = 6;
 
-/* ---------- language ---------- */
+/* language */
 const lang = store.get("bh-lang") || ((navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en");
 const L = (en, es) => (lang === "es" ? es : en);
 if (lang === "es") { $$("[data-es]").forEach(el => { el.innerHTML = el.dataset.es; }); $$("[data-ph]").forEach(el => { el.placeholder = el.dataset.ph; }); document.documentElement.lang = "es"; }
 $("#langBtn").textContent = lang === "es" ? "EN" : "ES";
 $("#langBtn").setAttribute("aria-label", lang === "es" ? "Switch to English" : "Cambiar a español");
 $("#langBtn").addEventListener("click", () => { store.set("bh-lang", lang === "es" ? "en" : "es"); location.reload(); });
+$("#yr").textContent = new Date().getFullYear();
 
-/* ---------- hero title fits on one line (desktop) ---------- */
 function fitTitle() {
   const h = $(".h1 h1"); h.style.fontSize = "";
   if (getComputedStyle(h).whiteSpace !== "nowrap") return;
-  const u = Math.min(innerWidth / 1440, innerHeight / 810), limit = 1142 * u;
-  const r = document.createRange(); r.selectNodeContents($("#hTitle")); const w = r.getBoundingClientRect().width;
+  const u = Math.min(innerWidth / 1440, innerHeight / 810), r = document.createRange(); r.selectNodeContents($("#hTitle"));
+  const w = r.getBoundingClientRect().width, limit = 1142 * u;
   if (w > limit) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * limit / w) + "px";
 }
 addEventListener("resize", fitTitle);
 
-/* ---------- marsh dunes with copper rim light ---------- */
+/* dunes: dark marsh with an aqua (cool) and coral (heat) rim light */
 (function dunes() {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   ["l", "r"].forEach(side => {
@@ -432,100 +552,34 @@ addEventListener("resize", fitTitle);
     const d = "M" + pts.map(p => p.join(",")).join(" L"), close = side === "l" ? " L720,810 L0,810 Z" : " L720,810 L1440,810 Z", id = "m" + side;
     let grass = "";
     for (let i = 0; i < 60; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], u = i / 60, n = Math.round(7 * (1 - u * .6)); for (let k = 0; k < n; k++) { const t = rnd(), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t + 4, h = (14 + rnd() * 40) * (1 - u * .7), lean = (rnd() - .35) * 16 * (side === "l" ? 1 : -1); grass += `M${x.toFixed(1)},${y.toFixed(1)} Q${(x + lean * .3).toFixed(1)},${(y - h * .6).toFixed(1)} ${(x + lean).toFixed(1)},${(y - h).toFixed(1)} `; } }
-    svg.innerHTML = `<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1714"/><stop offset=".45" stop-color="#0e0d0c"/><stop offset="1" stop-color="#070708"/></linearGradient>
-      <linearGradient id="${id}r" x1="${side === "l" ? 0 : 1}" y1="0" x2="${side === "l" ? 1 : 0}" y2="0"><stop offset="0" stop-color="#f2a46b"/><stop offset=".55" stop-color="#c5794b" stop-opacity=".65"/><stop offset="1" stop-color="#c5794b" stop-opacity="0"/></linearGradient>
+    svg.innerHTML = `<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2026"/><stop offset=".45" stop-color="#081619"/><stop offset="1" stop-color="#040c0e"/></linearGradient>
+      <linearGradient id="${id}r" x1="${side === "l" ? 0 : 1}" y1="0" x2="${side === "l" ? 1 : 0}" y2="0"><stop offset="0" stop-color="${side === "l" ? "#7fe3e0" : "#ff7a59"}"/><stop offset=".55" stop-color="${side === "l" ? "#3fb8b5" : "#ffb46b"}" stop-opacity=".6"/><stop offset="1" stop-color="#ffb46b" stop-opacity="0"/></linearGradient>
       <filter id="${id}g" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
       <path d="${d}" fill="none" stroke="url(#${id}r)" stroke-width="16" filter="url(#${id}g)" opacity=".75"/>
-      <path d="${grass}" fill="none" stroke="#08080a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="${grass}" fill="none" stroke="#040c0e" stroke-width="2.2" stroke-linecap="round"/>
       <path d="${grass}" fill="none" stroke="url(#${id}r)" stroke-width=".9" opacity=".35"/>
       <path d="${d}${close}" fill="url(#${id}f)"/>
       <path d="${d}" fill="none" stroke="url(#${id}r)" stroke-width="2.2"/>`;
   });
 })();
 
-/* ---------- animation helpers ---------- */
+/* animation helpers */
 const running = new Set();
 function anim(el, kf, o) { if (!el) return null; const a = el.animate(kf, Object.assign({ fill: "both" }, o)); running.add(a); a.finished.then(() => running.delete(a), () => running.delete(a)); return a; }
 function commitAll() { running.forEach(a => { try { a.commitStyles(); } catch { /* */ } a.cancel(); }); running.clear(); }
 
-const plateH = $("#plateH"), plateS = $("#plateS"), mL = $("#moundL"), mR = $("#moundR");
-const letters = $$("#word i"), rows = $$(".mi"), navItems = $$(".links li > *");
-const hTitle = $("#hTitle"), hBody = $("#hBody"), vcard = $("#vcard"), play = $("#play");
-const s2els = [[$("#s2T"), 0], [$("#s2P"), 100], [$("#s2A"), 100], ...$$(".card").map((c, i) => [c, i * 150])];
+const plates = $$(".plate"), scenes = $$(".sc");
+const mL = $("#moundL"), mR = $("#moundR"), letters = $$("#word i"), rows = $$(".mi"), navItems = $$(".links li > *");
+const hTitle = $("#hTitle"), hBody = $("#hBody"), vcard = $("#vcard"), play = $("#play"), shade2 = $("#shade2"), sweep = $("#sweep");
 
-/* ---------- camera: frame cache rendered from the two plates ---------- */
-const cam = $("#cam"), cg = cam.getContext("2d"), frames = [];
-let camReady = false;
-function cover(img, w, h) { const ir = img.naturalWidth / img.naturalHeight, cr = w / h; let dw = w, dh = h; if (ir > cr) dw = h * ir; else dh = w / ir; return [dw, dh]; }
-function buildFramesSafe() {
-  const W = 1280, H = 720, N = 121;
-  const [aw, ah] = cover(plateH, W, H), [bw, bh] = cover(plateS, W, H);
-  let i = 0;
-  const draw = (g, p) => {
-    const e = p * p * (3 - 2 * p);
-    g.filter = "none"; g.globalAlpha = 1; g.fillStyle = "#0b1018"; g.fillRect(0, 0, W, H);
-    const sa = 1 + e * .55, ax = -e * W * .22, blurA = Math.max(0, (e - .35) * 14);
-    g.filter = `brightness(.62) saturate(.78) contrast(1.08) blur(${blurA.toFixed(1)}px)`;
-    g.drawImage(plateH, (W - aw * sa) / 2 + ax, (H - ah * sa) * .62, aw * sa, ah * sa);
-    const mix = Math.min(1, Math.max(0, (p - .38) / .32));
-    if (mix > 0) {
-      const sb = 1.45 - e * .45, bx = (1 - e) * W * .25, blurB = (1 - mix) * 10;
-      g.globalAlpha = mix * mix * (3 - 2 * mix); g.filter = `brightness(.5) saturate(.75) contrast(1.1) blur(${blurB.toFixed(1)}px)`;
-      g.drawImage(plateS, (W - bw * sb) / 2 + bx, (H - bh * sb) / 2, bw * sb, bh * sb);
-    }
-    g.globalAlpha = 1; g.filter = "none";
-  };
-  const step = () => {
-    const end = Math.min(N, i + 6);
-    for (; i < end; i++) {
-      const c = document.createElement("canvas"); c.width = W; c.height = H; draw(c.getContext("2d"), i / (N - 1));
-      const idx = i; c.toBlob(b => { frames[idx] = b; if (frames.filter(Boolean).length > 20) camReady = true; }, "image/jpeg", .86);
-    }
-    if (i < N) setTimeout(step, 16);
-  };
-  step();
-}
-const bitmaps = new Map(); let inflight = 0;
-function want(idx) {
-  if (bitmaps.has(idx) || !frames[idx] || inflight >= 4) return;
-  inflight++; bitmaps.set(idx, null);
-  createImageBitmap(frames[idx]).then(bm => { bitmaps.set(idx, bm); inflight--; }, () => { bitmaps.delete(idx); inflight--; });
-}
-function paintFrame(target, dir) {
-  for (let k = 1; k <= 6; k++) want(target + k * dir);
-  want(target);
-  let best = null;
-  for (let k = 0; k < 121; k++) { const j = target - k * dir; const bm = bitmaps.get(j); if (bm) { best = bm; break; } if (j < 0 || j > 120) break; }
-  if (best) cg.drawImage(best, 0, 0, 1280, 720);
-  if (bitmaps.size > 24) bitmaps.forEach((bm, j) => { if (Math.abs(j - target) > 10 && bm) { bm.close(); bitmaps.delete(j); } });
-}
-function runCamera(forward, delay, dur) {
-  if (!camReady || RM) {
-    anim(plateS, [{ opacity: forward ? 0 : 1 }, { opacity: forward ? 1 : 0 }], { delay, duration: RM ? 1 : dur, easing: COUT });
-    if (!forward) stage.classList.remove("cam-on");
-    return;
-  }
-  setTimeout(() => {
-    stage.classList.add("cam-on");
-    const t0 = performance.now(), dir = forward ? 1 : -1;
-    const tick = now => {
-      const x = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - x, 3), p = forward ? e : 1 - e;
-      paintFrame(Math.round(p * 120), dir);
-      if (x < 1) requestAnimationFrame(tick);
-      else { plateS.style.opacity = forward ? "1" : "0"; if (!forward) stage.classList.remove("cam-on"); }
-    };
-    requestAnimationFrame(tick);
-  }, delay);
-}
-
-/* ---------- intro ---------- */
+/* intro & hero */
 function heroIn(base, full) {
-  if (full) anim(plateH, [{ transform: "scale(1.3)" }, { transform: "none" }], { delay: base, duration: 1350, easing: QOUT });
+  if (full) anim(plates[0], [{ transform: "scale(1.3)" }, { transform: "none" }], { delay: base, duration: 1350, easing: QOUT });
   anim(mR, [{ transform: "translateX(45%)" }, { transform: "none" }], { delay: base, duration: 1700, easing: QOUT });
   anim(mL, [{ transform: "translateX(-45%)" }, { transform: "none" }], { delay: base + 40, duration: 1700, easing: QOUT });
   if (full) {
     navItems.forEach((a, i) => anim(a, [{ transform: "translateY(-110%)" }, { transform: "none" }], { delay: base + 100 * (i + 1), duration: 300, easing: COUT }));
-    [$("#menuBtn"), $("#langBtn")].forEach(el => anim(el, [{ opacity: 0 }, { opacity: 1 }], { delay: base + 530, duration: 200, easing: "linear" }));
+    [$("#menuBtn"), $("#langBtn"), $(".cta"), $(".logo b"), $(".counter")].forEach(el => anim(el, [{ opacity: 0 }, { opacity: 1 }], { delay: base + 530, duration: 200, easing: "linear" }));
     anim($(".glyphs"), [{ opacity: 0, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }], { delay: base + 600, duration: 400, easing: COUT });
   }
   anim(hTitle, [{ transform: "translateY(-100%)" }, { transform: "none" }], { delay: base + 390, duration: 950, easing: COUT });
@@ -535,15 +589,7 @@ function heroIn(base, full) {
   anim(play, [{ opacity: 0 }, { opacity: 1 }], { delay: base + 970, duration: 230, easing: "linear" });
   [730, 870, 970, 1000].forEach((d, i) => anim(rows[i], [{ transform: "translateY(100%)" }, { transform: "none" }], { delay: base + d, duration: 220, easing: COUT }));
 }
-
-/* ---------- glide-then-settle curve (55 keyframes, 1.8 s) ---------- */
-const F = []; for (let k = 0; k <= 54; k++) { const t = k / 54 * 1.8; F.push(k === 54 ? 0 : t < .47 ? 1 - 1.506 * t : .293 * Math.exp(-(t - .47) / .232)); }
-
-let state = "h1", locked = true;
-function toS2() {
-  if (locked || state === "s2") return; locked = true; state = "s2"; commitAll();
-  if (RM) { stage.classList.add("is-s2"); plateS.style.opacity = "1"; locked = false; return; }
-  stage.classList.add("to-s2");
+function heroOut() {
   anim(hTitle, [{ transform: "none" }, { transform: "translateY(-100%)" }], { duration: 280, easing: CIN });
   anim(hBody, [{ transform: "none" }, { transform: "translateY(100%)" }], { delay: 50, duration: 250, easing: CIN });
   rows.forEach((r, i) => anim(r, [{ transform: "none" }, { transform: "translateY(100%)" }], { delay: i * 20, duration: 260, easing: CIN }));
@@ -552,61 +598,91 @@ function toS2() {
   letters.forEach((el, i) => anim(el, [{ transform: "none" }, { transform: `translateY(${D}px)` }], { delay: i * 65, duration: 450, easing: CIN }));
   anim(mL, [{ transform: "none" }, { transform: "translateX(-51%)" }], { delay: 20, duration: 560, easing: CIN });
   anim(mR, [{ transform: "none" }, { transform: "translateX(51%)" }], { delay: 150, duration: 450, easing: CIN });
-  const H = innerHeight;
-  s2els.forEach(([el, lag]) => anim(el, F.map((f, k) => ({ offset: k / 54, transform: `translateY(${(f * H).toFixed(2)}px)`, opacity: 1 })), { delay: 180 + lag, duration: 1800, easing: "linear" }));
-  runCamera(true, 550, 1700);
-  setTimeout(() => { stage.classList.add("is-s2"); stage.classList.remove("to-s2"); locked = false; }, 2300);
 }
-function toH1() {
-  if (locked || state === "h1") return; locked = true; state = "h1"; commitAll();
-  stage.classList.remove("is-s2");
-  if (RM) { plateS.style.opacity = "0"; locked = false; return; }
-  const H = innerHeight, back = [100, 0, 0, 300, 150, 0];
-  s2els.forEach(([el], i) => anim(el, F.map((f, k) => ({ offset: k / 54, transform: `translateY(${((1 - f) * H).toFixed(2)}px)`, opacity: 1 })), { delay: back[i], duration: 1800, easing: "linear" }));
-  runCamera(false, 200, 1700);
-  heroIn(800, false);
-  setTimeout(() => { locked = false; }, 2300);
-}
-const go = dir => { if (anyOpen()) return; dir > 0 ? toS2() : toH1(); };
 
-/* ---------- input ---------- */
-addEventListener("wheel", e => { if (e.target.closest(".ov")) return; e.preventDefault(); if (Math.abs(e.deltaY) > 4) go(e.deltaY > 0 ? 1 : -1); }, { passive: false });
-let ty = 0, tx = 0;
-addEventListener("touchstart", e => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; }, { passive: true });
-addEventListener("touchmove", e => { if (!e.target.closest(".ov")) e.preventDefault(); }, { passive: false });
-addEventListener("touchend", e => { if (e.target.closest(".ov")) return; const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx; if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx)) go(dy < 0 ? 1 : -1); });
+/* glide-then-settle curve: 55 keyframes over 1.8 s */
+const F = []; for (let k = 0; k <= 54; k++) { const t = k / 54 * 1.8; F.push(k === 54 ? 0 : t < .47 ? 1 - 1.506 * t : .293 * Math.exp(-(t - .47) / .232)); }
+const glide = fn => F.map((f, k) => ({ offset: k / 54, transform: `translateY(${fn(f).toFixed(1)}px)`, opacity: 1 }));
+const ins = sc => $$("[data-in]", sc);
+function sideIn(sc, dir, base) { sc.classList.add("vis"); const H = innerHeight; ins(sc).forEach(el => anim(el, glide(f => f * H * dir), { delay: base + (+el.dataset.lag || 0), duration: 1800, easing: "linear" })); }
+function sideOut(sc, dir) { const H = innerHeight, max = Math.max(...ins(sc).map(e => +e.dataset.lag || 0)); ins(sc).forEach(el => anim(el, glide(f => -(1 - f) * H * dir), { delay: dir > 0 ? (+el.dataset.lag || 0) * .4 : (max - (+el.dataset.lag || 0)) * .4, duration: 1800, easing: "linear" })); }
+
+/* camera move between video plates */
+function camera(from, to, dir, delay, dur) {
+  const A = plates[from], B = plates[to];
+  if (B.preload === "none") { B.preload = "auto"; B.load(); }
+  B.play().catch(() => {});
+  if (RM) { A.classList.remove("on"); B.classList.add("on"); A.pause(); return; }
+  B.classList.add("on");
+  anim(A, [{ transform: "none", filter: "blur(0px)" }, { transform: `scale(1.24) translateX(${-dir * 7}%)`, filter: "blur(8px)" }], { delay, duration: dur, easing: "cubic-bezier(.45,0,.2,1)" });
+  anim(A, [{ opacity: 1 }, { opacity: 0 }], { delay: delay + dur * .2, duration: dur * .5, easing: "linear" });
+  anim(B, [{ transform: `scale(1.28) translateX(${dir * 8}%)`, filter: "blur(10px)" }, { transform: "none", filter: "blur(0px)" }], { delay, duration: dur, easing: "cubic-bezier(.2,.7,.2,1)" });
+  anim(B, [{ opacity: 0 }, { opacity: 1 }], { delay: delay + dur * .15, duration: dur * .45, easing: "linear" });
+  anim(sweep, [{ opacity: 0, transform: `translateX(${-dir * 40}%)` }, { opacity: 1, offset: .5 }, { opacity: 0, transform: `translateX(${dir * 40}%)` }], { delay: delay + 100, duration: dur, easing: "ease-in-out" });
+  setTimeout(() => { if (scene !== from) { A.classList.remove("on"); A.pause(); } }, delay + dur);
+  const nx = plates[to + dir]; if (nx && nx.preload === "none") { nx.preload = "auto"; nx.load(); }
+}
+
+/* scene switching */
+let scene = 0, locked = true;
+function mark(n) {
+  $$(".glyphs button").forEach(b => b.classList.toggle("on", +b.dataset.go === n));
+  $$(".links button").forEach(b => b.classList.toggle("on", +b.dataset.go === n));
+  $("#cNow").textContent = String(n + 1).padStart(2, "0");
+  $(".counter").style.setProperty("--cp", ((n + 1) / N * 100) + "%");
+  stage.dataset.scene = n;
+}
+function go(target) {
+  if (locked || target === scene || target < 0 || target >= N) return;
+  const from = scene, dir = target > from ? 1 : -1, A = scenes[from], B = scenes[target];
+  locked = true; scene = target; mark(target); commitAll(); stopSound();
+  if (RM) {
+    A.classList.remove("vis", "shown"); B.classList.add("vis", "shown");
+    camera(from, target, dir, 0, 0); $("#fg").style.visibility = target ? "hidden" : ""; shade2.style.opacity = target ? "1" : "0"; locked = false; return;
+  }
+  if (from === 0) heroOut(); else { A.classList.remove("shown"); sideOut(A, dir); }
+  if (target === 0) { B.classList.add("vis"); heroIn(800, false); } else sideIn(B, dir, from === 0 ? 180 : 260);
+  anim(shade2, [{ opacity: from === 0 ? 0 : 1 }, { opacity: target === 0 ? 0 : 1 }], { delay: target === 0 ? 200 : 300, duration: 900, easing: COUT });
+  camera(from, target, dir, from === 0 ? 550 : target === 0 ? 200 : 350, 1700);
+  setTimeout(() => { A.classList.remove("vis"); if (target) B.classList.add("shown"); locked = false; }, 2300);
+}
+
+/* input */
+const typing = () => /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "");
+const ov = $("#ov");
+addEventListener("wheel", e => { e.preventDefault(); if (ov.classList.contains("open")) return; if (Math.abs(e.deltaY) > 4) go(scene + (e.deltaY > 0 ? 1 : -1)); }, { passive: false });
+let ty = 0, tx = 0, tOK = true;
+addEventListener("touchstart", e => { ty = e.touches[0].clientY; tx = e.touches[0].clientX; tOK = !e.target.closest(".days, .plans"); }, { passive: true });
+addEventListener("touchmove", e => { const t = e.touches[0]; if (tOK && Math.abs(t.clientY - ty) > Math.abs(t.clientX - tx)) e.preventDefault(); }, { passive: false });
+addEventListener("touchend", e => { if (!tOK) return; const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx; if (Math.abs(dy) > 30 && Math.abs(dy) > Math.abs(dx)) go(scene + (dy < 0 ? 1 : -1)); });
 addEventListener("keydown", e => {
-  if (e.key === "Escape") { closeAll(); return; }
-  if (anyOpen() || /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")) return;
-  if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(1); }
-  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
+  if (e.key === "Escape") { closeMenu(); return; }
+  if (typing() || ov.classList.contains("open")) return;
+  if (["ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(scene + 1); }
+  if (["ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); go(scene - 1); }
 });
 
-/* ---------- overlays ---------- */
-const OV = { menu: $("#ovMenu"), sounds: $("#ovSounds"), book: $("#ovBook") };
-const anyOpen = () => Object.values(OV).some(o => o.classList.contains("open"));
-function open(name) { closeAll(true); const o = OV[name]; o.classList.add("open"); o.setAttribute("aria-hidden", "false"); setTimeout(() => { const f = o.querySelector("button, input"); if (f) f.focus({ preventScroll: true }); }, 60); }
-function closeAll(silent) { Object.values(OV).forEach(o => { o.classList.remove("open"); o.setAttribute("aria-hidden", "true"); }); if (!silent) stopSound(); }
-$$("[data-close]").forEach(b => b.addEventListener("click", () => closeAll()));
-Object.values(OV).forEach(o => o.addEventListener("click", e => { if (e.target === o) closeAll(); }));
-$("#menuBtn").addEventListener("click", () => open("menu"));
-$("#logo").addEventListener("click", e => { e.preventDefault(); closeAll(); toH1(); });
-$$("[data-go]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); closeAll(); setTimeout(() => b.dataset.go === "s2" ? toS2() : toH1(), 300); }));
-$$("[data-open]").forEach(b => b.addEventListener("click", () => {
-  if (b.dataset.open === "book") prefill(b.dataset.svc, b.dataset.plan);
-  if (b.dataset.open !== "sounds") stopSound();
-  open(b.dataset.open);
+/* menu */
+function closeMenu() { ov.classList.remove("open"); ov.setAttribute("aria-hidden", "true"); }
+$("#menuBtn").addEventListener("click", () => { ov.classList.add("open"); ov.setAttribute("aria-hidden", "false"); });
+$("#ovX").addEventListener("click", closeMenu);
+$("#logo").addEventListener("click", e => { e.preventDefault(); go(0); });
+$$("[data-go]").forEach(b => b.addEventListener("click", e => {
+  e.preventDefault();
+  if (b.dataset.svc || b.dataset.plan) prefill(b.dataset.svc, b.dataset.plan);
+  const n = +b.dataset.go;
+  if (ov.classList.contains("open")) { closeMenu(); setTimeout(() => go(n), 500); } else go(n);
 }));
 
-/* ---------- toast ---------- */
+/* toast */
 const toastEl = $("#toast"); let tt;
 const toast = m => { toastEl.textContent = m; toastEl.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove("on"), 2400); };
 
-/* ---------- AC sound diagnostic ---------- */
+/* AC sound diagnostic */
 const INFO = {
-  buzz: ["hi", L("Buzzing near the outdoor unit", "Zumbido cerca de la unidad exterior"), L("Usually a failing capacitor, a stuck contactor or a loose electrical connection. Turn the system off at the thermostat and book a check: electrical faults can damage the compressor.", "Suele ser un capacitor dañado, un contactor pegado o una conexión floja. Apaga el sistema desde el termostato y agenda una revisión: las fallas eléctricas pueden dañar el compresor.")],
-  hiss: ["hi", L("Hissing from the lines or the unit", "Siseo en las líneas o la unidad"), L("Often a refrigerant leak or high pressure. Low refrigerant freezes the coil and makes the system run nonstop. Book soon.", "Con frecuencia es una fuga de refrigerante o presión alta. Con poco refrigerante el serpentín se congela y el equipo no para. Agenda pronto.")],
-  rattle: ["mid", L("Rattling or banging", "Traqueteo o golpeteo"), L("Commonly loose panels, screws or debris in the condenser fan. Left alone it bends blades and wears the motor. A tune-up usually fixes it.", "Normalmente son paneles o tornillos flojos, o basura en el ventilador. Si se deja, dobla las aspas y desgasta el motor. Un mantenimiento suele resolverlo.")],
+  buzz: ["hi", L("Buzzing near the outdoor unit", "Zumbido cerca de la unidad exterior"), L("Usually a failing capacitor, a stuck contactor or a loose connection. Turn the system off at the thermostat and book a check: electrical faults can damage the compressor.", "Suele ser un capacitor dañado, un contactor pegado o una conexión floja. Apaga el sistema desde el termostato y agenda una revisión: las fallas eléctricas pueden dañar el compresor.")],
+  hiss: ["hi", L("Hissing from the lines or the unit", "Siseo en las líneas o la unidad"), L("Often a refrigerant leak or high pressure. Low refrigerant freezes the coil and makes the system run nonstop.", "Con frecuencia es una fuga de refrigerante o presión alta. Con poco refrigerante el serpentín se congela y el equipo no para.")],
+  rattle: ["mid", L("Rattling or banging", "Traqueteo o golpeteo"), L("Commonly loose panels, screws or debris in the condenser fan. Left alone it bends blades and wears the motor.", "Normalmente son paneles o tornillos flojos, o basura en el ventilador. Si se deja, dobla las aspas y desgasta el motor.")],
   squeal: ["mid", L("High-pitched squealing", "Chillido agudo"), L("Typically worn fan-motor bearings or a slipping belt. It gets worse and can end in a motor failure on the hottest day.", "Por lo general son rodamientos gastados o una banda que patina. Empeora y puede terminar en una falla del motor el día más caluroso.")]
 };
 let ac = null, an = null, data = null, cur = null;
@@ -628,37 +704,32 @@ $$(".snd").forEach(btn => btn.addEventListener("click", () => {
   $("#sndK").innerHTML = `${L("Most likely", "Lo más probable")} <span class="lvl lvl--${lv}">${lv === "hi" ? L("Book soon", "Agenda pronto") : L("Plan a visit", "Planea una visita")}</span>`;
   $("#sndT").textContent = t; $("#sndD").textContent = d;
 }));
-const sndCanvas = $$(".snd canvas");
+const sndCv = $$(".snd canvas");
 (function wave(now) {
-  if (OV.sounds.classList.contains("open")) sndCanvas.forEach((cv, ci) => {
+  if (scene === 3) sndCv.forEach((cv, ci) => {
     const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
     if (cv.width !== w) { cv.width = w; cv.height = h; }
     const g = cv.getContext("2d"); g.clearRect(0, 0, w, h);
-    const on = cur && cur.btn === cv.parentElement, N = 48, cw = w / N;
+    const on = cur && cur.btn === cv.parentElement, M = 52, cw = w / M;
     if (on) an.getByteFrequencyData(data);
-    for (let i = 0; i < N; i++) {
-      const v = on ? data[Math.floor(i / N * data.length * .7)] / 255 : .08 + .05 * Math.sin(now / 600 + i * .35 + ci);
+    for (let i = 0; i < M; i++) {
+      const v = on ? data[Math.floor(i / M * data.length * .7)] / 255 : .08 + .05 * Math.sin(now / 600 + i * .35 + ci);
       const bh = Math.max(2, v * h * .6), bw = Math.max(1, cw * (.25 + v * .6));
-      g.fillStyle = on ? `rgba(197,121,75,${.5 + v * .5})` : "rgba(232,238,243,.25)";
+      g.fillStyle = on ? `rgba(255,122,89,${.5 + v * .5})` : "rgba(127,227,224,.3)";
       g.fillRect(i * cw + (cw - bw) / 2, h * .55 - bh / 2, bw, bh);
     }
   });
   requestAnimationFrame(wave);
 })(0);
 
-/* ---------- booking wizard ---------- */
+/* booking wizard */
 const form = $("#wiz"), steps = $$(".wz", form), dots = $$(".wdots li", form);
 let step = 0, plan = "";
 const show = n => { step = n; steps.forEach((s, i) => s.classList.toggle("on", i === n)); dots.forEach((d, i) => d.classList.toggle("on", i <= Math.min(n, 2))); };
-const plansBox = $("#plans");
-const syncPlans = () => { plansBox.hidden = form.querySelector('input[name="svc"]:checked').value !== "Harbor Club membership"; };
-$$('input[name="svc"]').forEach(r => r.addEventListener("change", syncPlans));
-$$(".plan-row").forEach(b => b.addEventListener("click", () => { plan = b.dataset.p; $$(".plan-row").forEach(x => x.classList.toggle("is-on", x === b)); }));
 function prefill(svc, p) {
   show(0);
-  if (p) { form.querySelector('input[value="Harbor Club membership"]').checked = true; plan = p; $$(".plan-row").forEach(x => x.classList.toggle("is-on", x.dataset.p === p)); }
-  else if (svc) { const r = form.querySelector(`input[name="svc"][value="${svc}"]`); if (r) r.checked = true; }
-  syncPlans();
+  if (p) { plan = p; form.querySelector('input[value="Harbor Club membership"]').checked = true; $("#planTag").textContent = p; }
+  else if (svc) { const r = form.querySelector(`input[name="svc"][value="${svc}"]`); if (r) r.checked = true; plan = ""; $("#planTag").textContent = ""; }
 }
 (() => { const box = $("#days"), d = new Date(), loc = lang === "es" ? "es-US" : "en-US"; let n = 0;
   while (n < 12) { d.setDate(d.getDate() + 1); if (d.getDay() === 0) continue; const l = document.createElement("label"); l.innerHTML = `<input type="radio" name="day" value="${d.toISOString().slice(0, 10)}"${n ? "" : " checked"}><span>${d.toLocaleDateString(loc, { weekday: "short" })}<b>${d.getDate()}</b>${d.toLocaleDateString(loc, { month: "short" })}</span>`; box.appendChild(l); n++; } })();
@@ -678,10 +749,10 @@ form.addEventListener("submit", e => {
   show(3);
 });
 $("#copySum").addEventListener("click", () => { const t = $("#sum").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(L("Copied", "Copiado")), () => { const r = document.createRange(); r.selectNodeContents($("#sum")); getSelection().removeAllRanges(); getSelection().addRange(r); toast(L("Select and copy the text", "Selecciona y copia el texto")); }); });
-$("#newReq").addEventListener("click", () => { form.reset(); plan = ""; $$(".plan-row").forEach(x => x.classList.remove("is-on")); syncPlans(); $("#days input").checked = true; show(0); });
+$("#newReq").addEventListener("click", () => { form.reset(); plan = ""; $("#planTag").textContent = ""; $("#days input").checked = true; show(0); });
 $("#fZip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5); });
 
-/* ---------- filter reminder (.ics, every 90 days) ---------- */
+/* filter reminder */
 $("#icsBtn").addEventListener("click", () => {
   const s = new Date(); s.setDate(s.getDate() + 90);
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Blue Harbor Comfort Solutions//EN", "BEGIN:VEVENT", `UID:${Date.now()}@blueharborsolutions.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${s.toISOString().slice(0, 10).replace(/-/g, "")}`, "RRULE:FREQ=DAILY;INTERVAL=90", `SUMMARY:${L("Change your AC filter · Blue Harbor", "Cambia el filtro del AC · Blue Harbor")}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
@@ -689,7 +760,7 @@ $("#icsBtn").addEventListener("click", () => {
   toast(L("Open the file to add the reminder to your calendar", "Abre el archivo para agregar el recordatorio a tu calendario"));
 });
 
-/* ---------- live outdoor temperature in caption 04 ---------- */
+/* live outdoor temperature in caption 04 */
 (async () => {
   const get = u => { const c = new AbortController(); setTimeout(() => c.abort(), 6000); return fetch(u, { signal: c.signal }).then(r => { if (!r.ok) throw 0; return r.json(); }); };
   try {
@@ -698,22 +769,22 @@ $("#icsBtn").addEventListener("click", () => {
     if (!loc) loc = { lat: 32.8656, lon: -79.9068, city: "Charleston", cc: "US" };
     const j = await get(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat.toFixed(3)}&longitude=${loc.lon.toFixed(3)}&current=temperature_2m&temperature_unit=fahrenheit`);
     const f = j.current.temperature_2m, C = loc.cc && loc.cc !== "US", v = Math.round(C ? (f - 32) * 5 / 9 : f) + (C ? "°C" : "°F");
-    $("#wx").innerHTML = `${L("Outside now", "Afuera ahora")} ${v}<br>${loc.city || ""}${f >= 80 ? L(" · AC working hard", " · AC trabajando duro") : ""}`;
+    $("#wx").innerHTML = `${L("Outside now", "Afuera ahora")} <span class="hot">${v}</span><br>${loc.city || ""}${f >= 80 ? L(" · AC working hard", " · AC trabajando duro") : ""}`;
   } catch { /* keep default caption */ }
 })();
 
-/* ---------- boot ---------- */
+/* boot */
 const fontsReady = document.fonts ? Promise.all([document.fonts.load('400 40px "Archivo"'), document.fonts.load('600 40px "Archivo"'), document.fonts.load('16px "Onest"')]).catch(() => null) : Promise.resolve();
-const plateReady = plateH.decode ? plateH.decode().catch(() => null) : Promise.resolve();
+const plateReady = new Promise(r => { const v = plates[0]; if (v.readyState >= 2) r(); else { v.addEventListener("loadeddata", r, { once: true }); v.addEventListener("error", r, { once: true }); } });
 let started = false;
 function start() {
-  if (started) return; started = true; fitTitle();
-  if (RM) { stage.classList.remove("pre"); stage.classList.add("rm"); locked = false; return; }
+  if (started) return; started = true; fitTitle(); mark(0);
+  plates[0].play().catch(() => {});
+  if (RM) { stage.classList.remove("pre"); locked = false; return; }
   requestAnimationFrame(() => requestAnimationFrame(() => { heroIn(0, true); stage.classList.remove("pre"); setTimeout(() => { locked = false; }, 1450); }));
+  setTimeout(() => { const v = plates[1]; v.preload = "auto"; v.load(); }, 1500);
 }
 Promise.all([fontsReady, plateReady]).then(start); setTimeout(start, 2500);
-// build the camera frame cache 1.2 s after start, once both plates have decoded
-setTimeout(() => Promise.all([plateReady, plateS.decode ? plateS.decode().catch(() => null) : null]).then(() => { if (plateS.naturalWidth) buildFramesSafe(); }), 1200);
 })();
 </script>
 </body>

@@ -1,14 +1,19 @@
 # Blue Harbor Comfort Solutions — website
 
-Scroll-driven landing page for **Blue Harbor Comfort Solutions** (AC repair & maintenance, Charleston, SC), bilingual EN/ES.
+Cinematic, bilingual (EN/ES) site for **Blue Harbor Comfort Solutions** (AC repair & maintenance, Charleston, SC).
+No document scroll: one wheel tick, swipe or arrow key moves between six full-screen scenes, each with its own video:
 
-- `index.html` — the whole page: inline CSS and JS (GSAP 3.13 + ScrollTrigger, CustomEase, SplitText; Lenis 1.3.15 from jsDelivr)
-- Signature effect: a WebGL "slat" renderer that redraws photos and procedural AC art (spinning condenser fans,
-  rooftop units, snowflakes, cool air) as rows of vertical lines whose width follows brightness
-- Sections: hero with a scroll-scrubbed camera push toward a condenser, the "BLUE HARBOR" slat wordmark and live
-  outdoor temperature; the promise quote that lights up letter by letter; "Why Blue Harbor keeps it cool" with
-  service cards that fly in
-- `assets/img/` — AC photography from Pexels and Unsplash (free licenses)
-- `blue-harbor-website.html` — self-contained build (libraries, CSS, JS and images inlined) for offline preview
+1. Home — Charleston drone footage, "Harbor" wordmark behind marsh dunes, live outdoor temperature
+2. Heat — why Lowcountry summers are hard on AC, service cards
+3. Tune-up — the 8 key checks, written report
+4. Hear your AC — synthesized symptom sounds with likely cause and urgency
+5. Harbor Club — membership plans and launch offer
+6. Book — 3-step booking wizard (prepares an email), filter reminder (.ics)
 
-No build step: serve the folder with any static host and point `www.blueharborsolutions.com` to it.
+- `index.html` — the whole page (inline CSS and JS)
+- `assets/vid/` — compressed clips from Mixkit and Pexels (free licenses) with poster frames
+- `assets/img/` — AC photography from Pexels and Unsplash
+- `blue-harbor-website.html` — self-contained build (videos and images inlined)
+- `scroll-version.html` — earlier scroll-driven version
+
+No build step: serve the folder with any static host.
