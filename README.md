@@ -8,12 +8,10 @@ The page is one long scroll with smooth scrolling (Lenis) and scroll animations 
 2. **Promises**: on-time arrival, price before work, a clean home, and we come back if something isn't right.
 3. **Services**: tune-ups, repair, commercial AC and water heaters. On desktop the cards scroll sideways; on phones they stack.
 4. **How we work**: four steps, with the video changing for each step.
-5. **Tune-up checklist**: 8 checks that tick off as you scroll.
-6. **Numbers**: animated counters over an AC video.
-7. **Service area**: town list, a ZIP code checker and an animated map.
-8. **FAQ**
-9. **Request service**: a 3-step form that prepares an email to info@blueharborsolutions.com.
-10. **Footer**: includes a filter-change reminder you can download (.ics).
+5. **Numbers**: animated counters over an AC video.
+6. **FAQ**
+7. **Request service**: a 3-step form that prepares an email to info@blueharborsolutions.com.
+8. **Footer**: includes a filter-change reminder you can download (.ics).
 
 ## Files
 
@@ -23,5 +21,7 @@ The page is one long scroll with smooth scrolling (Lenis) and scroll animations 
 - `blue-harbor-website.html`: a self-contained build with the videos, images and libraries all inside one file.
 - `site-preview.html`: the version used for the claude.ai preview.
 - `scroll-version.html`: an earlier version.
+
+On phones the service cards swipe sideways, the "How we work" video stays pinned at the top while the steps scroll, and a "Request service" bar stays at the bottom of the screen.
 
 There is no build step: serve the folder with any static host. The page respects `prefers-reduced-motion`.

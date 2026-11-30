@@ -159,8 +159,6 @@ ul, ol { list-style: none; }
 .process__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1s var(--ease), transform 1.6s var(--ease); }
 .process__media video.on { opacity: 1; transform: none; }
 .process__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11,20,36,.7)); }
-.process__tag { position: absolute; left: 22px; bottom: 20px; z-index: 2; font: 600 13px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; }
-.process__tag b { color: var(--ice); }
 .steps { display: grid; }
 .step { min-height: 62vh; display: grid; align-content: center; gap: 14px; padding: 30px 0; opacity: .32; transition: opacity .6s var(--ease); }
 .step.on { opacity: 1; }
@@ -168,23 +166,6 @@ ul, ol { list-style: none; }
 .step.on .step__n { -webkit-text-stroke-color: var(--ice); }
 .step h3 { font: 600 clamp(26px, 2.6vw, 36px)/1.05 var(--display); font-stretch: 92%; text-transform: uppercase; }
 .step p { color: rgba(255,255,255,.74); max-width: 44ch; }
-
-/* ---------- checklist ---------- */
-.check { background: var(--paper); }
-.check__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 90px); align-items: start; }
-.check__photo { position: relative; border-radius: 26px; overflow: hidden; aspect-ratio: 4/5; margin-top: 30px; }
-.check__photo img { width: 100%; height: 115%; object-fit: cover; }
-.check__note { position: absolute; left: 18px; right: 18px; bottom: 18px; padding: 16px 18px; border-radius: 16px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: flex; gap: 14px; align-items: center; font-size: 14.5px; color: var(--text); }
-.check__note svg { flex: none; width: 34px; height: 34px; color: var(--blue); }
-.list { display: grid; border-top: 1px solid var(--line); }
-.list li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.list b { font: 500 15px/1 var(--display); color: var(--blue); letter-spacing: .08em; }
-.list strong { display: block; font: 600 19px/1.25 var(--display); font-stretch: 95%; }
-.list span { display: block; color: var(--muted); font-size: 15px; margin-top: 3px; }
-.list i { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: background .4s, border-color .4s; }
-.list i::after { content: ""; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) scale(0); margin-top: -2px; transition: transform .45s var(--ease) .1s; }
-.list li.done i { background: var(--blue); border-color: var(--blue); }
-.list li.done i::after { transform: rotate(-45deg) scale(1); }
 
 /* ---------- stats band ---------- */
 .band { position: relative; color: #fff; overflow: hidden; background: var(--ink); }
@@ -196,30 +177,6 @@ ul, ol { list-style: none; }
 .stat b { display: block; font: 300 clamp(48px, 6vw, 84px)/1 var(--display); font-stretch: 104%; letter-spacing: -.03em; }
 .stat b small { font-size: .42em; color: var(--ice); margin-left: 4px; }
 .stat > span { display: block; margin-top: 10px; color: rgba(255,255,255,.72); font-size: 15px; max-width: 24ch; }
-
-/* ---------- area ---------- */
-.area { background: var(--paper-2); }
-.area__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 90px); align-items: center; }
-.towns { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; }
-.towns li { padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 15px; font-weight: 500; transition: border-color .3s, color .3s, transform .4s var(--ease); }
-.towns li:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
-.zip { display: flex; gap: 10px; max-width: 440px; }
-.zip input { flex: 1; min-width: 0; height: 52px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font: 500 16px var(--body); color: var(--text); }
-.zip input:focus { outline: none; border-color: var(--blue); }
-.zip__r { margin-top: 14px; min-height: 24px; font-weight: 500; }
-.zip__r.yes { color: #0f8a5f; } .zip__r.no { color: #b7651a; }
-.map { position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; justify-self: center; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #ffffff, #dfe7f2 70%); box-shadow: inset 0 0 0 1px var(--line), 0 40px 80px -40px rgba(14,26,46,.35); overflow: hidden; }
-.map svg { width: 100%; height: 100%; }
-.map .water { fill: #cfe0f5; }
-.map .river { fill: none; stroke: #cfe0f5; stroke-width: 16; stroke-linecap: round; }
-.map .ring { fill: none; stroke: var(--blue); stroke-opacity: .35; stroke-dasharray: 4 7; transform-origin: 236px 200px; animation: spin 70s linear infinite; }
-.map .ring2 { animation-duration: 110s; animation-direction: reverse; stroke-opacity: .2; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.map .pin { fill: var(--blue); }
-.map .home { fill: var(--amber); }
-.map .pulse { fill: none; stroke: var(--amber); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
-@keyframes pulse { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
-.map text { font: 600 11px var(--body); fill: var(--muted); }
 
 /* ---------- faq ---------- */
 .faq { background: var(--paper); }
@@ -299,6 +256,9 @@ ul, ol { list-style: none; }
 .toast { position: fixed; left: 50%; bottom: 24px; z-index: 300; transform: translate(-50%, 24px); opacity: 0; padding: 12px 20px; border-radius: 999px; background: var(--text); color: #fff; font-weight: 600; font-size: 14px; transition: all .45s var(--ease); pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+.mbar { display: none; }
+.swipe-hint { display: none; }
+
 /* reveal helpers (JS adds .js to html; content stays visible without JS) */
 .js [data-r] { opacity: 0; transform: translateY(40px); }
 .split-line { overflow: hidden; display: block; padding-bottom: .04em; }
@@ -315,11 +275,10 @@ ul, ol { list-style: none; }
   .footer__brand { grid-column: 1 / -1; }
 }
 @media (max-width: 860px) {
-  .hero__top, .services__head, .process__grid, .check__grid, .area__grid, .faq__grid, .request__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__top, .services__head, .process__grid, .faq__grid, .request__grid { grid-template-columns: minmax(0, 1fr); }
   .hero__ctas { justify-content: flex-start; }
-  .process__media { position: relative; top: auto; height: 56vh; }
-  .step { min-height: 0; opacity: 1; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .map { max-width: 420px; }
+  .process__media { top: 90px; height: 44vh; z-index: 3; }
+  .step { min-height: 50vh; }
 }
 @media (max-width: 640px) {
   body { font-size: 16px; }
@@ -328,16 +287,42 @@ ul, ol { list-style: none; }
   .brand b { font-size: 14px; }
   .hero { min-height: 640px; }
   .wordmark { flex-direction: column; gap: 0; font-size: 25vw; line-height: .86; font-stretch: 112%; }
-  .hero__ctas .btn { flex: 1 1 auto; }
   .hero__foot { font-size: 13px; }
   .hero__foot .scrolly { display: none; }
   .promises__grid { grid-template-columns: minmax(0, 1fr); }
   .promise, .promise:first-child, .promise:nth-child(3) { border-left: 0; padding: 22px 0; }
-  .svc { width: 100%; height: auto; min-height: 460px; }
-  .services { padding: 84px 0; }
-  .track { flex-direction: column; padding: 0 var(--gut); }
-  .track-progress { display: none; }
-  .list li { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; padding: 18px 0; }
+  .section { padding: 76px 0; }
+  .h2 { font-size: clamp(32px, 10vw, 44px); margin: 14px 0 16px; }
+  .services { padding: 76px 0 64px; }
+  .services__head { gap: 0; margin-bottom: 26px; }
+  .track { overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; scroll-padding: 0 var(--gut); padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .track::-webkit-scrollbar { display: none; }
+  .svc { width: 84vw; height: auto; min-height: 480px; scroll-snap-align: start; border-radius: 22px; }
+  .svc__in { padding: 22px; }
+  .track-progress { display: block; margin: 20px 0 0; }
+  .track-progress i { transform: scaleX(.08); }
+  .swipe-hint { display: flex; align-items: center; gap: 8px; margin: 14px var(--gut) 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .hero__ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero__ctas .btn { padding: 0 14px; font-size: 14.5px; }
+  .hero__lead { font-size: 17px; }
+  .hero__kick { margin-bottom: 12px; }
+  .hero__top { gap: 20px; }
+  .process__media { position: sticky; top: 70px; height: 36svh; min-height: 220px; z-index: 3; border-radius: 18px; box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); }
+  .process__grid { gap: 28px; }
+  .step { min-height: 46svh; opacity: .35; border-bottom: 0; }
+  .step.on { opacity: 1; }
+  .step__n { font-size: 52px; }
+  .stat b { font-size: 46px; }
+  .faq summary { padding: 20px 0; }
+  .form { border-radius: 20px; padding: 20px 16px; }
+  .days span { width: 60px; }
+  .footer { padding-bottom: 110px; }
+  .mbar { display: flex; gap: 10px; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 80; padding: 8px; border-radius: 999px; background: rgba(11,20,36,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 16px 40px -12px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.12); transform: translateY(140%); transition: transform .6s var(--ease); }
+  .mbar.on { transform: none; }
+  .mbar .btn { flex: 1; min-height: 48px; }
+  .mbar__mail { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 1px solid rgba(255,255,255,.25); }
+  .mbar__mail svg { width: 22px; height: 22px; }
+  .toast { bottom: 90px; }
   .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
   .opts { grid-template-columns: minmax(0, 1fr); }
   .wins { grid-template-columns: minmax(0, 1fr); }
@@ -368,8 +353,6 @@ ul, ol { list-style: none; }
     <nav class="nav__links" aria-label="Main">
       <a href="#services" data-es="Servicios">Services</a>
       <a href="#process" data-es="Cómo trabajamos">How we work</a>
-      <a href="#checklist" data-es="Mantenimiento">Tune-up</a>
-      <a href="#area" data-es="Cobertura">Service area</a>
       <a href="#faq" data-es="Preguntas">FAQ</a>
     </nav>
     <div class="nav__r">
@@ -382,8 +365,6 @@ ul, ol { list-style: none; }
 <div class="drawer" id="drawer" aria-hidden="true">
   <a href="#services" data-es="Servicios">Services</a>
   <a href="#process" data-es="Cómo trabajamos">How we work</a>
-  <a href="#checklist" data-es="Mantenimiento">Tune-up</a>
-  <a href="#area" data-es="Cobertura">Service area</a>
   <a href="#faq" data-es="Preguntas">FAQ</a>
   <a href="#request" class="btn btn--blue" data-es="Solicitar servicio">Request service</a>
 </div>
@@ -478,7 +459,8 @@ ul, ol { list-style: none; }
         </div>
       </article>
     </div>
-    <div class="wrap"><div class="track-progress" aria-hidden="true"><i id="trackBar"></i></div></div>
+    <p class="swipe-hint" aria-hidden="true"><span data-es="Desliza para ver más">Swipe to see more</span> →</p>
+    <div class="wrap track-wrap"><div class="track-progress" aria-hidden="true"><i id="trackBar"></i></div></div>
   </section>
 
   <!-- PROCESS -->
@@ -489,7 +471,6 @@ ul, ol { list-style: none; }
         <video src="assets/vid/technician-condenser.mp4" poster="assets/vid/technician-condenser.jpg" muted playsinline loop preload="none" data-lazy></video>
         <video src="assets/vid/cooling-fans.mp4" poster="assets/vid/cooling-fans.jpg" muted playsinline loop preload="none" data-lazy></video>
         <video src="assets/vid/ac-industrial-fan.mp4" poster="assets/vid/ac-industrial-fan.jpg" muted playsinline loop preload="none" data-lazy></video>
-        <span class="process__tag"><b id="pNow">01</b> / 04</span>
       </div>
       <div>
         <span class="eyebrow" data-r data-es="Cómo trabajamos">How we work</span>
@@ -504,31 +485,6 @@ ul, ol { list-style: none; }
     </div>
   </section>
 
-  <!-- CHECKLIST -->
-  <section class="section check" id="checklist">
-    <div class="wrap check__grid">
-      <div>
-        <span class="eyebrow" data-r data-es="El mantenimiento">The tune-up</span>
-        <h2 class="h2 split" data-es="Lo que revisamos <em>en cada visita.</em>">What we check <em>on every visit.</em></h2>
-        <p class="lead" data-r data-es="La humedad, la sal y el polen de Charleston tapan serpentines y drenajes. Por eso recomendamos dos mantenimientos al año: primavera y otoño.">Charleston's humidity, salt air and pollen clog coils and drains. That's why we recommend two tune-ups a year: spring and fall.</p>
-        <div class="check__photo" data-r>
-          <img src="assets/img/tech-residential-condenser.jpg" alt="Technician inspecting a residential AC condenser" loading="lazy" data-par>
-          <div class="check__note"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="4" width="20" height="26" rx="3"/><path d="M12 12h10M12 17h10M12 22h6"/></svg><span data-es="Recibes un <b>reporte por escrito</b> con lecturas y fotos al terminar.">You get a <b>written report</b> with readings and photos when we finish.</span></div>
-        </div>
-      </div>
-      <ol class="list" id="list">
-        <li><b>01</b><div><strong data-es="Limpieza del serpentín">Condenser coil cleaning</strong><span data-es="Quita sal, polen y pelusa para recuperar eficiencia.">Removes salt, pollen and lint to restore efficiency.</span></div><i></i></li>
-        <li><b>02</b><div><strong data-es="Capacitor y contactor">Capacitor &amp; contactor</strong><span data-es="La falla más común en verano, detectada a tiempo.">The most common summer failure, caught early.</span></div><i></i></li>
-        <li><b>03</b><div><strong data-es="Presiones del refrigerante">Refrigerant pressures</strong><span data-es="Detecta fugas antes de que el serpentín se congele.">Finds leaks before the coil freezes.</span></div><i></i></li>
-        <li><b>04</b><div><strong data-es="Drenaje de condensado">Condensate drain</strong><span data-es="Evita agua en el techo, moho y apagones del equipo.">Prevents ceiling leaks, mold and shutdowns.</span></div><i></i></li>
-        <li><b>05</b><div><strong data-es="Diferencia de temperatura">Temperature split</strong><span data-es="Comprueba que el aire sale tan frío como debe.">Confirms the air comes out as cold as it should.</span></div><i></i></li>
-        <li><b>06</b><div><strong data-es="Motor y aspas del ventilador">Fan motor &amp; blades</strong><span data-es="Rodamientos, vibración y consumo eléctrico.">Bearings, vibration and amp draw.</span></div><i></i></li>
-        <li><b>07</b><div><strong data-es="Conexiones eléctricas">Electrical connections</strong><span data-es="Apretadas y probadas por seguridad.">Tightened and tested for safety.</span></div><i></i></li>
-        <li><b>08</b><div><strong data-es="Filtro y termostato">Filter &amp; thermostat</strong><span data-es="Cambio de filtro y calibración del termostato.">Filter change and thermostat calibration.</span></div><i></i></li>
-      </ol>
-    </div>
-  </section>
-
   <!-- STATS -->
   <section class="section band dark" aria-label="By the numbers">
     <video src="assets/vid/ac-industrial-fan.mp4" poster="assets/vid/ac-industrial-fan.jpg" muted playsinline loop preload="none" data-lazy aria-hidden="true" data-par></video>
@@ -538,33 +494,8 @@ ul, ol { list-style: none; }
       <div class="stats">
         <div class="stat" data-r><b><span class="count" data-to="91">0</span><small>°F</small></b><span data-es="Máxima promedio en julio en Charleston">Average July high in Charleston</span></div>
         <div class="stat" data-r><b><span class="count" data-to="2">0</span><small data-es="/año">/yr</small></b><span data-es="Mantenimientos al año que recomendamos">Tune-ups a year we recommend</span></div>
-        <div class="stat" data-r><b><span class="count" data-to="8">0</span></b><span data-es="Revisiones clave en cada visita">Key checks on every visit</span></div>
+        <div class="stat" data-r><b><span class="count" data-to="4">0</span></b><span data-es="Pasos, de la solicitud al reporte">Steps from request to report</span></div>
         <div class="stat" data-r><b><span class="count" data-to="100">0</span><small>%</small></b><span data-es="De las visitas con reporte escrito">Of visits documented in writing</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AREA -->
-  <section class="section area" id="area">
-    <div class="wrap area__grid">
-      <div>
-        <span class="eyebrow" data-r data-es="Cobertura">Service area</span>
-        <h2 class="h2 split" data-es="Charleston y <em>alrededores.</em>">Charleston and <em>around.</em></h2>
-        <p class="lead" data-r data-es="Atendemos el área Tri-County. Escribe tu código postal para confirmar.">We serve the Tri-County area. Enter your ZIP code to confirm.</p>
-        <ul class="towns" data-r><li>Daniel Island</li><li>Mount Pleasant</li><li>Downtown Charleston</li><li>West Ashley</li><li>James Island</li><li>North Charleston</li><li>Johns Island</li><li>Summerville</li><li>Goose Creek</li><li>Hanahan</li><li>Isle of Palms</li></ul>
-        <div class="zip" data-r><input id="zipIn" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP code" data-ph="Código postal" aria-label="ZIP code"><button type="button" class="btn btn--blue" id="zipBtn" data-es="Verificar">Check</button></div>
-        <p class="zip__r" id="zipR" aria-live="polite"></p>
-      </div>
-      <div class="map" data-r aria-hidden="true">
-        <svg viewBox="0 0 400 400">
-          <path class="water" d="M0 400V250c40 10 70-10 110 0s60 40 100 30 50-40 90-35 70 30 100 20V400Z"/>
-          <path class="river" d="M150 0c10 60-20 110 10 160s70 70 60 120"/>
-          <path class="river" d="M330 0c-20 50-40 90-80 130s-30 100-30 150"/>
-          <circle class="ring" cx="236" cy="200" r="70"/><circle class="ring ring2" cx="236" cy="200" r="130"/>
-          <g transform="translate(236 200)"><circle class="home" r="9"/><circle class="pulse" r="16"/></g>
-          <circle class="pin" cx="292" cy="246" r="5"/><circle class="pin" cx="205" cy="262" r="5"/><circle class="pin" cx="150" cy="250" r="5"/><circle class="pin" cx="182" cy="168" r="5"/><circle class="pin" cx="128" cy="118" r="5"/><circle class="pin" cx="345" cy="266" r="5"/><circle class="pin" cx="204" cy="305" r="5"/>
-          <text x="252" y="196">Daniel Island</text><text x="300" y="242">Mt Pleasant</text><text x="214" y="258">Downtown</text><text x="92" y="270">West Ashley</text><text x="190" y="164">N. Charleston</text><text x="136" y="114">Summerville</text>
-        </svg>
       </div>
     </div>
   </section>
@@ -655,7 +586,7 @@ ul, ol { list-style: none; }
       <p data-es="Reparación y mantenimiento de aire acondicionado para hogares y negocios en Charleston, SC.">AC repair and maintenance for homes and businesses in Charleston, SC.</p>
     </div>
     <div><h4 data-es="Servicios">Services</h4><ul><li><a href="#services" data-es="Mantenimiento de AC">AC tune-ups</a></li><li><a href="#services" data-es="Reparación de AC">AC repair</a></li><li><a href="#services" data-es="AC comercial">Commercial AC</a></li><li><a href="#services" data-es="Calentadores de agua">Water heaters</a></li></ul></div>
-    <div><h4 data-es="Compañía">Company</h4><ul><li><a href="#process" data-es="Cómo trabajamos">How we work</a></li><li><a href="#area" data-es="Cobertura">Service area</a></li><li><a href="#faq" data-es="Preguntas">FAQ</a></li><li><a href="mailto:info@blueharborsolutions.com?subject=Careers" data-es="Trabaja con nosotros">Careers</a></li></ul></div>
+    <div><h4 data-es="Compañía">Company</h4><ul><li><a href="#process" data-es="Cómo trabajamos">How we work</a></li><li><a href="#faq" data-es="Preguntas">FAQ</a></li><li><a href="mailto:info@blueharborsolutions.com?subject=Careers" data-es="Trabaja con nosotros">Careers</a></li></ul></div>
     <div><h4 data-es="Contacto">Contact</h4><ul><li>info@blueharborsolutions.com</li><li>Charleston, SC</li><li><button type="button" id="icsBtn" data-es="Recordatorio de cambio de filtro">Filter change reminder</button></li></ul></div>
   </div>
   <div class="wrap footer__legal">
@@ -663,6 +594,7 @@ ul, ol { list-style: none; }
     <span data-es="Servicios sujetos a los requisitos de licencia de Carolina del Sur · Fotos y video: Pexels, Unsplash, Mixkit · Clima: Open-Meteo">Services subject to South Carolina licensing requirements · Photos &amp; video: Pexels, Unsplash, Mixkit · Weather: Open-Meteo</span>
   </div>
 </footer>
+<div class="mbar" id="mbar"><a href="#request" class="btn btn--blue"><span data-es="Solicitar servicio">Request service</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="mailto:info@blueharborsolutions.com" class="mbar__mail" aria-label="Email us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -717,7 +649,6 @@ function initMotion() {
   if (!hasGsap || RM) {
     $$("[data-r]").forEach(el => { el.style.opacity = 1; el.style.transform = "none"; });
     addEventListener("scroll", () => onScroll(scrollY), { passive: true });
-    $$(".list li").forEach(li => li.classList.add("done"));
     $$(".count").forEach(c => c.textContent = c.dataset.to);
     initProcessFallback();
     return;
@@ -755,7 +686,7 @@ function initMotion() {
     const track = $("#track"), dist = () => Math.max(0, track.scrollWidth - innerWidth);
     gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".services", start: "top top", end: () => "+=" + dist(), pin: true, scrub: .8, invalidateOnRefresh: true, onUpdate: s => gsap.set("#trackBar", { scaleX: s.progress }) } });
   });
-  mm.add("(max-width: 640px)", () => { $$(".svc").forEach(c => gsap.from(c, { y: 60, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 90%" } })); });
+  mm.add("(max-width: 640px)", () => { gsap.from(".svc", { x: 80, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: "#track", start: "top 85%" } }); });
 
   // process: steps light up and the video swaps
   const vids = $$(".process__media video"), steps = $$(".step");
@@ -763,20 +694,12 @@ function initMotion() {
   function setStep(i) {
     steps.forEach((s, k) => s.classList.toggle("on", k === i));
     vids.forEach((v, k) => { v.classList.toggle("on", k === i); if (k === i) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); } else v.pause(); });
-    $("#pNow").textContent = String(i + 1).padStart(2, "0");
   }
 
-  // checklist ticks as it scrolls by
-  $$(".list li").forEach(li => ScrollTrigger.create({ trigger: li, start: "top 72%", onEnter: () => li.classList.add("done") }));
-  gsap.from(".list li", { x: 40, opacity: 0, duration: 1, ease: "expo.out", stagger: .07, scrollTrigger: { trigger: ".list", start: "top 80%" } });
-  gsap.fromTo("[data-par]", { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: ".check__photo", start: "top bottom", end: "bottom top", scrub: true } });
   gsap.fromTo(".band video", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".band", start: "top bottom", end: "bottom top", scrub: true } });
 
   // counters
   $$(".count").forEach(c => { const o = { v: 0 }; gsap.to(o, { v: +c.dataset.to, duration: 2, ease: "power3.out", scrollTrigger: { trigger: c, start: "top 85%" }, onUpdate: () => c.textContent = Math.round(o.v) }); });
-
-  // map pins pop in
-  gsap.from(".map .pin, .map text", { scale: 0, opacity: 0, transformOrigin: "center", duration: .8, ease: "back.out(2)", stagger: .06, scrollTrigger: { trigger: ".map", start: "top 75%" } });
 
   // magnetic buttons
   if (matchMedia("(hover: hover)").matches) $$(".btn").forEach(b => {
@@ -787,23 +710,18 @@ function initMotion() {
 }
 function initProcessFallback() {
   const vids = $$(".process__media video"), steps = $$(".step");
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = steps.indexOf(e.target); steps.forEach((s, k) => s.classList.toggle("on", k === i)); vids.forEach((v, k) => v.classList.toggle("on", k === i)); $("#pNow").textContent = String(i + 1).padStart(2, "0"); } }), { threshold: .6 });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = steps.indexOf(e.target); steps.forEach((s, k) => s.classList.toggle("on", k === i)); vids.forEach((v, k) => v.classList.toggle("on", k === i)); } }), { threshold: .6 });
   steps.forEach(s => io.observe(s));
 }
 
-/* ---------- ZIP coverage ---------- */
+/* ---------- mobile: swipe progress + bottom request bar ---------- */
 (() => {
-  const Z = ["29492", "29464", "29466", "29401", "29403", "29405", "29406", "29407", "29409", "29410", "29412", "29414", "29418", "29420", "29423", "29424", "29425", "29429", "29439", "29445", "29449", "29451", "29455", "29456", "29457", "29461", "29470", "29482", "29483", "29485", "29486", "29404"];
-  const inp = $("#zipIn"), out = $("#zipR");
-  const check = () => {
-    const z = inp.value.trim(); out.className = "zip__r";
-    if (!/^\d{5}$/.test(z)) { out.textContent = L("Enter a 5-digit ZIP code.", "Escribe un código postal de 5 dígitos."); return; }
-    if (Z.includes(z)) { out.classList.add("yes"); out.textContent = L(`Yes, we cover ${z}.`, `Sí, cubrimos ${z}.`); }
-    else { out.classList.add("no"); out.textContent = L(`${z} may be outside our area. Send a request and we'll confirm.`, `${z} puede estar fuera de la zona. Envía tu solicitud y te confirmamos.`); }
-  };
-  $("#zipBtn").addEventListener("click", check);
-  inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-  inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, "").slice(0, 5); });
+  const track = $("#track"), bar = $("#trackBar"), mbar = $("#mbar");
+  track.addEventListener("scroll", () => { const m = track.scrollWidth - track.clientWidth; if (m > 0) bar.style.transform = `scaleX(${Math.max(.08, track.scrollLeft / m)})`; }, { passive: true });
+  let pastHero = false, atForm = false;
+  const upd = () => mbar.classList.toggle("on", pastHero && !atForm);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; upd(); }, { threshold: .15 }).observe($("#hero"));
+  new IntersectionObserver(([e]) => { atForm = e.isIntersecting; upd(); }, { threshold: .05 }).observe($("#request"));
 })();
 
 /* ---------- FAQ: one open at a time ---------- */
