@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Krona+One&family=Syncopate:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Krona+One&family=Syncopate:wght@700&family=Archivo:wdth,wght@62..125,300..600&family=Onest:wght@400;500&display=swap">
 <style>/* lenis 1.3.15 */html.lenis,html.lenis body{height:auto}.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch]{overscroll-behavior:contain}.lenis.lenis-smooth iframe{pointer-events:none}.lenis.lenis-autoToggle{transition-property:overflow;transition-duration:1ms;transition-behavior:allow-discrete}</style>
 <style>
 /* Palette "Harbor frost": deep night navy, cool steel, frost cream, copper pill.
@@ -88,7 +88,7 @@ canvas { display: block; }
 /* ============ PROLOGUE ============ */
 .prologue { position: relative; z-index: 3; height: 118vh; background: var(--dark); overflow: hidden; }
 .prologue > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.quote { position: absolute; right: calc(52 * var(--u)); top: calc(110 * var(--u)); width: calc(600 * var(--u)); text-align: right; font: 600 calc(47 * var(--u))/1.03 var(--serif); text-transform: uppercase; letter-spacing: -.005em; color: var(--cream); z-index: 2; }
+.quote { position: absolute; right: calc(52 * var(--u)); top: calc(110 * var(--u)); width: calc(600 * var(--u)); text-shadow: 0 2px 24px rgba(11,20,34,.95), 0 0 2px rgba(11,20,34,.9); text-align: right; font: 600 calc(47 * var(--u))/1.03 var(--serif); text-transform: uppercase; letter-spacing: -.005em; color: var(--cream); z-index: 2; }
 .dots { display: inline-flex; align-items: center; gap: calc(14 * var(--u)); font-size: max(11px, calc(11.5 * var(--u))); }
 .dots::before, .dots::after { content: "• • •"; letter-spacing: .2em; }
 .prologue .dots { position: absolute; left: 50%; bottom: calc(30 * var(--u)); transform: translateX(-50%); z-index: 2; white-space: nowrap; }
@@ -167,6 +167,117 @@ canvas { display: block; }
 }
 @media (prefers-reduced-motion: reduce) { .sound i { animation: none; height: 60%; } .sound i:nth-child(2n) { height: 90%; } }
 </style>
+<style>
+/* ============ Embers-style chapters ============ */
+:root { --s: calc(100vw / 1440); --mb: 0px; --t86: rgba(238,243,246,.86); --t40: rgba(238,243,246,.4); --t18: rgba(238,243,246,.18); --ae: "Archivo", "Arial Narrow", sans-serif; --on: "Onest", system-ui, sans-serif; }
+.stage-s { position: relative; z-index: 3; background: var(--dark); color: var(--cream); overflow: hidden; font-family: var(--on); }
+.st-bg { position: absolute; inset: 0; }
+.st-plate { width: 100%; height: 100%; object-fit: cover; transform: scale(1.25); will-change: transform; }
+.st-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,20,34,.94) 0%, rgba(11,20,34,.74) 40%, rgba(11,20,34,.6) 100%), linear-gradient(180deg, rgba(11,20,34,.85), rgba(11,20,34,0) 24%, rgba(11,20,34,0) 72%, rgba(11,20,34,.95)); }
+.st-shade--b { background: linear-gradient(90deg, rgba(11,20,34,.95) 0%, rgba(11,20,34,.78) 45%, rgba(11,20,34,.66) 100%), linear-gradient(180deg, rgba(11,20,34,.9), rgba(11,20,34,.2) 30%, rgba(11,20,34,.2) 60%, rgba(11,20,34,.98)); }
+.st-in { position: relative; width: calc(1440 * var(--u)); max-width: 100%; height: max(100vh, calc(900 * var(--u))); margin: 0 auto; }
+.st-glyphs { position: absolute; left: calc(32 * var(--u)); top: calc(211 * var(--u)); display: flex; flex-direction: column; gap: calc(13.8 * var(--u)); }
+.st-glyphs svg { width: max(11px, calc(17 * var(--u))); fill: none; stroke: rgba(238,243,246,.8); stroke-width: 1.3; stroke-linecap: round; }
+.st-kicker { position: absolute; left: calc(74 * var(--u)); top: calc(90 * var(--u)); font-size: max(11px, calc(11.5 * var(--u))); color: var(--ember); }
+.st-title { position: absolute; left: calc(74 * var(--u)); top: calc(124 * var(--u)); font: 400 calc(37.7 * var(--u))/calc(43 * var(--u)) var(--ae); font-stretch: 90%; text-transform: uppercase; }
+.st-title .m { display: block; overflow: hidden; padding-bottom: .06em; }
+.st-title .m > span { display: block; }
+.st-para { position: absolute; left: calc(74 * var(--u)); top: calc(289 * var(--u)); width: calc(270 * var(--u)); font-size: max(11px, calc(14.2 * var(--u))); line-height: 1.5; color: var(--t86); }
+.rise { will-change: transform; }
+/* sounds */
+.snd-grid { position: absolute; left: calc(704 * var(--u)); top: calc(150 * var(--u)); display: grid; grid-template-columns: repeat(2, calc(300 * var(--u))); gap: calc(19 * var(--u)); }
+.snd { position: relative; height: calc(250 * var(--u)); min-height: 150px; border: 1px solid rgba(238,243,246,.12); background: rgba(22,40,63,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-align: left; overflow: hidden; transition: border-color .4s, background .4s; }
+.snd canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.snd:hover, .snd.is-on { border-color: rgba(197,121,75,.7); background: rgba(22,40,63,.8); }
+.snd__n { position: absolute; left: calc(16 * var(--u)); top: calc(14 * var(--u)); font: 300 max(20px, calc(33.3 * var(--u)))/1 var(--ae); font-stretch: 104%; }
+.snd__t { position: absolute; left: calc(16 * var(--u)); bottom: calc(14 * var(--u)); font-size: max(11px, calc(16.5 * var(--u))); font-weight: 500; letter-spacing: .02em; text-transform: uppercase; }
+.snd__p { position: absolute; right: calc(16 * var(--u)); bottom: calc(14 * var(--u)); width: max(26px, calc(36 * var(--u))); height: max(26px, calc(36 * var(--u))); border: 1.5px solid var(--cream); border-radius: 50%; display: grid; place-items: center; }
+.snd__p::before { content: ""; border-left: 9px solid var(--cream); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 3px; }
+.snd.is-on .snd__p { background: var(--ember); border-color: var(--ember); }
+.snd.is-on .snd__p::before { border: 0; width: 8px; height: 10px; margin: 0; border-left: 3px solid #fff; border-right: 3px solid #fff; }
+.snd-out { position: absolute; left: calc(74 * var(--u)); top: calc(500 * var(--u)); width: calc(420 * var(--u)); min-width: 260px; padding-top: calc(18 * var(--u)); border-top: 1px solid var(--t18); }
+.snd-out__k { font-size: max(11px, calc(11 * var(--u))); color: var(--ember); }
+.snd-out h3 { margin: 10px 0 8px; font: 400 max(18px, calc(26 * var(--u)))/1.15 var(--ae); text-transform: uppercase; font-stretch: 92%; }
+.snd-out p:not(.snd-out__k) { font-size: max(12px, calc(14 * var(--u))); line-height: 1.5; color: var(--t86); }
+.snd-out__cta { display: inline-block; margin-top: 14px; font-size: max(11px, calc(12.5 * var(--u))); letter-spacing: .06em; text-transform: uppercase; border-bottom: 1px solid var(--ember); padding: 4px 0; }
+.lvl { display: inline-block; padding: 3px 8px; margin-left: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); border-radius: 2px; vertical-align: middle; }
+.lvl--hi { background: #e2685a; } .lvl--mid { background: #e8b65a; } .lvl--lo { background: #8fd3a8; }
+/* booking */
+.plans { position: absolute; left: calc(74 * var(--u)); top: calc(450 * var(--u)); width: calc(420 * var(--u)); min-width: 260px; display: grid; gap: 8px; }
+.plans__k { font-size: max(11px, calc(11 * var(--u))); color: var(--ember); margin-bottom: 4px; }
+.plan-row { display: grid; grid-template-columns: calc(110 * var(--u)) 1fr; gap: 12px; align-items: baseline; text-align: left; padding: 12px 14px; border: 1px solid var(--t18); transition: border-color .3s, background .3s, translate .5s cubic-bezier(.16,1,.3,1); min-height: 44px; }
+.plan-row b { font: 400 max(15px, calc(20 * var(--u)))/1 var(--ae); text-transform: uppercase; font-stretch: 90%; }
+.plan-row span { font-size: max(11px, calc(12.5 * var(--u))); color: var(--t86); }
+.plan-row:hover { border-color: var(--ember); translate: 6px 0; }
+.plan-row.is-hot { border-color: rgba(197,121,75,.55); background: rgba(93,56,39,.35); }
+.plan-row.is-picked { border-color: var(--cream); background: rgba(238,243,246,.08); }
+.wiz { position: absolute; left: calc(704 * var(--u)); top: calc(124 * var(--u)); width: calc(620 * var(--u)); min-width: 340px; padding: max(18px, calc(28 * var(--u))); background: rgba(11,20,34,.78); border: 1px solid var(--t18); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.wiz h3 { font: 400 max(17px, calc(24 * var(--u)))/1.15 var(--ae); text-transform: uppercase; font-stretch: 92%; margin-bottom: 16px; }
+.wiz__dots { display: flex; gap: 6px; list-style: none; margin-bottom: 18px; }
+.wiz__dots li { flex: 1; height: 2px; background: var(--t18); position: relative; overflow: hidden; }
+.wiz__dots li::after { content: ""; position: absolute; inset: 0; background: var(--ember); transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+.wiz__dots li.is-on::after { transform: scaleX(1); }
+.wz { display: none; } .wz.is-on { display: block; animation: wzIn .55s cubic-bezier(.16,1,.3,1); }
+@keyframes wzIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips label { position: relative; cursor: pointer; }
+.chips input, .days input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.chips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--t18); font-size: max(12px, calc(13 * var(--u))); transition: all .3s; }
+.chips input:checked + span, .days input:checked + span { background: var(--cream); color: var(--dark); border-color: var(--cream); }
+.chips input:focus-visible + span, .days input:focus-visible + span { outline: 2px solid var(--ember); outline-offset: 2px; }
+.urgent { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-size: max(12px, calc(13 * var(--u))); color: var(--t86); cursor: pointer; }
+.urgent input { accent-color: var(--ember); width: 16px; height: 16px; }
+.days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; scrollbar-width: none; }
+.days label { position: relative; flex: none; cursor: pointer; }
+.days span { display: grid; justify-items: center; width: 56px; padding: 8px 0; border: 1px solid var(--t18); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; transition: all .3s; }
+.days span b { font: 400 20px/1.1 var(--ae); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fields input { height: 44px; padding: 0 14px; background: rgba(238,243,246,.05); border: 1px solid var(--t18); color: var(--cream); font: 400 15px var(--on); border-radius: 0; min-width: 0; }
+.fields input:focus { outline: none; border-color: var(--ember); }
+.wz__nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.wbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--t40); font-size: max(11px, calc(12 * var(--u))); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; transition: all .3s; }
+.wbtn--solid { background: var(--cream); color: var(--dark); border-color: var(--cream); }
+.wbtn--solid:hover { background: var(--ember); border-color: var(--ember); color: #fff; }
+.err { margin-top: 10px; color: #f0a07a; font-size: 13px; }
+.sum { max-height: 180px; overflow: auto; padding: 12px 14px; background: rgba(238,243,246,.05); border: 1px solid var(--t18); font: 400 12px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; color: var(--t86); }
+/* finale: giant word behind marsh dunes */
+.finale { position: relative; height: calc(560 * var(--s) + var(--mb)); }
+.fg2 { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.word2 { position: absolute; left: calc(-44 * var(--s)); top: calc(160 * var(--s)); font: 600 calc(340.6 * var(--s))/1 var(--ae); font-stretch: 125%; letter-spacing: -.035em; color: var(--cream); white-space: nowrap; }
+.word2 span { display: inline-block; transform: scaleX(1.05); transform-origin: top left; }
+.word2 i { display: inline-block; font-style: normal; }
+.mound2 { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(810 * var(--s) * .64 + var(--mb)); overflow: visible; }
+.caps { position: absolute; left: 0; right: 0; bottom: calc(14 * var(--u)); height: calc(40 * var(--u)); z-index: 2; }
+.cap { position: absolute; bottom: 0; overflow: hidden; }
+.cap:nth-child(1) { left: calc(37 * var(--u)); } .cap:nth-child(2) { left: calc(411 * var(--u)); } .cap:nth-child(3) { left: calc(786 * var(--u)); } .cap:nth-child(4) { left: calc(1173 * var(--u)); }
+.mi { display: flex; align-items: center; gap: calc(14 * var(--u)); }
+.mi b { font: 300 calc(33.3 * var(--u))/1 var(--ae); font-stretch: 104%; }
+.mi span { border-left: 1px solid var(--t40); padding-left: calc(12 * var(--u)); font-size: max(11px, calc(11.6 * var(--u))); line-height: 1.3; color: rgba(238,243,246,.82); }
+.foot2 { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 22px; padding: 16px calc(37 * var(--u)) 22px 64px; background: #050a12; font-size: 11px; letter-spacing: .04em; color: rgba(238,243,246,.6); }
+.foot2 a, .foot2 button { color: var(--cream); border-bottom: 1px solid rgba(238,243,246,.4); font-size: 11px; letter-spacing: .04em; min-height: 24px; }
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 70; transform: translate(-50%, 20px); opacity: 0; padding: 10px 18px; background: var(--cream); color: var(--dark); font: 500 13px var(--on); transition: all .4s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 991px) {
+  :root { --mb: 96px; }
+  .st-in { width: auto; height: auto; padding: 100px 18px 40px; display: grid; gap: 18px; }
+  .st-glyphs { display: none; }
+  .st-kicker, .st-title, .st-para, .snd-grid, .snd-out, .plans, .wiz { position: relative; left: auto; top: auto; width: auto; min-width: 0; }
+  .st-title { font-size: min(28px, 7vw); line-height: 1.2; }
+  .st-para { font-size: 13.5px; }
+  .snd-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .snd { height: 150px; }
+  .snd__n { font-size: 22px; } .snd__t { font-size: 12px; }
+  .snd-out h3 { font-size: 19px; }
+  .plan-row { grid-template-columns: 104px 1fr; }
+  .word2 { top: calc(160 * var(--s) + 150px); }
+  .fields { grid-template-columns: 1fr; }
+  .finale { height: calc(100vw * 560 / 1440 + 192px); }
+  .caps { left: 18px; right: 18px; bottom: 16px; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cap { position: static; }
+  .mi b { font-size: 22px; } .mi span { font-size: 11px; }
+  .foot2 { padding: 16px 18px 70px; }
+}
+</style>
 </head>
 <body>
 
@@ -175,7 +286,8 @@ canvas { display: block; }
   <a href="#top" data-es="Inicio">Home</a>
   <a href="#prologue" data-es="Nuestra promesa">Our promise</a>
   <a href="#why" data-es="Servicio de AC">AC service</a>
-  <a href="mailto:info@blueharborsolutions.com?subject=AC%20service%20request" data-es="Agendar">Book service</a>
+  <a href="#sounds" data-es="Escucha tu AC">Hear your AC</a>
+  <a href="#book" data-es="Agendar">Book service</a>
   <p>info@blueharborsolutions.com · Charleston, SC</p>
 </div>
 
@@ -191,17 +303,18 @@ canvas { display: block; }
           <div class="nav__l">
             <button type="button" class="burger mag" id="menuOpen" aria-label="Menu"><i></i><span data-es="Menú">Menu</span></button>
             <a href="#why" class="about" data-es="Servicios">Services</a>
+            <a href="#sounds" class="about" data-es="Sonidos">Sounds</a>
           </div>
           <a href="#top" class="logo">BLUE HARBOR</a>
           <div class="nav__r">
             <button type="button" class="lang" id="langBtn" aria-label="Cambiar a español">EN</button>
-            <a href="mailto:info@blueharborsolutions.com?subject=AC%20service%20request" class="pill mag" data-es="Agendar">Book<span class="long">&nbsp;service</span></a>
+            <a href="#book" class="pill mag" data-es="Agendar">Book<span class="long">&nbsp;service</span></a>
           </div>
         </nav>
         <p class="hero-label lbl" id="heroLabel" data-es="Reparación y mantenimiento de AC">AC repair &amp; maintenance</p>
         <p class="wx" id="wx" aria-live="polite"><b id="wxT">--°</b><span id="wxS" data-es="Buscando el clima de tu zona…">Checking the weather where you are…</span></p>
         <div class="wordmark-w" aria-label="Blue Harbor"><canvas id="wordCv"></canvas></div>
-        <a href="mailto:info@blueharborsolutions.com?subject=AC%20tune-up%20request" class="badge lbl mag" data-es="Agenda un<br>mantenimiento">Book an<br>AC tune-up</a>
+        <a href="#book" class="badge lbl mag" data-es="Agenda un<br>mantenimiento">Book an<br>AC tune-up</a>
         <div class="info lbl">
           <div><b data-es="Reparación de AC">AC repair</b><i data-es="Todas las marcas">All major brands</i></div>
           <div><b data-es="Mantenimiento">Tune-ups</b><i data-es="Primavera y otoño">Spring &amp; fall</i></div>
@@ -229,15 +342,118 @@ canvas { display: block; }
           <p class="dots lbl" id="whyLabel"><span data-es="Servicio de AC">AC service</span></p>
           <h2><span data-es="Por qué Blue Harbor">Why Blue Harbor</span><span data-es="te mantiene fresco">keeps it cool</span></h2>
         </div>
-        <a href="mailto:info@blueharborsolutions.com?subject=AC%20tune-up%20request" class="card c1" aria-label="AC tune-ups"><span class="cap" data-es="Mantenimiento de AC">AC tune-ups</span><span class="arr"></span></a>
-        <a href="mailto:info@blueharborsolutions.com?subject=AC%20repair%20request" class="card c2" aria-label="Refrigerant and pressure checks"><span class="cap" data-es="Presiones y refrigerante">Pressure checks</span><span class="arr"></span></a>
-        <a href="mailto:info@blueharborsolutions.com?subject=AC%20repair%20request" class="card c3" aria-label="AC repair"><span class="cap" data-es="Reparación de AC">AC repair</span><span class="arr"></span></a>
-        <p class="foot"><span>© <span id="yr">2026</span> Blue Harbor Comfort Solutions · Charleston, SC</span><a href="mailto:info@blueharborsolutions.com">info@blueharborsolutions.com</a><span data-es="Servicios sujetos a licencias de SC · Fotos: Pexels, Unsplash · Clima: Open-Meteo">Services subject to SC licensing · Photos: Pexels, Unsplash · Weather: Open-Meteo</span></p>
+        <a href="#book" data-svc="AC tune-up" class="card c1" aria-label="AC tune-ups"><span class="cap" data-es="Mantenimiento de AC">AC tune-ups</span><span class="arr"></span></a>
+        <a href="#book" data-svc="AC not cooling / repair" class="card c2" aria-label="Refrigerant and pressure checks"><span class="cap" data-es="Presiones y refrigerante">Pressure checks</span><span class="arr"></span></a>
+        <a href="#book" data-svc="AC not cooling / repair" class="card c3" aria-label="AC repair"><span class="cap" data-es="Reparación de AC">AC repair</span><span class="arr"></span></a>
+
       </div>
     </div>
   </section>
+
+  <!-- ============ CHAPTER: HEAR YOUR AC (Embers-style stage) ============ -->
+  <section class="stage-s sounds" id="sounds">
+    <div class="st-bg" aria-hidden="true"><img class="st-plate" src="assets/img/ac-industrial.jpg" alt=""><div class="st-shade"></div></div>
+    <div class="st-in">
+      <div class="st-glyphs" aria-hidden="true">
+        <svg viewBox="0 0 16 16"><path d="M8 1v14M5 5h6"/></svg><svg viewBox="0 0 16 16"><path d="M8 1.5 14.5 8 8 14.5 1.5 8Z"/></svg><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12"/></svg><svg viewBox="0 0 16 16"><path d="M8 1v14M1 8h14M3 3l10 10M13 3 3 13"/></svg>
+      </div>
+      <p class="st-kicker lbl rise" data-lag="0" data-es="Exclusivo de Blue Harbor">Only at Blue Harbor</p>
+      <h2 class="st-title"><span class="m"><span data-es="Escucha lo que">Hear what</span></span><span class="m"><span data-es="tu AC te está">your AC is</span></span><span class="m"><span data-es="diciendo.">telling you.</span></span></h2>
+      <p class="st-para rise" data-lag="100" data-es="Los aires acondicionados avisan antes de fallar. Toca un sonido, compáralo con el tuyo y te decimos qué suele significar y qué tan urgente es.">Air conditioners warn you before they fail. Tap a sound, compare it with yours, and we'll tell you what it usually means and how urgent it is.</p>
+      <div class="snd-out rise" data-lag="100" aria-live="polite">
+        <p class="snd-out__k lbl" id="sndK" data-es="Elige un sonido">Pick a sound</p>
+        <h3 id="sndT" data-es="Sube el volumen">Turn your volume up</h3>
+        <p id="sndD" data-es="Cada sonido es una simulación creada para esta página.">Each sound is a simulation made for this page.</p>
+        <a href="#book" class="snd-out__cta" id="sndCta" data-svc="AC not cooling / repair" data-es="Agendar una revisión →">Book a check →</a>
+      </div>
+      <div class="snd-grid">
+        <button type="button" class="snd rise" data-lag="0" data-snd="buzz"><canvas></canvas><span class="snd__n">01</span><span class="snd__t" data-es="Zumbido">Buzzing</span><span class="snd__p" aria-hidden="true"></span></button>
+        <button type="button" class="snd rise" data-lag="150" data-snd="hiss"><canvas></canvas><span class="snd__n">02</span><span class="snd__t" data-es="Siseo">Hissing</span><span class="snd__p" aria-hidden="true"></span></button>
+        <button type="button" class="snd rise" data-lag="300" data-snd="rattle"><canvas></canvas><span class="snd__n">03</span><span class="snd__t" data-es="Traqueteo">Rattling</span><span class="snd__p" aria-hidden="true"></span></button>
+        <button type="button" class="snd rise" data-lag="450" data-snd="squeal"><canvas></canvas><span class="snd__n">04</span><span class="snd__t" data-es="Chillido">Squealing</span><span class="snd__p" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHAPTER: BOOK (Embers-style stage + finale) ============ -->
+  <section class="stage-s book" id="book">
+    <div class="st-bg" aria-hidden="true"><img class="st-plate" src="assets/img/tech-ac-hose.jpg" alt=""><div class="st-shade st-shade--b"></div></div>
+    <div class="st-in">
+      <p class="st-kicker lbl rise" data-lag="0" data-es="Agenda en línea">Book online</p>
+      <h2 class="st-title"><span class="m"><span data-es="Agenda tu">Book your</span></span><span class="m"><span data-es="visita de">Blue Harbor</span></span><span class="m"><span data-es="Blue Harbor.">AC visit.</span></span></h2>
+      <p class="st-para rise" data-lag="100" data-es="Elige el servicio y una ventana de llegada. Tu solicitud se prepara como un correo para nuestro equipo y te confirmamos el horario.">Pick a service and an arrival window. Your request is prepared as an email to our team, and we confirm the time with you.</p>
+      <div class="plans rise" data-lag="150">
+        <p class="lbl plans__k">Harbor Club</p>
+        <button type="button" class="plan-row" data-plan="Harbor Essential"><b>Essential</b><span data-es="1 mantenimiento de AC al año + reporte con fotos">1 AC tune-up a year + photo report</span></button>
+        <button type="button" class="plan-row is-hot" data-plan="Harbor Plus"><b>Plus</b><span data-es="Primavera y otoño, prioridad y descuento de miembro">Spring &amp; fall, priority and member discount</span></button>
+        <button type="button" class="plan-row" data-plan="Harbor Premier"><b>Premier</b><span data-es="Plus en cada sistema, para arrendadores y negocios">Plus on every system, for landlords and businesses</span></button>
+      </div>
+      <form class="wiz rise" id="wiz" novalidate data-lag="0">
+        <ol class="wiz__dots" aria-hidden="true"><li class="is-on"></li><li></li><li></li></ol>
+        <div class="wz is-on" data-wz="0">
+          <h3 data-es="¿Qué necesitas?">What do you need?</h3>
+          <div class="chips">
+            <label><input type="radio" name="svc" value="AC tune-up" checked><span data-es="Mantenimiento de AC">AC tune-up</span></label>
+            <label><input type="radio" name="svc" value="AC not cooling / repair"><span data-es="El AC no enfría">AC not cooling</span></label>
+            <label><input type="radio" name="svc" value="Strange AC noise"><span data-es="Ruido extraño">Strange noise</span></label>
+            <label><input type="radio" name="svc" value="Harbor Club membership"><span>Harbor Club</span></label>
+            <label><input type="radio" name="svc" value="Commercial AC"><span data-es="AC comercial">Commercial AC</span></label>
+          </div>
+          <label class="urgent"><input type="checkbox" id="urgent"><span data-es="Es urgente (sin aire en casa)">It's urgent (no cooling at home)</span></label>
+          <div class="wz__nav"><span></span><button type="button" class="wbtn wbtn--solid" data-next data-es="Continuar">Continue</button></div>
+        </div>
+        <div class="wz" data-wz="1">
+          <h3 data-es="Día y ventana de llegada">Day and arrival window</h3>
+          <div class="days" id="days"></div>
+          <div class="chips">
+            <label><input type="radio" name="win" value="8–11 AM" checked><span>8–11 AM</span></label>
+            <label><input type="radio" name="win" value="11 AM–2 PM"><span>11–2 PM</span></label>
+            <label><input type="radio" name="win" value="2–5 PM"><span>2–5 PM</span></label>
+          </div>
+          <div class="wz__nav"><button type="button" class="wbtn" data-prev data-es="Atrás">Back</button><button type="button" class="wbtn wbtn--solid" data-next data-es="Continuar">Continue</button></div>
+        </div>
+        <div class="wz" data-wz="2">
+          <h3 data-es="Tus datos">Your details</h3>
+          <div class="fields">
+            <input id="fName" type="text" autocomplete="name" placeholder="Full name" data-ph-es="Nombre completo" aria-label="Full name">
+            <input id="fPhone" type="tel" autocomplete="tel" placeholder="Phone" data-ph-es="Teléfono" aria-label="Phone">
+            <input id="fEmail" type="email" autocomplete="email" placeholder="Email" data-ph-es="Correo" aria-label="Email">
+            <input id="fZip" type="text" inputmode="numeric" maxlength="5" placeholder="ZIP" data-ph-es="Código postal" aria-label="ZIP code">
+          </div>
+          <p class="err" id="err" hidden></p>
+          <div class="wz__nav"><button type="button" class="wbtn" data-prev data-es="Atrás">Back</button><button type="submit" class="wbtn wbtn--solid" data-es="Preparar solicitud">Prepare request</button></div>
+        </div>
+        <div class="wz" data-wz="3">
+          <h3 data-es="Tu solicitud está lista">Your request is ready</h3>
+          <pre class="sum" id="sum"></pre>
+          <div class="wz__nav"><a class="wbtn wbtn--solid" id="mailto" href="mailto:info@blueharborsolutions.com" data-es="Abrir mi correo">Open email</a><button type="button" class="wbtn" id="copySum" data-es="Copiar">Copy</button><button type="button" class="wbtn" id="newReq" data-es="Nueva">New</button></div>
+        </div>
+      </form>
+    </div>
+
+    <div class="finale">
+      <div class="fg2" aria-hidden="true">
+        <div class="word2" id="word2"><span><i>H</i><i>a</i><i>r</i><i>b</i><i>o</i><i>r</i></span></div>
+        <svg class="mound2" id="moundL" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
+        <svg class="mound2" id="moundR" viewBox="0 0 1440 810" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="caps">
+        <div class="cap"><div class="mi"><b>01</b><span data-es="Llegada a tiempo,<br>ventana confirmada.">On-time arrival,<br>confirmed window.</span></div></div>
+        <div class="cap"><div class="mi"><b>02</b><span data-es="Precio por escrito<br>antes del trabajo.">Written price<br>before any work.</span></div></div>
+        <div class="cap"><div class="mi"><b>03</b><span data-es="Tu casa queda<br>limpia, siempre.">Your home is<br>left clean, always.</span></div></div>
+        <div class="cap"><div class="mi"><b>04</b><span data-es="Si algo falla,<br>volvemos.">If it isn't right,<br>we come back.</span></div></div>
+      </div>
+    </div>
+    <footer class="foot2">
+      <span>© <span id="yr">2026</span> Blue Harbor Comfort Solutions · Charleston, SC</span>
+      <a href="mailto:info@blueharborsolutions.com">info@blueharborsolutions.com</a>
+      <button type="button" id="icsBtn" data-es="Recordatorio de filtro en mi calendario">Filter reminder for my calendar</button>
+      <span data-es="Servicios sujetos a licencias de SC · Fotos: Pexels, Unsplash · Clima: Open-Meteo">Services subject to SC licensing · Photos: Pexels, Unsplash · Weather: Open-Meteo</span>
+    </footer>
+  </section>
 </main>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button type="button" class="sound off" id="sound" aria-label="Play AC hum"><i></i><i></i><i></i><i></i><i></i></button>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
@@ -260,7 +476,7 @@ const lang = store.get("bh-lang") || ((navigator.language || "").toLowerCase().s
 if (lang === "es") { $$("[data-es]").forEach(el => { el.innerHTML = el.dataset.es; }); document.documentElement.lang = "es"; $("#langBtn").textContent = "ES"; $("#langBtn").setAttribute("aria-label", "Switch to English"); }
 $("#langBtn").addEventListener("click", () => { store.set("bh-lang", lang === "es" ? "en" : "es"); location.reload(); });
 const L = (en, es) => (lang === "es" ? es : en);
-$("#yr").textContent = new Date().getFullYear();
+
 
 let lastW = innerWidth;
 addEventListener("resize", () => { if ((lastW >= BP) !== (innerWidth >= BP)) location.reload(); lastW = innerWidth; });
@@ -538,7 +754,7 @@ function init() {
     allCanvases.forEach(c => { if (c.isVisible()) c.render(); });
   });
 
-  initScrollVideo(); initHeroMotion(lenis); initScenes(); initWhy(); initText(); initMagnetic(); initMisc(lenis);
+  initScrollVideo(); initHeroMotion(lenis); initScenes(); initWhy(); initText(); initMagnetic(); initMisc(lenis); initStages(); initSounds(); initBook(lenis);
   ScrollTrigger.refresh();
 }
 
@@ -760,6 +976,177 @@ function initMisc(lenis) {
         : L(`Outside now in ${city}. Book your AC check before the heat returns`, `Afuera ahora en ${city}. Revisa tu AC antes de que vuelva el calor`);
     }
   })();
+}
+
+/* =====================================================================
+   EMBERS-STYLE CHAPTERS: masked titles, glide-then-settle rise, dunes
+   ===================================================================== */
+const QOUT = "cubic-bezier(.25,1,.5,1)", COUT = "cubic-bezier(.33,1,.68,1)";
+const GF = []; for (let k = 0; k <= 54; k++) { const t = k / 54 * 1.8; GF.push(k === 54 ? 0 : t < .47 ? 1 - 1.506 * t : .293 * Math.exp(-(t - .47) / .232)); }
+function glideIn(el, delay) { el.animate(GF.map((f, k) => ({ offset: k / 54, transform: `translateY(${(f * innerHeight * .6).toFixed(1)}px)`, opacity: Math.min(1, 1.6 - f * 1.6) })), { duration: 1800, delay, easing: "linear", fill: "both" }); }
+function buildDunes() {
+  const NS = "http://www.w3.org/2000/svg"; const rnd = lcg(7);
+  ["l", "r"].forEach(side => {
+    const svg = document.getElementById(side === "l" ? "moundL" : "moundR"); if (!svg) return;
+    const pts = [];
+    for (let i = 0; i <= 60; i++) { const u = i / 60, x = side === "l" ? u * 720 : 1440 - u * 720; const base = 500 + Math.pow(u, 1.6) * 310; pts.push([x, Math.min(810, base + Math.sin(u * 9 + (side === "l" ? 0 : 2)) * 10 * (1 - u) + (rnd() - .5) * 6 * (1 - u))]); }
+    const id = "dn" + side, d = "M" + pts.map(p => p.join(",")).join(" L"), close = side === "l" ? " L720,810 L0,810 Z" : " L720,810 L1440,810 Z";
+    let grass = "";
+    for (let i = 0; i < 60; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], u = i / 60, n = Math.round(7 * (1 - u * .6)); for (let k = 0; k < n; k++) { const t = rnd(), x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t + 4, h = (14 + rnd() * 40) * (1 - u * .7), lean = (rnd() - .35) * 16 * (side === "l" ? 1 : -1); grass += `M${x.toFixed(1)},${y.toFixed(1)} Q${(x + lean * .3).toFixed(1)},${(y - h * .6).toFixed(1)} ${(x + lean).toFixed(1)},${(y - h).toFixed(1)} `; } }
+    svg.innerHTML = `<defs><linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14243a"/><stop offset=".45" stop-color="#0a1322"/><stop offset="1" stop-color="#050a12"/></linearGradient>
+      <linearGradient id="${id}r" x1="${side === "l" ? 0 : 1}" y1="0" x2="${side === "l" ? 1 : 0}" y2="0"><stop offset="0" stop-color="#9fd8f5" stop-opacity=".95"/><stop offset=".55" stop-color="#c5794b" stop-opacity=".6"/><stop offset="1" stop-color="#c5794b" stop-opacity="0"/></linearGradient>
+      <filter id="${id}g" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <path d="${d}" fill="none" stroke="url(#${id}r)" stroke-width="16" filter="url(#${id}g)" opacity=".7"/>
+      <path d="${grass}" fill="none" stroke="#050a12" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="${grass}" fill="none" stroke="url(#${id}r)" stroke-width=".9" opacity=".35"/>
+      <path d="${d}${close}" fill="url(#${id}f)"/>
+      <path d="${d}" fill="none" stroke="url(#${id}r)" stroke-width="2.2"/>`;
+  });
+}
+function initStages() {
+  buildDunes();
+  $$(".stage-s").forEach(sec => {
+    const plate = $(".st-plate", sec);
+    if (!RM) gsap.fromTo(plate, { scale: 1.25, xPercent: 3 }, { scale: 1, xPercent: 0, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "top top", scrub: true } });
+    const lines = $$(".st-title .m > span", sec), rises = $$(".rise", sec);
+    if (RM) return;
+    lines.forEach(l => l.style.transform = "translateY(105%)");
+    rises.forEach(r => r.style.opacity = "0");
+    ScrollTrigger.create({ trigger: sec, start: "top 62%", once: true, onEnter: () => {
+      lines.forEach((l, i) => l.animate([{ transform: "translateY(105%)" }, { transform: "none" }], { duration: 950, delay: 120 + i * 90, easing: COUT, fill: "both" }));
+      rises.forEach(r => { r.style.opacity = ""; glideIn(r, 180 + (+r.dataset.lag || 0)); });
+    } });
+  });
+  // finale: dunes close in, letters fade up 1,2,5,4,3,6, captions rise
+  const fin = $(".finale"); if (!fin) return;
+  const L1 = $("#moundL"), R1 = $("#moundR"), letters = $$("#word2 i"), rows = $$(".finale .mi");
+  if (RM) return;
+  L1.style.transform = "translateX(-45%)"; R1.style.transform = "translateX(45%)"; letters.forEach(l => l.style.opacity = "0"); rows.forEach(r => r.style.transform = "translateY(100%)");
+  ScrollTrigger.create({ trigger: fin, start: "top 75%", once: true, onEnter: () => {
+    R1.animate([{ transform: "translateX(45%)" }, { transform: "none" }], { duration: 1700, easing: QOUT, fill: "both" });
+    L1.animate([{ transform: "translateX(-45%)" }, { transform: "none" }], { duration: 1700, delay: 40, easing: QOUT, fill: "both" });
+    [0, 100, 270, 240, 200, 370].forEach((d, i) => letters[i].animate([{ opacity: 0, transform: "translateY(.06em)" }, { opacity: 1, transform: "none" }], { duration: 450, delay: 630 + d, easing: COUT, fill: "both" }));
+    [730, 870, 970, 1000].forEach((d, i) => rows[i].animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 220, delay: d, easing: COUT, fill: "both" }));
+  } });
+}
+
+/* =====================================================================
+   HEAR YOUR AC — synthesized symptom sounds with a slat waveform
+   ===================================================================== */
+const toastEl = $("#toast"); let toastT;
+function toast(m) { toastEl.textContent = m; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("is-on"), 2400); }
+function initSounds() {
+  const INFO = {
+    buzz: { lvl: "hi", t: L("Buzzing near the outdoor unit", "Zumbido cerca de la unidad exterior"), d: L("Usually a failing capacitor, a stuck contactor or a loose electrical connection. Turn the system off at the thermostat and book a check: electrical faults can damage the compressor.", "Suele ser un capacitor dañado, un contactor pegado o una conexión eléctrica floja. Apaga el sistema desde el termostato y agenda una revisión: las fallas eléctricas pueden dañar el compresor.") },
+    hiss: { lvl: "hi", t: L("Hissing from the lines or the unit", "Siseo en las líneas o la unidad"), d: L("Often a refrigerant leak or high internal pressure. Low refrigerant makes the coil freeze and the system run nonstop. Book a visit soon.", "Con frecuencia es una fuga de refrigerante o presión interna alta. Con poco refrigerante el serpentín se congela y el equipo no para. Agenda una visita pronto.") },
+    rattle: { lvl: "mid", t: L("Rattling or banging", "Traqueteo o golpeteo"), d: L("Commonly loose panels, screws or debris in the condenser fan. Left alone, it can bend the blades or wear the motor. A tune-up usually fixes it.", "Normalmente son paneles o tornillos flojos, o basura en el ventilador del condensador. Si se deja, puede doblar las aspas o desgastar el motor. Un mantenimiento suele resolverlo.") },
+    squeal: { lvl: "mid", t: L("High-pitched squealing", "Chillido agudo"), d: L("Typically worn fan-motor bearings or a slipping belt. It gets worse with time and can end in a motor failure on the hottest day.", "Por lo general son rodamientos del motor gastados o una banda que patina. Empeora con el tiempo y puede terminar en una falla del motor el día más caluroso.") }
+  };
+  const LV = { hi: L("Book soon", "Agenda pronto"), mid: L("Plan a visit", "Planea una visita"), lo: L("Monitor", "Vigila") };
+  let ac = null, an = null, cur = null, data = null;
+  function ctx() {
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); an = ac.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = .6; an.connect(ac.destination); data = new Uint8Array(an.frequencyBinCount); }
+    ac.resume(); return ac;
+  }
+  function noiseBuf(a) { const b = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
+  function play(kind) {
+    const a = ctx(), out = a.createGain(); out.gain.value = 0; out.connect(an); const nodes = [];
+    const t0 = a.currentTime; out.gain.setTargetAtTime(.5, t0, .05);
+    if (kind === "buzz") {
+      const o = a.createOscillator(); o.type = "sawtooth"; o.frequency.value = 120; const lp = a.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+      const am = a.createOscillator(); am.frequency.value = 60; const ag = a.createGain(); ag.gain.value = .35; const vg = a.createGain(); vg.gain.value = .6;
+      am.connect(ag).connect(vg.gain); o.connect(lp).connect(vg).connect(out); o.start(); am.start(); nodes.push(o, am);
+    } else if (kind === "hiss") {
+      const n = a.createBufferSource(); n.buffer = noiseBuf(a); n.loop = true; const hp = a.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3200; const g = a.createGain(); g.gain.value = .5;
+      const lfo = a.createOscillator(); lfo.frequency.value = .7; const lg = a.createGain(); lg.gain.value = .15; lfo.connect(lg).connect(g.gain);
+      n.connect(hp).connect(g).connect(out); n.start(); lfo.start(); nodes.push(n, lfo);
+    } else if (kind === "rattle") {
+      const n = a.createBufferSource(); n.buffer = noiseBuf(a); n.loop = true; const bp = a.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 900; bp.Q.value = 2;
+      const g = a.createGain(); g.gain.value = 0; n.connect(bp).connect(g).connect(out); n.start(); nodes.push(n);
+      const hum = a.createOscillator(); hum.frequency.value = 55; const hg = a.createGain(); hg.gain.value = .12; hum.connect(hg).connect(out); hum.start(); nodes.push(hum);
+      for (let t = 0; t < 30; t += .09 + Math.random() * .12) { const s = t0 + t; g.gain.setValueAtTime(.9, s); g.gain.exponentialRampToValueAtTime(.001, s + .05); }
+    } else {
+      const o = a.createOscillator(); o.type = "sine"; o.frequency.value = 2300; const vib = a.createOscillator(); vib.frequency.value = 6; const vg = a.createGain(); vg.gain.value = 60;
+      vib.connect(vg).connect(o.frequency); const g = a.createGain(); g.gain.value = .22; o.connect(g).connect(out);
+      const o2 = a.createOscillator(); o2.frequency.value = 4600; const g2 = a.createGain(); g2.gain.value = .05; o2.connect(g2).connect(out);
+      o.start(); vib.start(); o2.start(); nodes.push(o, vib, o2);
+    }
+    return { stop() { out.gain.setTargetAtTime(0, a.currentTime, .06); setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch { /* */ } }); out.disconnect(); }, 400); } };
+  }
+  const cards = $$(".snd");
+  function show(kind) {
+    const i = INFO[kind];
+    $("#sndK").innerHTML = `${L("Most likely", "Lo más probable")} <span class="lvl lvl--${i.lvl}">${LV[i.lvl]}</span>`;
+    $("#sndT").textContent = i.t; $("#sndD").textContent = i.d;
+  }
+  cards.forEach(c => c.addEventListener("click", () => {
+    const kind = c.dataset.snd, same = cur && cur.kind === kind;
+    if (cur) { cur.h.stop(); cur.card.classList.remove("is-on"); cur = null; }
+    if (same) return;
+    try { cur = { kind, card: c, h: play(kind) }; c.classList.add("is-on"); } catch { toast(L("Audio is not available on this device", "El audio no está disponible en este dispositivo")); }
+    show(kind);
+  }));
+  // slat-style waveform bars on every card
+  const cvs = cards.map(c => $("canvas", c));
+  function draw(t) {
+    cvs.forEach((cv, ci) => {
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+      const dpr = Math.min(1.5, devicePixelRatio || 1); if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      const on = cur && cur.card === cards[ci], N = 64, cw = w / N;
+      if (on && an) an.getByteFrequencyData(data);
+      for (let i = 0; i < N; i++) {
+        let v = on && data ? data[Math.floor(i / N * data.length * .7)] / 255 : .08 + .05 * Math.sin(t / 600 + i * .35 + ci);
+        const bh = Math.max(2, v * h * .55), bw = Math.max(1, cw * (.25 + v * .6));
+        g.fillStyle = on ? `rgba(197,121,75,${.5 + v * .5})` : "rgba(238,243,246,.28)";
+        g.fillRect(i * cw + (cw - bw) / 2, h * .56 - bh / 2, bw, bh);
+      }
+    });
+  }
+  gsap.ticker.add(() => { const r = $("#sounds").getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) draw(performance.now()); });
+  ScrollTrigger.create({ trigger: "#sounds", start: "top bottom", end: "bottom top", onLeave: () => { if (cur) { cur.h.stop(); cur.card.classList.remove("is-on"); cur = null; } }, onLeaveBack: () => { if (cur) { cur.h.stop(); cur.card.classList.remove("is-on"); cur = null; } } });
+}
+
+/* =====================================================================
+   BOOKING WIZARD + filter reminder (.ics)
+   ===================================================================== */
+function initBook(lenis) {
+  $("#yr").textContent = new Date().getFullYear();
+  const phs = $$("[data-ph-es]"); if (lang === "es") phs.forEach(el => el.placeholder = el.dataset.phEs);
+  const form = $("#wiz"), steps = $$(".wz", form), dots = $$(".wiz__dots li", form), err = $("#err");
+  let step = 0, plan = "";
+  const show = n => { step = n; steps.forEach((s, i) => s.classList.toggle("is-on", i === n)); dots.forEach((d, i) => d.classList.toggle("is-on", i <= Math.min(n, 2))); };
+  const box = $("#days"), d = new Date(); let n = 0, loc = lang === "es" ? "es-US" : "en-US";
+  while (n < 12) { d.setDate(d.getDate() + 1); if (d.getDay() === 0) continue; const iso = d.toISOString().slice(0, 10); const l = document.createElement("label"); l.innerHTML = `<input type="radio" name="day" value="${iso}"${n ? "" : " checked"}><span>${d.toLocaleDateString(loc, { weekday: "short" })}<b>${d.getDate()}</b>${d.toLocaleDateString(loc, { month: "short" })}</span>`; box.appendChild(l); n++; }
+  $$("[data-next]", form).forEach(b => b.addEventListener("click", () => show(step + 1)));
+  $$("[data-prev]", form).forEach(b => b.addEventListener("click", () => show(step - 1)));
+  $$(".plan-row").forEach(b => b.addEventListener("click", () => { plan = b.dataset.plan; $$(".plan-row").forEach(x => x.classList.toggle("is-picked", x === b)); form.querySelector('input[value="Harbor Club membership"]').checked = true; show(0); }));
+  $$("[data-svc]").forEach(a => a.addEventListener("click", () => { const r = form.querySelector(`input[name="svc"][value="${a.dataset.svc}"]`); if (r) r.checked = true; show(0); }));
+  $("#sndCta").addEventListener("click", () => { const r = form.querySelector('input[value="Strange AC noise"]'); if (r) r.checked = true; });
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#fName").value.trim(), phone = $("#fPhone").value.trim(), email = $("#fEmail").value.trim();
+    if (!name || phone.replace(/\D/g, "").length < 7 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = L("Add your name, phone and a valid email.", "Agrega tu nombre, teléfono y un correo válido."); err.hidden = false; return; }
+    err.hidden = true;
+    const urgent = $("#urgent").checked;
+    const lines = [urgent ? L("*** URGENT ***", "*** URGENTE ***") : "", `${L("Service", "Servicio")}: ${form.querySelector('input[name="svc"]:checked').value}`, plan ? `Plan: ${plan}` : "",
+      `${L("Preferred day", "Día preferido")}: ${form.querySelector('input[name="day"]:checked').value}`, `${L("Window", "Ventana")}: ${form.querySelector('input[name="win"]:checked').value}`,
+      `${L("Name", "Nombre")}: ${name}`, `${L("Phone", "Teléfono")}: ${phone}`, `${L("Email", "Correo")}: ${email}`, $("#fZip").value ? `ZIP: ${$("#fZip").value}` : ""].filter(Boolean).join("\n");
+    $("#sum").textContent = lines;
+    $("#mailto").href = `mailto:info@blueharborsolutions.com?subject=${encodeURIComponent((urgent ? "URGENT · " : "") + "Blue Harbor · " + L("AC service request", "Solicitud de servicio de AC") + " · " + name)}&body=${encodeURIComponent(lines)}`;
+    show(3);
+  });
+  $("#copySum").addEventListener("click", () => { const t = $("#sum").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(L("Copied", "Copiado")), () => { const r = document.createRange(); r.selectNodeContents($("#sum")); getSelection().removeAllRanges(); getSelection().addRange(r); toast(L("Select and copy the text", "Selecciona y copia el texto")); }); });
+  $("#newReq").addEventListener("click", () => { form.reset(); plan = ""; $$(".plan-row").forEach(x => x.classList.remove("is-picked")); box.querySelector("input").checked = true; show(0); });
+  $("#fZip").addEventListener("input", e => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5); });
+  // calendar reminder every 90 days
+  $("#icsBtn").addEventListener("click", () => {
+    const s = new Date(); s.setDate(s.getDate() + 90); const ds = s.toISOString().slice(0, 10).replace(/-/g, "");
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Blue Harbor Comfort Solutions//EN", "BEGIN:VEVENT", `UID:${Date.now()}@blueharborsolutions.com`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`, `DTSTART;VALUE=DATE:${ds}`, "RRULE:FREQ=DAILY;INTERVAL=90", `SUMMARY:${L("Change your AC filter · Blue Harbor", "Cambia el filtro del AC · Blue Harbor")}`, `DESCRIPTION:${L("Time to replace your AC filter. Need a tune-up? info@blueharborsolutions.com", "Es hora de cambiar el filtro del AC. ¿Necesitas mantenimiento? info@blueharborsolutions.com")}`, "BEGIN:VALARM", "TRIGGER:-PT9H", "ACTION:DISPLAY", "DESCRIPTION:AC filter", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "blue-harbor-filter-reminder.ics"; document.body.appendChild(a); a.click(); a.remove();
+    toast(L("Reminder file ready: open it to add it to your calendar", "Archivo listo: ábrelo para agregarlo a tu calendario"));
+  });
+  void lenis;
 }
 })();
 </script>
