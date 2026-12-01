@@ -65,3 +65,4 @@ for name, (src, fix, widths) in JOBS.items():
 # rooftop has no usable vertical: derive one from the landscape frame, centred on the units
 im = Image.open(out / "rooftop-rtu-1920.webp"); w, h = im.size; cw = round(h * 9 / 16); x0 = int(w * .52 - cw / 2)
 im.crop((x0, 0, x0 + cw, h)).resize((800, round(h * 800 / cw)), Image.LANCZOS).save(out / "rooftop-rtu-m-800.webp", quality=74, method=6)
+Image.open(out / "rooftop-rtu-m-800.webp").save(out / "rooftop-rtu-m-800.avif", quality=55)

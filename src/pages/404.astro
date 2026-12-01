@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { t } from '../i18n';
+const d = t('en');
+---
+<Base lang="en" title="404">
+  <section class="nf wrap">
+    <p class="kicker">404</p>
+    <h1>{d.page.notFound}</h1>
+    <p class="lead">{d.page.notFoundP}</p>
+    <a class="btn" href="/">{d.page.back}</a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 80svh; display: grid; align-content: center; gap: 22px; padding-top: var(--header-h); }
+  .nf h1 { font-size: var(--t-hero); font-weight: 300; }
+  .nf .btn { justify-self: start; }
+</style>

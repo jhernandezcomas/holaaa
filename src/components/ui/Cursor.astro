@@ -1,0 +1,30 @@
+---
+/** Custom cursor: ring + a small thermometer whose reading follows the scene (data-temp). */
+---
+<div class="cur is-hidden" aria-hidden="true" data-cursor>
+  <div class="cur__ring"></div>
+  <div class="cur__thermo">
+    <svg viewBox="0 0 14 40" width="10" height="30">
+      <rect x="4.5" y="1" width="5" height="29" rx="2.5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="7" cy="33.5" r="5" fill="none" stroke="currentColor" stroke-width="1"/>
+      <rect class="cur__merc" x="6" y="6" width="2" height="25" rx="1"/>
+      <circle class="cur__bulb" cx="7" cy="33.5" r="3.4"/>
+    </svg>
+    <span class="cur__temp" data-cursor-temp>68°</span>
+  </div>
+</div>
+<style>
+  .cur { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; display: none; --temp-c: #7fb6cf; --level: .4; }
+  :global(html.has-cursor) .cur { display: block; }
+  .cur__ring {
+    position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+    border: 1px solid rgb(242 239 232 / .75); transition: width .45s var(--ease-out), height .45s var(--ease-out), margin .45s var(--ease-out), background-color .45s, border-color .45s;
+  }
+  .cur__ring::after { content: ''; position: absolute; left: 50%; top: 50%; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%; background: var(--salt); }
+  :global(.cur.is-hover) .cur__ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgb(242 239 232 / .08); border-color: var(--brass-hi); }
+  :global(.cur.is-hidden) { opacity: 0; }
+  .cur__thermo { position: absolute; left: 22px; top: 8px; display: flex; align-items: flex-end; gap: 6px; color: rgb(242 239 232 / .7); }
+  .cur__merc { fill: var(--temp-c); transform-origin: 7px 31px; transform: scaleY(var(--level)); transition: transform .9s var(--ease-tide), fill .9s; }
+  .cur__bulb { fill: var(--temp-c); transition: fill .9s; }
+  .cur__temp { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .06em; color: var(--salt); text-shadow: 0 1px 6px rgb(0 0 0 / .5); }
+</style>

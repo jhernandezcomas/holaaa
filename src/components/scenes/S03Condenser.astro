@@ -1,0 +1,202 @@
+---
+import { t, paths, type Lang } from '../../i18n';
+import { services } from '../../data/services';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const P = d.condenser.parts;
+
+// Fan blades drawn in plan and projected onto the tilted fan plane (ry/rx = 0.22).
+const blade = (rot: number, cx = 450, cy = 480) => {
+  const pts: string[] = [];
+  const shape = [[14, -7], [40, -20], [78, -24], [96, -10], [92, 6], [60, 12], [30, 10], [14, 6]];
+  for (const [r, w] of shape) {
+    const a = (rot * Math.PI) / 180;
+    const x = r * Math.cos(a) - w * Math.sin(a);
+    const y = r * Math.sin(a) + w * Math.cos(a);
+    pts.push(`${(cx + x).toFixed(1)} ${(cy + y * 0.22).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')} Z`;
+};
+const fins = Array.from({ length: 39 }, (_, i) => 322 + i * 7);
+
+// exploded offsets + final label positions (absolute, exploded state)
+const parts = [
+  { k: 'fan', dx: 0, dy: -290, label: [630, 140], lead: [[560, 190], [630, 158]], txt: P.fan },
+  { k: 'coil', dx: 0, dy: -20, label: [24, 400], lead: [[305, 520], [254, 418]], txt: P.coil },
+  { k: 'compressor', dx: -300, dy: 0, label: [0, 790], lead: [[150, 765], [96, 790]], txt: P.compressor },
+  { k: 'capacitor', dx: 260, dy: -150, label: [610, 262], lead: [[796, 368], [740, 340]], txt: P.capacitor },
+  { k: 'contactor', dx: 270, dy: -40, label: [590, 460], lead: [[810, 560], [760, 535]], txt: P.contactor },
+  { k: 'valves', dx: 230, dy: 40, label: [620, 812], lead: [[850, 792], [800, 812]], txt: P.valves },
+];
+const pmap = Object.fromEntries(parts.map((p, i) => [p.k, { ...p, i }]));
+const Label = (k: string) => pmap[k];
+---
+<section class="scene cond" id="condenser" data-scene="2" data-temp="44" aria-labelledby="cond-h">
+  <div class="stage" data-stage>
+    <div class="veil veil-in" aria-hidden="true"></div>
+    <div class="veil veil-out" aria-hidden="true"></div>
+    <div class="cond__grid wrap">
+      <header class="cond__text">
+        <p class="kicker">{d.condenser.kicker}</p>
+        <h2 id="cond-h" class="h2" data-split-lines>{d.condenser.h2}</h2>
+        <p class="cond__p" data-reveal>{d.condenser.p}</p>
+        <div class="cond__svc" data-reveal>
+          <p class="mono">{d.condenser.listTitle}</p>
+          <ul>
+            {services.filter((s) => s.group === 'residential').map((s) => (
+              <li><a href={paths.service(lang, s.slug)}><span>{s.title[lang]}</span><em>{s.short[lang]}</em></a></li>
+            ))}
+          </ul>
+        </div>
+      </header>
+
+      <figure class="cond__fig">
+        <svg class="xp" viewBox="-40 40 980 880" role="img" aria-labelledby="cond-svg-t">
+          <title id="cond-svg-t">{d.condenser.h2}</title>
+          <g class="xp__axis" aria-hidden="true">
+            <path d="M450 60V900" stroke-dasharray="2 8" />
+            <path d="M-20 820H920" stroke-dasharray="2 8" />
+          </g>
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+            <!-- base pan -->
+            <g class="xp__part" data-part="base" data-dx="0" data-dy="70">
+              <path d="M300 780H600V800H300Z" fill="var(--navy-deep)" />
+              <path d="M312 800v12h22v-12M566 800v12h22v-12" />
+            </g>
+            <!-- coil / cabinet -->
+            <g class="xp__part" data-part="coil" data-dx="0" data-dy="-20">
+              <rect x="305" y="470" width="290" height="310" fill="var(--navy-deep)" />
+              {fins.map((x) => <path d={`M${x} 478V772`} opacity=".32" stroke-width="1" />)}
+              <path d="M305 470h14v310h-14zM581 470h14v310h-14z" fill="var(--navy)" />
+              <path d="M330 772c12-6 24 6 36 0s24 6 36 0 24 6 36 0 24 6 36 0 24 6 36 0 24 6 36 0" stroke="#8fd0ec" opacity=".7" />
+            </g>
+            <!-- compressor -->
+            <g class="xp__part" data-part="compressor" data-dx="-300" data-dy="0">
+              <path d="M395 765V640Q395 600 450 600Q505 600 505 640V765Z" fill="var(--tide)" />
+              <path d="M395 735H505M395 655Q450 642 505 655" opacity=".5" />
+              <rect x="430" y="650" width="40" height="26" rx="2" fill="var(--navy-deep)" />
+              <path d="M395 700H372V690M450 600V584H486" stroke-width="2.6" stroke="var(--brass-hi)" />
+              <path d="M408 765v12h84v-12" />
+            </g>
+            <!-- capacitor -->
+            <g class="xp__part" data-part="capacitor" data-dx="260" data-dy="-150">
+              <path d="M520 527V585Q536 592 552 585V527" fill="var(--tide)" />
+              <ellipse cx="536" cy="527" rx="16" ry="5" fill="var(--navy)" />
+              <path d="M528 524v-8M536 524v-9M544 524v-8" stroke-width="2" />
+              <text x="536" y="560" text-anchor="middle" class="xp__tiny">µF</text>
+            </g>
+            <!-- contactor -->
+            <g class="xp__part" data-part="contactor" data-dx="270" data-dy="-40">
+              <rect x="520" y="600" width="40" height="48" rx="3" fill="var(--tide)" />
+              <path d="M526 612h28M526 636h28M532 620v8M548 620v8" />
+              <path d="M528 600v-6M552 600v-6M528 648v6M552 648v6" stroke-width="2" />
+            </g>
+            <!-- service valves -->
+            <g class="xp__part" data-part="valves" data-dx="230" data-dy="40">
+              <path d="M596 701H640M596 741H640" stroke-width="3" stroke="var(--brass-hi)" />
+              <rect x="604" y="690" width="22" height="22" rx="2" fill="var(--navy)" />
+              <rect x="604" y="730" width="22" height="22" rx="2" fill="var(--navy)" />
+              <path d="M615 690v-8M615 730v-8" stroke-width="2.4" />
+            </g>
+            <!-- fan motor -->
+            <g class="xp__part" data-part="motor" data-dx="0" data-dy="-230">
+              <path d="M425 492V538Q450 548 475 538V492" fill="var(--tide)" />
+              <ellipse cx="450" cy="492" rx="25" ry="6" fill="var(--navy)" />
+              <path d="M450 486V474" stroke-width="2.4" />
+              <path d="M431 510h38M431 522h38" opacity=".45" />
+            </g>
+            <!-- fan blades -->
+            <g class="xp__part" data-part="fan" data-dx="0" data-dy="-290">
+              <g class="xp__blades">
+                <path d={blade(0)} fill="var(--tide-2)" />
+                <path d={blade(120)} fill="var(--tide-2)" />
+                <path d={blade(240)} fill="var(--tide-2)" />
+              </g>
+              <ellipse cx="450" cy="480" rx="13" ry="4" fill="var(--navy)" />
+            </g>
+            <!-- top guard -->
+            <g class="xp__part" data-part="grille" data-dx="0" data-dy="-360">
+              <ellipse cx="450" cy="468" rx="145" ry="30" fill="rgb(8 28 40 / .35)" />
+              <ellipse cx="450" cy="468" rx="118" ry="24" opacity=".6" />
+              <ellipse cx="450" cy="468" rx="90" ry="18" opacity=".5" />
+              <ellipse cx="450" cy="468" rx="62" ry="12.5" opacity=".45" />
+              <path d="M305 468h290M450 438v60" opacity=".35" />
+            </g>
+          </g>
+
+          <!-- labels: positioned at exploded coordinates, faded in by scroll -->
+          <g class="xp__labels">
+            {parts.map((p, i) => (
+              <g class="xp__label" data-xlabel={i}>
+                <path d={`M${p.lead[0][0]} ${p.lead[0][1]} L${p.lead[1][0]} ${p.lead[1][1]}`} class="xp__lead" />
+                <circle cx={p.lead[0][0]} cy={p.lead[0][1]} r="3" class="xp__dot" />
+                <foreignObject x={p.label[0]} y={p.label[1]} width="250" height="96">
+                  <div class="xp__card">
+                    <span>{String(i + 1).padStart(2, '0')} · {p.txt[0]}</span>
+                    <p>{p.txt[1]}</p>
+                  </div>
+                </foreignObject>
+                <g class="xp__num">
+                  <circle cx={p.lead[0][0]} cy={p.lead[0][1]} r="13" />
+                  <text x={p.lead[0][0]} y={p.lead[0][1] + 4.5} text-anchor="middle">{i + 1}</text>
+                </g>
+              </g>
+            ))}
+          </g>
+        </svg>
+        <figcaption class="cond__done mono" data-assembled>{d.condenser.assembled}</figcaption>
+      </figure>
+
+      <ol class="cond__legend">
+        {parts.map((p, i) => <li data-legend={i}><span class="mono">{String(i + 1).padStart(2, '0')}</span><strong>{p.txt[0]}</strong> {p.txt[1]}</li>)}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cond .stage { background: radial-gradient(90% 80% at 68% 50%, #12384c, var(--navy-deep) 70%); }
+  .cond__grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding-top: var(--header-h); }
+  .cond__text { grid-column: 1 / span 4; display: grid; gap: 20px; z-index: 2; }
+  .cond__text .h2 { font-size: clamp(2rem, 1rem + 3vw, 4.2rem); }
+  .cond__p { color: var(--salt-dim); max-width: 36ch; }
+  .cond__svc .mono { color: var(--fog); margin-bottom: 10px; }
+  .cond__svc ul { display: grid; border-top: 1px solid var(--line); }
+  .cond__svc a { display: grid; grid-template-columns: 1fr; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .cond__svc a span { font-size: .98rem; }
+  .cond__svc a em { font-style: normal; font-size: .8rem; color: var(--fog); }
+  .cond__svc a:hover span { color: var(--brass-hi); }
+  .cond__fig { grid-column: 5 / -1; margin: 0; position: relative; height: calc(100svh - var(--header-h) - 24px); display: grid; place-items: center; color: var(--salt); }
+  .xp { width: 100%; height: 100%; overflow: visible; }
+  .xp__axis path { stroke: rgb(242 239 232 / .12); fill: none; }
+  .xp__tiny { font-family: var(--f-mono); font-size: 9px; fill: var(--salt); stroke: none; }
+  .xp__lead { stroke: var(--brass); stroke-width: 1; fill: none; }
+  .xp__dot { fill: var(--brass-hi); }
+  .xp__label { opacity: 0; }
+  .xp__card { font-family: var(--f-body); color: var(--salt-dim); padding-left: 10px; border-left: 1px solid var(--brass); }
+  .xp__card span { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-hi); margin-bottom: 4px; }
+  .xp__card p { font-size: 15px; line-height: 1.35; }
+  .xp__num { display: none; }
+  .xp__num circle { fill: var(--navy-deep); stroke: var(--brass-hi); }
+  .xp__num text { font-family: var(--f-mono); font-size: 13px; fill: var(--brass-hi); }
+  .xp__blades { transform-origin: 450px 480px; }
+  .cond__done { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); color: var(--brass-hi); opacity: 0; white-space: nowrap; }
+  .cond__legend { display: none; }
+  @media (max-width: 1100px) {
+    .cond__grid { align-content: start; align-items: start; padding-top: calc(var(--header-h) + 8px); row-gap: 8px; }
+    .cond__text { grid-column: 1 / -1; gap: 10px; }
+    .cond__text .h2 { font-size: clamp(1.8rem, 1.2rem + 3vw, 3rem); }
+    .cond__p, .cond__svc { display: none; }
+    .cond__fig { grid-column: 1 / -1; height: 46svh; }
+    .xp__card, .xp__lead { display: none; }
+    .xp foreignObject { display: none; }
+    .xp__num { display: inline; }
+    .cond__legend { display: grid; grid-column: 1 / -1; gap: 6px; font-size: .82rem; color: var(--salt-dim); }
+    .cond__legend li { display: grid; grid-template-columns: 26px 1fr; color: var(--fog); }
+    .cond__legend li.is-on { color: var(--salt-dim); }
+    .cond__legend strong { color: var(--salt); font-weight: 600; }
+    .cond__legend .mono { color: var(--brass-hi); grid-row: span 2; padding-top: 3px; }
+  }
+  @media (max-width: 1100px) and (max-height: 760px) { .cond__legend li:not(.is-on) { display: none; } }
+</style>

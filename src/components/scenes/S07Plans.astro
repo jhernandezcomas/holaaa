@@ -1,0 +1,106 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { business, isPending } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const icons = { residential: 'residential', residentialPlus: 'waterheater', commercial: 'commercial' } as const;
+---
+<section class="scene plans" id="plans" data-scene="6" data-temp="72" aria-labelledby="plans-h">
+  <div class="stage" data-stage>
+    <div class="bg plans__bg"><Picture name="after-storm" alt={d.plans.alt} mobile /></div>
+    <div class="veil plans__storm" data-clear aria-hidden="true"></div>
+    <div class="veil plans__shade" aria-hidden="true"></div>
+    <div class="veil veil-in" aria-hidden="true"></div>
+    <div class="veil veil-out" aria-hidden="true"></div>
+    <div class="plans__grid wrap">
+      <header class="plans__head">
+        <p class="kicker">{d.plans.kicker}</p>
+        <h2 id="plans-h" class="h2" data-split-lines>{d.plans.h2}</h2>
+        <p class="plans__p" data-reveal>{d.plans.p}</p>
+      </header>
+      <ul class="plans__cards">
+        {d.plans.cards.map((c, i) => {
+          const pl = business.plans[c.key as keyof typeof business.plans];
+          return (
+            <li class="card" data-card={i}>
+              <div class="card__in">
+                <div class="card__face card__front">
+                  <span class="mono card__n">0{i + 1} / 03</span>
+                  <Icon name={icons[c.key as keyof typeof icons]} size={44} class="card__icon" />
+                  <div>
+                    <p class="mono card__kind">{c.kind}</p>
+                    <h3 class="card__name">{c.name}</h3>
+                    <p class="card__line">{c.line}</p>
+                  </div>
+                  <span class="mono card__hint" aria-hidden="true">{d.plans.flip} ↻</span>
+                </div>
+                <div class="card__face card__back">
+                  <p class="mono card__kind">{c.name} · {c.kind}</p>
+                  <ul class="card__items">{c.items.map((it) => <li><Icon name="check" size={14} />{it}</li>)}</ul>
+                  <dl class="card__meta">
+                    <div><dt class="mono">{d.plans.price}</dt><dd class={isPending(pl.price) ? 'pending' : ''}>{pl.price}</dd></div>
+                    <div><dt class="mono">{d.plans.perk}</dt><dd class={isPending(pl.perk) ? 'pending' : ''}>{pl.perk}</dd></div>
+                  </dl>
+                  <a class="textlink" href="#contact">{d.plans.cta} →</a>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .plans__storm { background: #06121a; opacity: .85; }
+  .plans__shade { background: linear-gradient(to bottom, rgb(8 28 40 / .7), rgb(8 28 40 / .25) 40%, rgb(8 28 40 / .8)); }
+  .plans__grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: center; row-gap: clamp(24px, 4vh, 48px); padding-top: var(--header-h); }
+  .plans__head { grid-column: 1 / span 6; display: grid; gap: 16px; }
+  .plans__head .h2 { font-size: clamp(2rem, 1rem + 3.4vw, 4.6rem); }
+  .plans__p { color: var(--salt-dim); max-width: 44ch; }
+  .plans__cards { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); perspective: 1600px; }
+  .card { height: clamp(330px, 46svh, 430px); }
+  .card:nth-child(2) { transform: translateY(4vh); }
+  .card__in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; }
+  .card__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; padding: clamp(18px, 2vw, 28px); display: grid; border: 1px solid var(--line-strong); }
+  .card__front { background: linear-gradient(160deg, rgb(23 63 85 / .82), rgb(8 28 40 / .9)); backdrop-filter: blur(6px); grid-template-rows: auto 1fr auto auto; gap: 14px; }
+  .card__back { background: var(--salt); color: var(--navy); transform: rotateY(180deg); align-content: start; gap: 14px; }
+  .card__n, .card__hint { color: var(--fog); }
+  .card__icon { color: var(--brass-hi); align-self: center; }
+  .card__kind { color: var(--brass-hi); }
+  .card__back .card__kind { color: #7a5a22; }
+  .card__name { font-size: clamp(2.2rem, 1.4rem + 2.2vw, 3.6rem); font-weight: 300; margin: 6px 0; }
+  .card__line { color: var(--salt-dim); }
+  .card__items { display: grid; gap: 7px; font-size: .88rem; }
+  .card__items li { display: grid; grid-template-columns: 20px 1fr; align-items: start; }
+  .card__items :global(svg) { margin-top: 3px; color: #7a5a22; }
+  .card__meta { display: grid; gap: 8px; margin: 4px 0 0; padding-top: 12px; border-top: 1px solid rgb(14 42 59 / .18); }
+  .card__meta div { display: grid; grid-template-columns: 1fr; gap: 2px; }
+  .card__meta dt { color: #5d6b72; font-size: .62rem; }
+  .card__meta dd { margin: 0; font-size: .86rem; }
+  .card__meta dd.pending { color: #7a2c10; background: rgb(224 89 42 / .12); outline-color: #b54a22; }
+  .card__back .textlink { color: var(--navy); justify-self: start; }
+  @media (max-width: 1000px) {
+    .plans .stage { height: auto; min-height: 100svh; }
+    .plans__grid { align-content: start; padding: calc(var(--header-h) + 24px) var(--pad) 12vh; row-gap: 18px; }
+    .card__items { font-size: .86rem !important; gap: 6px !important; }
+    .plans__head { grid-column: 1 / -1; gap: 8px; }
+    .plans__p { display: none; }
+    .plans__cards { grid-template-columns: 1fr; gap: 10px; }
+    .card { height: auto; }
+    .card:nth-child(2) { transform: none; }
+    .card__in { display: grid; }
+    .card__face { position: relative; grid-area: 1 / 1; }
+    .card__front { grid-template-columns: 44px 1fr; grid-template-rows: auto; align-items: center; padding: 14px 16px; }
+    .card__front .card__n, .card__hint, .card__line { display: none; }
+    .card__name { font-size: 1.8rem; margin: 2px 0 0; }
+    .card__back { padding: 14px 16px; gap: 8px; }
+  }
+  :global(html.reduce-motion) .card__in { transform: none !important; }
+  :global(html.reduce-motion) .card__front { display: none; }
+  :global(html.reduce-motion) .card__back { transform: none; position: relative; }
+</style>

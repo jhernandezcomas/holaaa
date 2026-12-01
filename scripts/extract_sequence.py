@@ -42,4 +42,5 @@ with tempfile.TemporaryDirectory() as tmp:
         img.crop((x0, 0, x0 + mw, h)).resize((MOB_W, round(h * MOB_W / mw)), Image.LANCZOS).save(out / "mobile" / f"{i:04d}.webp", quality=68, method=6)
     meta = {"frames": len(frames), "desktop": [DESK_W, round(h * DESK_W / w)], "mobile": [MOB_W, round(h * MOB_W / mw)]}
     (out / "meta.json").write_text(json.dumps(meta))
+    (root / "src" / "data" / f"seq-{name}.json").write_text(json.dumps(meta))
     print(name, meta)

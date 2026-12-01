@@ -1,0 +1,77 @@
+---
+import Logo from './Logo.astro';
+import { t, paths, type Lang } from '../../i18n';
+import { business, isPending, telHref, mailHref } from '../../config/business';
+import { services } from '../../data/services';
+import { coveredCities } from '../../lib/geo';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const P = (v: string) => isPending(v);
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top grid">
+      <div class="ftr__brand">
+        <Logo href={paths.home(lang)} />
+        <p class="ftr__blurb">{d.footer.blurb}</p>
+        <p class="ftr__tag">{business.tagline[lang]}</p>
+      </div>
+      <nav class="ftr__col ftr__col--svc" aria-label={d.footer.services}>
+        <h2 class="mono">{d.footer.services}</h2>
+        <ul>{services.map((s) => <li><a href={paths.service(lang, s.slug)}>{s.title[lang]}</a></li>)}</ul>
+      </nav>
+      <nav class="ftr__col" aria-label={d.footer.areas}>
+        <h2 class="mono">{d.footer.areas}</h2>
+        <ul>{coveredCities.map((c) => <li><a href={paths.area(lang, c.slug)}>{c.name}</a></li>)}</ul>
+      </nav>
+      <div class="ftr__col">
+        <h2 class="mono">{d.footer.reach}</h2>
+        <ul class="ftr__reach">
+          <li><a href={telHref()} class={P(business.phone) ? 'pending' : ''}>{business.phone}</a></li>
+          <li><a href={mailHref()} class={P(business.email) ? 'pending' : ''}>{business.email}</a></li>
+          <li><span class="mono ftr__k">{d.footer.emergency}</span></li>
+          <li><span class="mono ftr__k">{d.footer.office}</span> <span class={P(business.hours.office) ? 'pending' : ''}>{business.hours.office}</span></li>
+        </ul>
+        <h2 class="mono ftr__h2b">{d.footer.company}</h2>
+        <ul class="ftr__reach">
+          <li>EPA 608 · <span class={P(business.credentials.others) ? 'pending' : ''}>{business.credentials.others}</span></li>
+          <li><span class="mono ftr__k">{d.company.license}</span> <span class={P(business.credentials.scLicense) ? 'pending' : ''}>{business.credentials.scLicense}</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr__base">
+      <p class="mono">© {year} {business.name}. {d.footer.rights}</p>
+      <p class="mono">32.7765° N · 79.9311° W</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { position: relative; z-index: 2; background: var(--navy-deep); border-top: 1px solid var(--line); padding: clamp(56px, 8vw, 120px) 0 calc(28px + env(safe-area-inset-bottom)); }
+  .ftr__top { row-gap: 48px; }
+  .ftr__brand { grid-column: 1 / span 4; display: grid; gap: 20px; align-content: start; }
+  .ftr__blurb { color: var(--fog); max-width: 34ch; }
+  .ftr__tag { font-family: var(--f-display); font-style: italic; font-size: 1.6rem; color: var(--salt); font-weight: 300; }
+  .ftr__col { grid-column: span 2; }
+  .ftr__col--svc { grid-column: 6 / span 3; }
+  .ftr__col:last-child { grid-column: span 3; }
+  .ftr h2 { color: var(--brass-hi); font-family: var(--f-mono); font-size: var(--t-mono); margin-bottom: 18px; }
+  .ftr__h2b { margin-top: 28px; }
+  .ftr ul { display: grid; gap: 9px; }
+  .ftr li { font-size: .95rem; color: var(--salt-dim); }
+  .ftr a { text-decoration: none; color: var(--salt-dim); }
+  .ftr a:hover { color: var(--salt); text-decoration: underline; text-decoration-color: var(--brass); }
+  .ftr__k { color: var(--fog); }
+  .ftr__base { margin-top: clamp(48px, 7vw, 96px); padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--fog-dim); }
+  @media (max-width: 1000px) {
+    .ftr__brand { grid-column: 1 / -1; }
+    .ftr__col, .ftr__col--svc, .ftr__col:last-child { grid-column: span 6; }
+  }
+  @media (max-width: 560px) {
+    .ftr__col, .ftr__col--svc, .ftr__col:last-child { grid-column: 1 / -1; }
+    .ftr { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  }
+</style>

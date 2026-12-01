@@ -1,0 +1,15 @@
+---
+/** Responsive still from /public/img (AVIF + WebP, optional portrait crop for phones). */
+interface Props { name: string; alt: string; mobile?: boolean; eager?: boolean; class?: string; sizes?: string }
+const { name, alt, mobile = false, eager = false, class: cls = '', sizes = '100vw' } = Astro.props;
+const set = (ext: string) => `/img/${name}-960.${ext} 960w, /img/${name}-1920.${ext} 1920w`;
+const mq = '(max-width: 720px) and (orientation: portrait)';
+---
+<picture class={cls}>
+  {mobile && <source media={mq} type="image/avif" srcset={`/img/${name}-m-800.avif`} />}
+  {mobile && <source media={mq} type="image/webp" srcset={`/img/${name}-m-800.webp`} />}
+  <source type="image/avif" srcset={set('avif')} sizes={sizes} />
+  <source type="image/webp" srcset={set('webp')} sizes={sizes} />
+  <img src={`/img/${name}-1920.webp`} width="1920" height="1080" alt={alt}
+    loading={eager ? 'eager' : 'lazy'} decoding={eager ? 'sync' : 'async'} fetchpriority={eager ? 'high' : undefined} />
+</picture>

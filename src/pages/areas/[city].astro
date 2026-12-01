@@ -1,0 +1,9 @@
+---
+import AreaPage from '../../components/pages/AreaPage.astro';
+import { coveredCities } from '../../lib/geo';
+export function getStaticPaths() {
+  return coveredCities.map((city) => ({ params: { city: city.slug }, props: { city } }));
+}
+const { city } = Astro.props;
+---
+<AreaPage lang="en" city={city} />

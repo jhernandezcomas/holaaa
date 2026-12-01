@@ -1,0 +1,178 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { business, isPending, telHref, mailHref } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.contact;
+const whereIcons = { residential: 'residential', commercial: 'commercial' } as const;
+const whatIcons = { ac: 'ac', heatpump: 'heatpump', waterheater: 'waterheater', other: 'other' } as const;
+const urgIcons = { emergency: 'emergency', week: 'week', planning: 'planning' } as const;
+const i18n = {
+  required: c.required, invalidEmail: c.invalidEmail, invalidPhone: c.invalidPhone, invalidZip: c.invalidZip,
+  needOne: c.needOne, needContact: c.needContact, sending: c.sending, success: c.success, error: c.error, notConfigured: c.notConfigured, submit: c.submit,
+};
+---
+<section class="scene ct" id="contact" data-scene="9" data-temp="64" aria-labelledby="ct-h">
+  <div class="ct__bg">
+    <Picture name="harbor-night" alt={c.alt} mobile />
+    <div class="ct__beam" aria-hidden="true"></div>
+    <div class="veil ct__shade" aria-hidden="true"></div>
+  </div>
+  <div class="ct__grid wrap">
+    <header class="ct__head">
+      <p class="kicker">{c.kicker}</p>
+      <h2 id="ct-h" class="h2" data-split-lines>{c.h2}</h2>
+      <p class="lead" data-reveal>{c.p}</p>
+      <ul class="ct__direct" data-reveal>
+        <li><Icon name="call" size={20} /><a href={telHref()} class={isPending(business.phone) ? 'pending' : ''} data-call>{business.phone}</a></li>
+        <li><Icon name="sms" size={20} /><a href={mailHref()} class={isPending(business.email) ? 'pending' : ''}>{business.email}</a></li>
+        <li><Icon name="lighthouse" size={20} /><span>{d.footer.emergency}</span></li>
+      </ul>
+    </header>
+
+    <form class="rq" data-request novalidate action={business.formEndpoint || undefined} method="post">
+      <input type="hidden" name="lang" value={lang} />
+      <input type="hidden" name="_subject" value="Service request — Blue Harbor website" />
+      <div class="rq__hp" aria-hidden="true"><label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></div>
+
+      <fieldset class="pick" data-required>
+        <legend><span class="mono">01</span> {c.where}</legend>
+        <div class="pick__opts pick__opts--2">
+          {c.whereOpts.map(([v, l]) => (
+            <label class="opt"><input type="radio" name="sector" value={v} required /><span><Icon name={whereIcons[v as keyof typeof whereIcons]} size={34} />{l}</span></label>
+          ))}
+        </div>
+        <p class="rq__err" data-err></p>
+      </fieldset>
+
+      <fieldset class="pick" data-required>
+        <legend><span class="mono">02</span> {c.what}</legend>
+        <div class="pick__opts pick__opts--4">
+          {c.whatOpts.map(([v, l]) => (
+            <label class="opt"><input type="radio" name="system" value={v} required /><span><Icon name={whatIcons[v as keyof typeof whatIcons]} size={34} />{l}</span></label>
+          ))}
+        </div>
+        <p class="rq__err" data-err></p>
+      </fieldset>
+
+      <fieldset class="pick" data-required>
+        <legend><span class="mono">03</span> {c.urgency}</legend>
+        <div class="pick__opts pick__opts--3">
+          {c.urgencyOpts.map(([v, l]) => (
+            <label class={`opt ${v === 'emergency' ? 'opt--sos' : ''}`}><input type="radio" name="urgency" value={v} required /><span><Icon name={urgIcons[v as keyof typeof urgIcons]} size={30} />{l}</span></label>
+          ))}
+        </div>
+        <p class="rq__err" data-err></p>
+        <p class="rq__sos" data-sos hidden>
+          <Icon name="emergency" size={18} /> {c.emergencyNote} <a href={telHref()} class="btn btn--signal" data-call>{d.nav.call}</a>
+        </p>
+      </fieldset>
+
+      <fieldset class="rq__fields">
+        <legend><span class="mono">04</span> {lang === 'es' ? 'Sus datos' : 'Your details'}</legend>
+        <label class="in in--half"><span class="mono">{c.name}</span><input name="name" autocomplete="name" required /><em data-err></em></label>
+        <label class="in in--half"><span class="mono">{c.zip}</span><input name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required /><em data-err></em></label>
+        <label class="in in--half"><span class="mono">{c.phone}</span><input name="phone" type="tel" autocomplete="tel" /><em data-err></em></label>
+        <label class="in in--half"><span class="mono">{c.email}</span><input name="email" type="email" autocomplete="email" /><em data-err></em></label>
+        <label class="in"><span class="mono">{c.message}</span><textarea name="message" rows="3" placeholder={c.messagePh}></textarea></label>
+        <div class="in prefer" role="radiogroup" aria-label={c.prefer}>
+          <span class="mono">{c.prefer}</span>
+          <div>{c.preferOpts.map(([v, l], i) => <label><input type="radio" name="prefer" value={v} checked={i === 0} /><span>{l}</span></label>)}</div>
+        </div>
+      </fieldset>
+
+      <div class="rq__foot">
+        <button class="btn rq__submit" type="submit" data-magnetic><span class="btn__label">{c.submit}</span><Icon name="arrow" class="arrow" size={14} /></button>
+        <p class="rq__privacy">{c.privacy}</p>
+      </div>
+      <p class="rq__status" data-status role="status" aria-live="polite"></p>
+      <script type="application/json" data-form-i18n set:html={JSON.stringify(i18n)} />
+    </form>
+  </div>
+</section>
+
+<style>
+  .ct { position: relative; padding: calc(var(--header-h) + clamp(48px, 8vw, 120px)) 0 clamp(64px, 8vw, 120px); min-height: 100svh; }
+  .ct__bg { position: absolute; inset: 0; overflow: clip; z-index: -1; }
+  .ct__bg :global(picture), .ct__bg :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ct__shade { background: linear-gradient(90deg, rgb(8 28 40 / .35) 0%, rgb(8 28 40 / .55) 45%, rgb(8 28 40 / .92) 70%); }
+  .ct__beam {
+    position: absolute; left: 47.8%; top: 52%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; pointer-events: none; mix-blend-mode: screen;
+    background: conic-gradient(from 0deg, transparent 0deg, rgb(255 214 150 / .18) 6deg, rgb(255 214 150 / .05) 14deg, transparent 22deg, transparent 360deg);
+    animation: beam 9s linear infinite; mask-image: radial-gradient(circle, #000 0%, rgb(0 0 0 / .6) 30%, transparent 62%);
+  }
+  @keyframes beam { from { transform: rotate(-40deg); } to { transform: rotate(320deg); } }
+  .ct__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
+  .ct__head { grid-column: 1 / span 5; display: grid; gap: 20px; position: sticky; top: calc(var(--header-h) + 32px); }
+  .ct__head .h2 { font-size: clamp(2.4rem, 1rem + 4vw, 5.4rem); }
+  .ct__direct { display: grid; gap: 10px; margin-top: 10px; }
+  .ct__direct li { display: flex; align-items: center; gap: 12px; color: var(--brass-hi); }
+  .ct__direct a, .ct__direct span { color: var(--salt); text-decoration: none; font-size: 1rem; }
+  .rq { grid-column: 7 / -1; display: grid; gap: 26px; background: rgb(8 28 40 / .86); border: 1px solid var(--line-strong); padding: clamp(20px, 3vw, 44px); backdrop-filter: blur(10px); }
+  .rq__hp { position: absolute; left: -9999px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { display: flex; gap: 12px; align-items: baseline; font-family: var(--f-display); font-size: 1.5rem; font-weight: 340; margin-bottom: 14px; padding: 0; }
+  legend .mono { color: var(--brass-hi); }
+  .pick__opts { display: grid; gap: 8px; }
+  .pick__opts--2 { grid-template-columns: repeat(2, 1fr); }
+  .pick__opts--3 { grid-template-columns: repeat(3, 1fr); }
+  .pick__opts--4 { grid-template-columns: repeat(4, 1fr); }
+  .opt { position: relative; cursor: pointer; }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .opt span {
+    display: grid; justify-items: start; gap: 18px; min-height: 108px; padding: 14px; border: 1px solid var(--line-strong);
+    font-size: .92rem; line-height: 1.2; transition: background-color .4s var(--ease-out), border-color .4s, color .4s, transform .5s var(--ease-out);
+  }
+  .opt span :global(svg) { color: var(--brass-hi); transition: color .4s; }
+  .opt:hover span { border-color: var(--salt); transform: translateY(-2px); }
+  .opt input:checked + span { background: var(--salt); color: var(--navy); border-color: var(--salt); }
+  .opt input:checked + span :global(svg) { color: var(--navy); }
+  .opt--sos input:checked + span { background: var(--signal); border-color: var(--signal); color: #1a0b05; }
+  .opt--sos input:checked + span :global(svg) { color: #1a0b05; }
+  .opt input:focus-visible + span { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
+  .rq__sos { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-left: 2px solid var(--signal); background: rgb(224 89 42 / .1); font-size: .92rem; }
+  .rq__sos .btn { padding: .7em 1.1em; }
+  .rq__fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+  .rq__fields legend { grid-column: 1 / -1; }
+  .in { grid-column: 1 / -1; display: grid; gap: 6px; }
+  .in--half { grid-column: span 1; }
+  .in .mono { color: var(--fog); }
+  .in input, .in textarea {
+    width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding: 10px 0; border-radius: 0; font-size: 1.05rem; color: var(--salt); resize: vertical;
+  }
+  .in textarea::placeholder { color: var(--fog-dim); }
+  .in input:focus-visible, .in textarea:focus-visible { outline: none; box-shadow: none; border-bottom: 2px solid var(--brass-hi); }
+  .in em, .rq__err { font-style: normal; font-size: .8rem; color: #ffb59a; min-height: 0; }
+  :global(.in.is-invalid) input { border-bottom-color: var(--signal-hi); }
+  .prefer > div { display: flex; gap: 8px; flex-wrap: wrap; }
+  .prefer label { position: relative; cursor: pointer; }
+  .prefer input { position: absolute; opacity: 0; }
+  .prefer label span { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-strong); font-size: .86rem; }
+  .prefer input:checked + span { background: var(--salt); color: var(--navy); }
+  .prefer input:focus-visible + span { outline: 2px solid var(--brass-hi); outline-offset: 2px; }
+  .rq__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .rq__privacy { font-size: .8rem; color: var(--fog); }
+  .rq__status { font-size: .95rem; }
+  :global(.rq__status.is-ok) { color: #b9e4c2; }
+  :global(.rq__status.is-err) { color: #ffb59a; }
+  @media (max-width: 1000px) {
+    .ct__head, .rq { grid-column: 1 / -1; }
+    .ct__head { position: static; }
+    .ct__shade { background: linear-gradient(to bottom, rgb(8 28 40 / .4), rgb(8 28 40 / .92) 50%); }
+    .ct__bg { bottom: auto; height: 100svh; }
+    .ct__bg::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, var(--navy)); }
+    .ct { background: var(--navy); }
+    .ct__beam { left: 40%; top: 51%; }
+  }
+  @media (max-width: 560px) {
+    .pick__opts--4 { grid-template-columns: repeat(2, 1fr); }
+    .pick__opts--3 { grid-template-columns: 1fr; }
+    .pick__opts--3 .opt span { min-height: 0; grid-template-columns: auto 1fr; align-items: center; }
+    .opt span { min-height: 92px; }
+    .rq__fields { grid-template-columns: 1fr; }
+    .in--half { grid-column: 1 / -1; }
+  }
+</style>

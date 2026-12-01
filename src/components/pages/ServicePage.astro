@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, paths, type Lang } from '../../i18n';
+import { services, type Service } from '../../data/services';
+import { coveredCities } from '../../lib/geo';
+import { serviceSchema, faqSchema, breadcrumb } from '../../lib/schema';
+import { telHref } from '../../config/business';
+
+interface Props { lang: Lang; service: Service }
+const { lang, service: s } = Astro.props;
+const d = t(lang);
+const others = services.filter((o) => o.slug !== s.slug);
+const crumbs: [string, string][] = [[d.nav.home, paths.home(lang)], [d.nav.services, paths.home(lang) + '#house'], [s.title[lang], paths.service(lang, s.slug)]];
+const schema = [serviceSchema(s, lang), faqSchema(s, lang), breadcrumb(crumbs)];
+const isPend = (txt: string) => txt.includes('PENDIENTE');
+---
+<Base lang={lang} title={`${s.title[lang]} — Charleston, SC`} description={`${s.short[lang]} ${s.intro[lang].slice(0, 110)}…`} schema={schema}
+  preload={[{ href: `/img/${s.image}-960.avif`, type: 'image/avif', imagesrcset: `/img/${s.image}-960.avif 960w, /img/${s.image}-1920.avif 1920w` }]}>
+  <article class="sp">
+    <header class="sp__hero">
+      <div class="sp__img"><Picture name={s.image} alt="" eager /></div>
+      <div class="sp__shade" aria-hidden="true"></div>
+      <div class="wrap sp__head">
+        <nav aria-label="Breadcrumb" class="sp__crumbs mono">
+          <ol>{crumbs.map(([n, h], i) => <li>{i < crumbs.length - 1 ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol>
+        </nav>
+        <h1 class="sp__h1">{s.title[lang]}</h1>
+        <p class="sp__short">{s.short[lang]}</p>
+      </div>
+    </header>
+
+    <div class="wrap grid sp__body">
+      <p class="sp__intro" data-reveal>{s.intro[lang]}</p>
+      <aside class="sp__cta" data-reveal>
+        <a class="btn" href={`${paths.home(lang)}#contact`} data-magnetic><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
+        <a class="btn btn--ghost" href={telHref()} data-magnetic data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
+      </aside>
+
+      <section class="sp__col" data-reveal>
+        <h2 class="mono">{d.page.work}</h2>
+        <ul class="sp__list">{s.work[lang].map((w) => <li><Icon name="check" size={16} />{w}</li>)}</ul>
+      </section>
+      <section class="sp__col" data-reveal>
+        <h2 class="mono">{d.page.signs}</h2>
+        <ul class="sp__list sp__list--signs">{s.signs[lang].map((w, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{w}</li>)}</ul>
+      </section>
+
+      <section class="sp__faq" data-reveal>
+        <h2 class="mono">{d.page.faq}</h2>
+        {s.faq.map((f) => (
+          <details>
+            <summary>{f.q[lang]}<span aria-hidden="true">+</span></summary>
+            <p class={isPend(f.a[lang]) ? 'sp__pend' : ''}>{f.a[lang]}</p>
+          </details>
+        ))}
+      </section>
+
+      <section class="sp__areas" data-reveal>
+        <h2 class="mono">{d.page.serving}</h2>
+        <ul>{coveredCities.map((c) => <li><a href={paths.area(lang, c.slug)}>{c.name}</a></li>)}</ul>
+      </section>
+
+      <nav class="sp__others" aria-label={d.page.others}>
+        <h2 class="mono">{d.page.others}</h2>
+        <ul>{others.map((o) => <li><a href={paths.service(lang, o.slug)}><span>{o.title[lang]}</span><Icon name="arrow" size={16} /></a></li>)}</ul>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .sp__hero { position: relative; min-height: 78svh; display: grid; align-items: end; overflow: clip; }
+  .sp__img { position: absolute; inset: 0; }
+  .sp__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sp__shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 2%, rgb(14 42 59 / .55) 45%, rgb(14 42 59 / .25)); }
+  .sp__head { position: relative; padding-bottom: clamp(40px, 7vw, 96px); padding-top: calc(var(--header-h) + 40px); display: grid; gap: 18px; }
+  .sp__crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; color: var(--fog); }
+  .sp__crumbs li + li::before { content: '/'; margin-right: 8px; opacity: .5; }
+  .sp__crumbs a { text-decoration: none; color: var(--salt-dim); }
+  .sp__h1 { font-size: clamp(2.8rem, 1.2rem + 6.4vw, 8rem); font-weight: 300; max-width: 14ch; letter-spacing: -.03em; }
+  .sp__short { font-size: var(--t-lead); color: var(--salt-dim); max-width: 40ch; }
+  .sp__body { padding-block: clamp(48px, 8vw, 120px); row-gap: clamp(48px, 7vw, 96px); }
+  .sp__intro { grid-column: 1 / span 8; font-family: var(--f-display); font-size: clamp(1.4rem, 1rem + 1.4vw, 2.3rem); line-height: 1.28; font-weight: 300; }
+  .sp__cta { grid-column: 10 / span 3; display: grid; gap: 10px; align-content: start; justify-items: start; }
+  .sp__col { grid-column: span 6; }
+  .sp h2.mono { color: var(--brass-hi); font-size: var(--t-mono); margin-bottom: 18px; font-family: var(--f-mono); }
+  .sp__list { display: grid; border-top: 1px solid var(--line); }
+  .sp__list li { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .sp__list :global(svg) { color: var(--brass-hi); margin-top: 3px; }
+  .sp__list--signs .mono { color: var(--fog); padding-top: 3px; }
+  .sp__faq { grid-column: 1 / span 8; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; font-family: var(--f-display); font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); font-weight: 340; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { font-family: var(--f-mono); color: var(--brass-hi); transition: transform .5s var(--ease-out); }
+  details[open] summary span { transform: rotate(45deg); }
+  details p { padding: 0 0 22px; color: var(--salt-dim); max-width: 62ch; }
+  .sp__pend { color: #ffd2c0 !important; }
+  .sp__areas { grid-column: 10 / span 3; }
+  .sp__areas ul { display: grid; gap: 6px; }
+  .sp__areas a { color: var(--salt-dim); text-decoration: none; font-size: .95rem; }
+  .sp__areas a:hover { color: var(--salt); }
+  .sp__others { grid-column: 1 / -1; }
+  .sp__others ul { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+  .sp__others a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 16px 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: color .3s, padding .5s var(--ease-tide); }
+  .sp__others a:hover { color: var(--brass-hi); padding-left: 8px; }
+  .sp__others :global(svg) { flex: none; }
+  @media (max-width: 900px) {
+    .sp__intro, .sp__cta, .sp__col, .sp__faq, .sp__areas { grid-column: 1 / -1; }
+    .sp__others ul { grid-template-columns: 1fr; }
+    .sp__areas ul { grid-template-columns: 1fr 1fr; }
+  }
+</style>

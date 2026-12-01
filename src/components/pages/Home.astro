@@ -1,0 +1,55 @@
+---
+import Base from '../../layouts/Base.astro';
+import Loader from '../ui/Loader.astro';
+import TideNav from '../ui/TideNav.astro';
+import S01Harbor from '../scenes/S01Harbor.astro';
+import S02House from '../scenes/S02House.astro';
+import S03Condenser from '../scenes/S03Condenser.astro';
+import S04Water from '../scenes/S04Water.astro';
+import S05Commercial from '../scenes/S05Commercial.astro';
+import ServiceIndex from '../scenes/ServiceIndex.astro';
+import S06Storm from '../scenes/S06Storm.astro';
+import S07Plans from '../scenes/S07Plans.astro';
+import Workbench from '../tools/Workbench.astro';
+import S08Company from '../scenes/S08Company.astro';
+import Reviews from '../scenes/Reviews.astro';
+import S09Coverage from '../scenes/S09Coverage.astro';
+import S10Contact from '../scenes/S10Contact.astro';
+import type { Lang } from '../../i18n';
+import meta from '../../data/seq-hero.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ids = ['harbor', 'house', 'condenser', 'water', 'commercial', 'storm', 'plans', 'company', 'coverage', 'contact'];
+---
+<Base lang={lang} home preload={[
+  { href: '/seq/hero/desktop/0000.webp', type: 'image/webp', media: '(min-width: 721px), (orientation: landscape)' },
+  { href: '/seq/hero/mobile/0000.webp', type: 'image/webp', media: '(max-width: 720px) and (orientation: portrait)' },
+]}>
+  <Loader slot="loader" lang={lang} />
+  <TideNav lang={lang} ids={ids} />
+  <canvas class="air" data-air aria-hidden="true"></canvas>
+  <div class="film" data-film data-frames={meta.frames}>
+    <S01Harbor lang={lang} />
+    <S02House lang={lang} />
+    <S03Condenser lang={lang} />
+    <S04Water lang={lang} />
+    <S05Commercial lang={lang} />
+    <ServiceIndex lang={lang} />
+    <S06Storm lang={lang} />
+    <S07Plans lang={lang} />
+    <Workbench lang={lang} />
+    <S08Company lang={lang} />
+    <Reviews lang={lang} />
+    <S09Coverage lang={lang} />
+    <S10Contact lang={lang} />
+  </div>
+</Base>
+<style>
+  .air { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; mix-blend-mode: screen; opacity: .9; }
+  :global(.veil-in), :global(.veil-out) {
+    background: radial-gradient(120% 80% at 50% 60%, #12364a 0%, #0a2231 55%, #081c28 100%);
+    opacity: 0; z-index: 3;
+  }
+  .film :global(.stage) > :global(.wrap), .film :global(.stage) > :global([class*='__grid']) { z-index: 2; }
+</style>

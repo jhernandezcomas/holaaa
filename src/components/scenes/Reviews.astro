@@ -1,0 +1,41 @@
+---
+/** Slots for real Google reviews. Do not fill with invented testimonials. */
+import { t, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang).reviews;
+---
+<section class="rev" aria-labelledby="rev-h" data-temp="72">
+  <div class="wrap grid">
+    <header class="rev__head">
+      <p class="kicker">{d.kicker}</p>
+      <h2 id="rev-h" class="h2" data-split-lines>{d.h2}</h2>
+      <p class="muted">{d.note}</p>
+    </header>
+    <ul class="rev__list">
+      {[0, 1, 2].map((i) => (
+        <li class="rev__slot" data-reveal>
+          <span class="rev__q" aria-hidden="true">“</span>
+          <p class="pending">{d.placeholder}</p>
+          <p class="mono rev__src">Google · ★ —</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .rev { position: relative; z-index: 1; background: var(--navy); padding: clamp(72px, 10vw, 140px) 0; border-top: 1px solid var(--line); }
+  .rev__head { grid-column: 1 / span 4; display: grid; gap: 18px; align-content: start; }
+  .rev__head .h2 { font-size: clamp(2rem, 1rem + 2.6vw, 3.6rem); }
+  .rev__list { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
+  .rev__slot { display: grid; gap: 14px; align-content: start; padding: 24px 0; border-top: 1px solid var(--line-strong); }
+  .rev__slot:nth-child(2) { margin-top: 48px; }
+  .rev__slot:nth-child(3) { margin-top: 96px; }
+  .rev__q { font-family: var(--f-display); font-size: 4rem; line-height: .6; color: var(--brass); }
+  .rev__src { color: var(--fog); }
+  @media (max-width: 900px) {
+    .rev__head, .rev__list { grid-column: 1 / -1; }
+    .rev__head { margin-bottom: 24px; }
+    .rev__list { grid-template-columns: 1fr; }
+    .rev__slot:nth-child(n) { margin-top: 0; }
+  }
+</style>

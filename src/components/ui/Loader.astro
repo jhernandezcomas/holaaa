@@ -1,0 +1,66 @@
+---
+/** Pressure-gauge loader. Needle and readout follow real preload progress (hero key frames + fonts). */
+import { t, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+const C = 110, R = 92;
+const pt = (deg: number, r: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [C + r * Math.cos(a), C + r * Math.sin(a)].map((v) => v.toFixed(2));
+};
+const ticks = Array.from({ length: 51 }, (_, i) => {
+  const deg = -135 + i * 5.4;
+  const major = i % 5 === 0;
+  const [x1, y1] = pt(deg, R);
+  const [x2, y2] = pt(deg, R - (major ? 12 : 6));
+  const [lx, ly] = pt(deg, R - 24);
+  return { x1, y1, x2, y2, major, lx, ly, label: major ? String(i * 2) : '' };
+});
+const arc = (from: number, to: number, r: number) => {
+  const [x1, y1] = pt(from, r); const [x2, y2] = pt(to, r);
+  return `M${x1} ${y1} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2} ${y2}`;
+};
+---
+<div class="ldr" data-loader role="progressbar" aria-label={d.loader.label} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="ldr__in">
+    <svg class="ldr__gauge" viewBox="0 0 220 220" aria-hidden="true">
+      <circle cx="110" cy="110" r="106" fill="none" stroke="rgb(242 239 232 / .18)" />
+      <circle cx="110" cy="110" r="100" fill="none" stroke="rgb(242 239 232 / .08)" />
+      <path d={arc(-135, 135, R)} fill="none" stroke="rgb(242 239 232 / .35)" />
+      <path d={arc(108, 135, R - 3)} fill="none" stroke="#e0592a" stroke-width="5" />
+      <path class="ldr__progress" d={arc(-135, 135, R + 5)} fill="none" stroke="#d3a55a" stroke-width="1.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+      {ticks.map((k) => (
+        <>
+          <line x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} stroke={k.major ? '#f2efe8' : 'rgb(242 239 232 / .5)'} stroke-width={k.major ? 1.4 : 0.8} />
+          {k.label && <text x={k.lx} y={k.ly} text-anchor="middle" dominant-baseline="middle" class="ldr__num">{k.label}</text>}
+        </>
+      ))}
+      <text x="110" y="150" text-anchor="middle" class="ldr__unit">% · PSI·G</text>
+      <g class="ldr__needle" style="transform-origin:110px 110px">
+        <path d="M110 34 L113 110 L107 110 Z" fill="#d3a55a" />
+        <path d="M110 110 L111.5 128 L108.5 128 Z" fill="#d3a55a" />
+      </g>
+      <circle cx="110" cy="110" r="7" fill="#0e2a3b" stroke="#d3a55a" stroke-width="1.4" />
+    </svg>
+    <div class="ldr__read">
+      <span class="ldr__pct" data-loader-pct>000</span>
+      <span class="mono ldr__status" data-loader-status data-states={JSON.stringify(d.loader.status)}>{d.loader.status[0]}</span>
+    </div>
+    <span class="mono ldr__label">{d.loader.label}</span>
+  </div>
+</div>
+<noscript><style>.ldr{display:none!important}</style></noscript>
+<style>
+  .ldr { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: var(--navy-deep); clip-path: inset(0 0 0 0); }
+  :global(html.no-js) .ldr, :global(.ldr.is-done) { display: none; }
+  .ldr__in { display: grid; justify-items: center; gap: 18px; }
+  .ldr__gauge { width: min(56vw, 240px); height: auto; color: var(--salt); }
+  .ldr__num { font-family: var(--f-mono); font-size: 8px; fill: var(--fog); }
+  .ldr__unit { font-family: var(--f-mono); font-size: 7px; letter-spacing: .2em; fill: var(--fog-dim); }
+  .ldr__needle { transform: rotate(-135deg); transition: transform .5s var(--ease-out); }
+  .ldr__progress { transition: stroke-dashoffset .5s var(--ease-out); }
+  .ldr__read { display: grid; justify-items: center; gap: 8px; }
+  .ldr__pct { font-family: var(--f-mono); font-size: 1.7rem; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+  .ldr__status, .ldr__label { color: var(--fog); }
+  .ldr__label { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); color: var(--fog-dim); }
+</style>

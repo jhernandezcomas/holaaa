@@ -1,0 +1,76 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { telHref } from '../../config/business';
+import meta from '../../data/seq-hero.json';
+interface Props { lang: Lang }
+const d = t(Astro.props.lang);
+---
+<section class="scene harbor" id="harbor" data-scene="0" data-temp="66" aria-labelledby="harbor-h">
+  <div class="stage" data-stage>
+    <div class="bg">
+      <picture>
+        <source media="(max-width: 720px) and (orientation: portrait)" srcset="/seq/hero/mobile/0000.webp" width={meta.mobile[0]} height={meta.mobile[1]} />
+        <img class="harbor__poster" src="/seq/hero/desktop/0000.webp" width={meta.desktop[0]} height={meta.desktop[1]} alt={d.harbor.posterAlt} fetchpriority="high" decoding="sync" />
+      </picture>
+      <canvas class="harbor__seq" data-seq="hero" data-frames={meta.frames} aria-hidden="true"></canvas>
+    </div>
+    <div class="veil harbor__shade" aria-hidden="true"></div>
+    <div class="veil veil-out" aria-hidden="true"></div>
+
+    <div class="harbor__frame wrap">
+      <p class="mono harbor__slate" data-reveal>{d.harbor.slate}</p>
+      <p class="mono harbor__coord" aria-hidden="true" data-reveal>32°46′ N<br />79°55′ W</p>
+
+      <div class="harbor__title">
+        <h1 id="harbor-h" class="harbor__h1" data-split-chars>{d.harbor.h1}</h1>
+        <p class="harbor__sub" data-reveal>{d.harbor.sub}</p>
+        <div class="harbor__ctas" data-reveal>
+          <a class="btn" href="#contact" data-magnetic><span class="btn__label">{d.harbor.cta}</span><Icon name="arrow" class="arrow" size={14} /></a>
+          <a class="btn btn--ghost" href={telHref()} data-magnetic data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
+        </div>
+      </div>
+
+      <ol class="harbor__beats" aria-label="Story">
+        {d.harbor.beats.map((b, i) => <li class="harbor__beat" data-beat={i}><span class="mono">0{i + 1}</span><p>{b}</p></li>)}
+      </ol>
+
+      <p class="mono harbor__cue" data-reveal><span class="harbor__cueline" aria-hidden="true"></span>{d.harbor.scroll}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .harbor .stage { background: var(--navy-deep); }
+  .harbor__poster { width: 100%; height: 100%; object-fit: cover; }
+  .harbor__seq { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .harbor__shade {
+    background:
+      linear-gradient(to top, rgb(8 28 40 / .82) 0%, rgb(8 28 40 / .1) 46%, rgb(8 28 40 / 0) 60%),
+      linear-gradient(to right, rgb(8 28 40 / .55), rgb(8 28 40 / 0) 55%);
+  }
+  .harbor__frame { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); grid-template-rows: auto 1fr auto; padding-top: calc(var(--header-h) + 20px); padding-bottom: clamp(24px, 4vh, 48px); }
+  .harbor__slate { grid-column: 1 / span 6; color: var(--salt-dim); }
+  .harbor__coord { grid-column: 11 / span 2; justify-self: end; text-align: right; color: var(--fog); line-height: 1.8; }
+  .harbor__title { grid-column: 1 / span 9; grid-row: 3; align-self: end; display: grid; gap: clamp(18px, 2.4vh, 30px); }
+  .harbor__h1 { font-size: var(--t-hero); font-weight: 300; letter-spacing: -0.035em; line-height: .9; max-width: 9.5ch; font-variation-settings: 'opsz' 144; }
+  .harbor__sub { max-width: 46ch; color: var(--salt-dim); font-size: var(--t-lead); line-height: 1.45; }
+  .harbor__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .harbor__beats { grid-column: 7 / span 5; grid-row: 2; align-self: center; position: relative; min-height: 8em; }
+  .harbor__beat { position: absolute; inset: 0 0 auto; display: grid; gap: 14px; opacity: 0; }
+  .harbor__beat .mono { color: var(--brass-hi); }
+  .harbor__beat p { font-family: var(--f-display); font-size: clamp(1.8rem, 1rem + 2.6vw, 3.4rem); line-height: 1.04; font-weight: 300; letter-spacing: -0.02em; }
+  .harbor__cue { grid-column: 10 / span 3; grid-row: 3; align-self: end; justify-self: end; display: flex; gap: 12px; align-items: center; color: var(--fog); }
+  .harbor__cueline { width: 1px; height: 42px; background: linear-gradient(var(--salt), transparent); animation: cue 2.6s var(--ease-tide) infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  @media (max-width: 900px) {
+    .harbor__title { grid-column: 1 / -1; }
+    .harbor__beats { grid-column: 1 / -1; grid-row: 2; align-self: start; margin-top: 12vh; }
+    .harbor__cue, .harbor__coord { display: none; }
+  }
+  @media (max-width: 720px) {
+    .harbor__frame { padding-bottom: 96px; }
+  }
+  :global(html.reduce-motion) .harbor__beat { position: static; opacity: 1; }
+  :global(html.reduce-motion) .harbor__beats { display: none; }
+</style>

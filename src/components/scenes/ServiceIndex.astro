@@ -1,0 +1,47 @@
+---
+/** Unpinned editorial index of every service — internal links for people and crawlers. */
+import { t, paths, type Lang } from '../../i18n';
+import { services } from '../../data/services';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<section class="sidx" aria-labelledby="sidx-h" data-temp="72">
+  <div class="wrap grid">
+    <h2 id="sidx-h" class="mono sidx__h">{d.nav.services} · {services.length}</h2>
+    <ol class="sidx__list">
+      {services.map((s, i) => (
+        <li data-reveal>
+          <a href={paths.service(lang, s.slug)}>
+            <span class="mono sidx__n">{String(i + 1).padStart(2, '0')}</span>
+            <span class="sidx__t">{s.title[lang]}</span>
+            <span class="sidx__s">{s.short[lang]}</span>
+            <svg class="sidx__a" viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M8 24 24 8M11 8h13v13"/></svg>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .sidx { position: relative; z-index: 1; background: var(--navy-deep); padding: clamp(64px, 10vw, 140px) 0; }
+  .sidx__h { grid-column: 1 / span 3; color: var(--brass-hi); align-self: start; position: sticky; top: calc(var(--header-h) + 20px); }
+  .sidx__list { grid-column: 4 / -1; border-top: 1px solid var(--line-strong); }
+  .sidx__list a {
+    display: grid; grid-template-columns: 52px minmax(0, 1.1fr) minmax(0, 1fr) 30px; align-items: baseline; gap: 16px;
+    padding: 20px 0; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .6s var(--ease-tide), background-color .5s;
+  }
+  .sidx__list a:hover { padding-left: 14px; background: linear-gradient(90deg, rgb(242 239 232 / .04), transparent); }
+  .sidx__n { color: var(--fog); }
+  .sidx__t { font-family: var(--f-display); font-size: clamp(1.4rem, 1rem + 1.5vw, 2.4rem); font-weight: 320; line-height: 1.05; }
+  .sidx__s { color: var(--fog); font-size: .92rem; }
+  .sidx__a { color: var(--brass-hi); align-self: center; transition: transform .5s var(--ease-out); }
+  .sidx__list a:hover .sidx__a { transform: translate(4px, -4px); }
+  @media (max-width: 800px) {
+    .sidx__h { grid-column: 1 / -1; position: static; margin-bottom: 20px; }
+    .sidx__list { grid-column: 1 / -1; }
+    .sidx__list a { grid-template-columns: 34px 1fr 24px; gap: 6px 10px; }
+    .sidx__s { grid-column: 2; grid-row: 2; }
+    .sidx__a { grid-column: 3; grid-row: 1; }
+  }
+</style>

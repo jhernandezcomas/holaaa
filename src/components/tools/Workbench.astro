@@ -1,0 +1,139 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).workbench;
+const rr = d.rr, tn = d.tons;
+---
+<section class="wb" id="workbench" aria-labelledby="wb-h" data-temp="72">
+  <div class="wrap">
+    <header class="wb__head grid">
+      <p class="kicker">{d.kicker}</p>
+      <h2 id="wb-h" class="h2" data-split-lines>{d.h2}</h2>
+      <p class="wb__p" data-reveal>{d.p}</p>
+    </header>
+
+    <div class="wb__tools">
+      <!-- Repair or replace -->
+      <form class="tool" data-rr novalidate aria-labelledby="rr-t">
+        <div class="tool__top"><span class="mono">T—01</span><Icon name="diagnose" size={40} /></div>
+        <h3 id="rr-t" class="tool__title">{rr.title}</h3>
+        <fieldset class="seg">
+          <legend class="mono">{rr.equipment}</legend>
+          <label><input type="radio" name="eq" value="ac" checked /><span>{rr.ac}</span></label>
+          <label><input type="radio" name="eq" value="wh" /><span>{rr.wh}</span></label>
+        </fieldset>
+        <div class="tool__row">
+          <label class="fld"><span class="mono">{rr.age}</span><input name="age" type="number" inputmode="numeric" min="0" max="60" required placeholder="12" /></label>
+          <label class="fld"><span class="mono">{rr.cost}</span><input name="cost" type="number" inputmode="numeric" min="0" step="50" placeholder="900" /></label>
+        </div>
+        <label class="chk" data-only="ac"><input type="checkbox" name="r22" /><span>{rr.r22}</span></label>
+        <fieldset class="chips" data-only="ac">
+          <legend class="mono">{rr.symptomsLabel}</legend>
+          {rr.symptomsAc.map((s, i) => <label><input type="checkbox" name="sa" value={i} /><span>{s}</span></label>)}
+        </fieldset>
+        <fieldset class="chips" data-only="wh" hidden>
+          <legend class="mono">{rr.symptomsLabel}</legend>
+          {rr.symptomsWh.map((s, i) => <label><input type="checkbox" name="sw" value={i} /><span>{s}</span></label>)}
+        </fieldset>
+        <button class="btn" type="submit" data-magnetic><span class="btn__label">{rr.submit}</span></button>
+        <div class="tool__out" data-out aria-live="polite" hidden>
+          <p class="tool__verdict" data-verdict></p>
+          <ul class="tool__reasons" data-reasons></ul>
+          <a class="textlink" href="#contact">{rr.cta} →</a>
+        </div>
+        <p class="tool__disc">{rr.disclaimer}</p>
+      </form>
+
+      <!-- Tonnage -->
+      <form class="tool" data-tons novalidate aria-labelledby="tn-t">
+        <div class="tool__top"><span class="mono">T—02</span><Icon name="ac" size={40} /></div>
+        <h3 id="tn-t" class="tool__title">{tn.title}</h3>
+        <label class="fld"><span class="mono">{tn.area}</span><input name="area" type="number" inputmode="numeric" min="200" max="10000" step="50" required placeholder="2,000" /></label>
+        <fieldset class="seg seg--3"><legend class="mono">{tn.ceiling}</legend>
+          {tn.ceilings.map((c, i) => <label><input type="radio" name="ceil" value={i} checked={i === 0} /><span>{c}</span></label>)}
+        </fieldset>
+        <fieldset class="seg seg--3"><legend class="mono">{tn.envelope}</legend>
+          {tn.envelopes.map((c, i) => <label><input type="radio" name="env" value={i} checked={i === 1} /><span>{c}</span></label>)}
+        </fieldset>
+        <fieldset class="seg seg--3"><legend class="mono">{tn.sun}</legend>
+          {tn.suns.map((c, i) => <label><input type="radio" name="sun" value={i} checked={i === 1} /><span>{c}</span></label>)}
+        </fieldset>
+        <button class="btn" type="submit" data-magnetic><span class="btn__label">{tn.submit}</span></button>
+        <div class="tool__out" data-out aria-live="polite" hidden>
+          <p class="mono">{tn.result}</p>
+          <p class="tool__big"><span data-tons-val>—</span> <small>{tn.tons}</small></p>
+          <p class="mono tool__range">{tn.range}: <span data-tons-range></span></p>
+          <a class="textlink" href="#contact">{tn.cta} →</a>
+        </div>
+        <p class="tool__disc">{tn.disclaimer}</p>
+      </form>
+    </div>
+  </div>
+  <script type="application/json" data-wb-i18n set:html={JSON.stringify({ verdicts: rr.verdicts, reasons: rr.reasons })} />
+</section>
+
+<style>
+  .wb { position: relative; z-index: 1; background: var(--salt); color: var(--navy); padding: clamp(72px, 10vw, 150px) 0; }
+  .wb :global(.kicker) { color: #7a5a22; }
+  .wb__head { row-gap: 18px; margin-bottom: clamp(36px, 5vw, 72px); }
+  .wb__head .kicker { grid-column: 1 / -1; }
+  .wb__head .h2 { grid-column: 1 / span 7; }
+  .wb__p { grid-column: 8 / span 4; align-self: end; color: #3b5361; }
+  .wb__tools { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--gutter); align-items: start; }
+  .wb__tools .tool:nth-child(2) { margin-top: clamp(0px, 8vw, 120px); }
+  .tool { display: grid; gap: 18px; padding: clamp(22px, 3vw, 40px); background: #fbfaf6; border: 1px solid rgb(14 42 59 / .14); position: relative; }
+  .tool::before { content: ''; position: absolute; inset: 8px; border: 1px dashed rgb(14 42 59 / .1); pointer-events: none; }
+  .tool__top { display: flex; justify-content: space-between; align-items: center; color: #7a5a22; }
+  .tool__top .mono { color: #5d6b72; }
+  .tool__title { font-size: clamp(1.8rem, 1.2rem + 1.8vw, 2.8rem); font-weight: 340; }
+  .tool .mono { color: #4a5d68; }
+  .tool__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .fld { display: grid; gap: 8px; }
+  .fld input {
+    width: 100%; padding: 12px 0 10px; border: 0; border-bottom: 1px solid rgb(14 42 59 / .4); background: transparent;
+    font-family: var(--f-display); font-size: 1.6rem; color: var(--navy); border-radius: 0;
+  }
+  .fld input:focus-visible { outline: none; box-shadow: none; border-bottom: 2px solid #7a5a22; }
+  .fld input::placeholder { color: rgb(14 42 59 / .25); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 10px; }
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+  .seg--3 { grid-template-columns: repeat(3, 1fr); }
+  .seg legend { grid-column: 1 / -1; }
+  .seg label, .chips label { position: relative; cursor: pointer; }
+  .seg input, .chips input, .chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg span {
+    display: grid; place-items: center; text-align: center; min-height: 48px; padding: 8px 10px; font-size: .86rem; line-height: 1.2;
+    border: 1px solid rgb(14 42 59 / .25); margin-left: -1px; transition: background-color .35s, color .35s;
+  }
+  .seg input:checked + span { background: var(--navy); color: var(--salt); border-color: var(--navy); }
+  .seg input:focus-visible + span, .chips input:focus-visible + span, .chk input:focus-visible + span { outline: 2px solid #7a5a22; outline-offset: 2px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips legend { width: 100%; }
+  .chips span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid rgb(14 42 59 / .25); font-size: .84rem; transition: background-color .35s, color .35s; }
+  .chips input:checked + span { background: var(--navy); color: var(--salt); }
+  .chk { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: .92rem; position: relative; }
+  .chk span::before { content: ''; display: inline-block; width: 16px; height: 16px; border: 1px solid rgb(14 42 59 / .5); margin-right: 10px; vertical-align: -3px; transition: background-color .3s; }
+  .chk input:checked + span::before { background: var(--navy); box-shadow: inset 0 0 0 3px #fbfaf6; }
+  .tool .btn { justify-self: start; --bg: var(--navy); --fg: var(--salt); }
+  .tool .btn:hover { --bg: #7a5a22; }
+  .tool__out { display: grid; gap: 10px; padding: 18px 0 0; border-top: 1px solid rgb(14 42 59 / .2); }
+  .tool__verdict { font-family: var(--f-display); font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.3rem); line-height: 1.05; }
+  .tool__reasons { display: grid; gap: 6px; font-size: .9rem; color: #3b5361; }
+  .tool__reasons li { padding-left: 16px; position: relative; }
+  .tool__reasons li::before { content: ''; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: #7a5a22; }
+  .tool__big { font-family: var(--f-display); font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 1; font-weight: 300; }
+  .tool__big small { font-size: .3em; font-family: var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+  .tool__range { font-size: .74rem; }
+  .tool__disc { font-size: .78rem; color: #5d6b72; line-height: 1.45; }
+  .tool .textlink { color: var(--navy); justify-self: start; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) {
+    .wb__head .h2, .wb__p { grid-column: 1 / -1; }
+    .wb__tools { grid-template-columns: 1fr; }
+    .wb__tools .tool:nth-child(2) { margin-top: 0; }
+    .seg--3 span { font-size: .78rem; }
+  }
+</style>

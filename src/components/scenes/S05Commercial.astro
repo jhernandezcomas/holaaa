@@ -1,0 +1,52 @@
+---
+import Picture from '../ui/Picture.astro';
+import { t, paths, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<section class="scene com" id="commercial" data-scene="4" data-temp="72" aria-labelledby="com-h">
+  <div class="stage" data-stage>
+    <div class="bg com__bg" data-parallax><Picture name="rooftop-rtu" alt={d.commercial.alt} mobile /></div>
+    <div class="veil com__shade" aria-hidden="true"></div>
+    <div class="veil veil-in" aria-hidden="true"></div>
+    <div class="veil veil-out" aria-hidden="true"></div>
+    <div class="com__grid wrap">
+      <header class="com__head">
+        <p class="kicker">{d.commercial.kicker}</p>
+        <h2 id="com-h" class="h2 com__h2" data-split-lines>{d.commercial.h2}</h2>
+        <p class="lead" data-reveal>{d.commercial.p}</p>
+      </header>
+      <ol class="com__points">
+        {d.commercial.points.map(([h, p], i) => (
+          <li data-point>
+            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{h}</h3><p>{p}</p></div>
+          </li>
+        ))}
+        <li class="com__cta" data-point><a class="btn" href={paths.service(lang, 'commercial-hvac')} data-magnetic><span class="btn__label">{d.commercial.cta}</span><svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 16h21M19 9l7 7-7 7"/></svg></a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .com__bg img { transform-origin: 60% 60%; }
+  .com__shade { background: linear-gradient(100deg, rgb(8 28 40 / .9) 0%, rgb(8 28 40 / .55) 40%, rgb(8 28 40 / .15) 70%), linear-gradient(to top, rgb(8 28 40 / .7), transparent 40%); }
+  .com__grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-content: center; padding-top: var(--header-h); row-gap: 40px; }
+  .com__head { grid-column: 1 / span 6; display: grid; gap: 22px; }
+  .com__h2 { font-size: clamp(2.6rem, 1rem + 5.4vw, 7rem); max-width: 9ch; }
+  .com__points { grid-column: 8 / span 5; grid-row: 1; align-self: end; display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+  .com__points li { display: grid; grid-template-columns: 42px 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .com__points .mono { color: var(--brass-hi); padding-top: 4px; }
+  .com__points h3 { font-family: var(--f-body); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+  .com__points p { color: var(--salt-dim); font-size: .92rem; margin-top: 3px; }
+  .com__cta { border-bottom: 0 !important; display: block !important; padding-top: 22px !important; }
+  @media (max-width: 1000px) {
+    .com__grid { align-content: end; padding-bottom: max(6svh, 92px); row-gap: 18px; }
+    .com__head { grid-column: 1 / -1; gap: 12px; }
+    .com__head .lead { display: none; }
+    .com__points { grid-column: 1 / -1; grid-row: 2; }
+    .com__points li { padding: 9px 0; }
+    .com__points p { display: none; }
+  }
+</style>

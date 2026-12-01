@@ -1,0 +1,88 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { business, isPending, telHref, smsHref } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<section class="scene storm" id="storm" data-scene="5" data-temp="84" aria-labelledby="storm-h">
+  <div class="stage" data-stage>
+    <div class="bg storm__bg"><Picture name="storm-callout" alt={d.storm.alt} mobile /></div>
+    <canvas class="storm__rain" data-rain aria-hidden="true"></canvas>
+    <div class="veil storm__dark" data-dark aria-hidden="true"></div>
+    <div class="veil storm__flash" data-flash aria-hidden="true"></div>
+    <div class="veil veil-in" aria-hidden="true"></div>
+    <div class="veil veil-out" aria-hidden="true"></div>
+
+    <div class="storm__grid wrap">
+      <header class="storm__head">
+        <p class="kicker storm__kicker">{d.storm.kicker}</p>
+        <p class="mono storm__time" data-reveal>{d.storm.time}</p>
+        <h2 id="storm-h" class="h2 storm__h2" data-split-lines>{d.storm.h2}</h2>
+        <p class="lead" data-reveal>{d.storm.p}</p>
+      </header>
+
+      <div class="storm__call">
+        <a class="sos" href={telHref()} data-magnetic data-magnetic-strength="0.5" data-call>
+          <span class="sos__ring" aria-hidden="true"></span>
+          <span class="sos__in">
+            <Icon name="call" size={34} />
+            <span class="sos__label">{d.storm.button}</span>
+            <span class={`sos__num mono ${isPending(business.phone) ? 'pending' : ''}`}>{business.phone}</span>
+          </span>
+        </a>
+        <a class="textlink storm__sms" href={smsHref()}>{d.storm.text} →</a>
+      </div>
+
+      <aside class="storm__wait" data-reveal>
+        <h3 class="mono">{d.storm.waitTitle}</h3>
+        <ol>{d.storm.wait.map((w) => <li>{w}</li>)}</ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .storm .stage { background: #050f16; }
+  .storm__rain { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .storm__dark { background: linear-gradient(to bottom, rgb(3 10 16 / .55), rgb(3 10 16 / .2) 50%, rgb(3 10 16 / .75)); }
+  .storm__flash { background: radial-gradient(80% 60% at 20% 15%, rgb(220 235 255 / .9), rgb(160 190 220 / .25) 60%, transparent); opacity: 0; mix-blend-mode: screen; }
+  .storm__grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; column-gap: var(--gutter); padding-top: calc(var(--header-h) + 3vh); padding-bottom: 6vh; }
+  .storm__head { grid-column: 1 / span 6; display: grid; gap: 16px; align-content: start; }
+  .storm__kicker { color: var(--signal-hi); }
+  .storm__time { color: var(--salt-dim); }
+  .storm__h2 { font-size: clamp(2.8rem, 1rem + 6vw, 8rem); max-width: 8ch; }
+  .storm__call { grid-column: 8 / span 5; grid-row: 1 / span 2; align-self: center; justify-self: center; display: grid; justify-items: center; gap: 22px; }
+  .sos {
+    position: relative; display: grid; place-items: center; width: clamp(220px, 26vw, 360px); aspect-ratio: 1; border-radius: 50%;
+    background: var(--signal); color: #1a0b05; text-decoration: none; box-shadow: 0 30px 80px rgb(224 89 42 / .35);
+    transition: background-color .4s;
+  }
+  .sos:hover { background: var(--signal-hi); }
+  .sos__ring { position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgb(240 115 74 / .6); animation: sos 2.4s var(--ease-out) infinite; }
+  @keyframes sos { 0% { transform: scale(.92); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+  .sos__in { display: grid; justify-items: center; gap: 10px; text-align: center; }
+  .sos__label { font-family: var(--f-display); font-size: clamp(2rem, 1.2rem + 2.2vw, 3.2rem); line-height: 1; font-weight: 420; letter-spacing: -0.02em; }
+  .sos__num { font-size: .72rem; max-width: 18ch; }
+  .sos__num.pending { color: #1a0b05; background: rgb(255 255 255 / .35); outline-color: #1a0b05; }
+  .storm__sms { color: var(--salt); }
+  .storm__wait { grid-column: 1 / span 5; grid-row: 2; align-self: end; display: grid; gap: 12px; padding: 18px 20px; background: rgb(5 15 22 / .72); border-left: 2px solid var(--signal); backdrop-filter: blur(4px); }
+  .storm__wait h3 { color: var(--signal-hi); font-family: var(--f-mono); font-size: var(--t-mono); }
+  .storm__wait ol { display: grid; gap: 8px; counter-reset: w; font-size: .9rem; color: var(--salt-dim); }
+  .storm__wait li { counter-increment: w; display: grid; grid-template-columns: 22px 1fr; }
+  .storm__wait li::before { content: counter(w, decimal-leading-zero); font-family: var(--f-mono); font-size: .7rem; color: var(--fog); padding-top: 3px; }
+  @media (max-width: 1000px) {
+    .storm__grid { grid-template-rows: auto auto 1fr; row-gap: 18px; padding-bottom: 3vh; }
+    .storm__head { grid-column: 1 / -1; gap: 10px; }
+    .storm__head .lead { font-size: 1rem; }
+    .storm__call { grid-column: 1 / -1; grid-row: 2; }
+    .sos { width: min(56vw, 230px); }
+    .storm__wait { grid-column: 1 / -1; grid-row: 3; padding: 14px; }
+    .storm__wait li:nth-child(n + 2) { display: none; }
+  }
+  @media (max-width: 720px) {
+    .storm__grid { padding-bottom: 92px; }
+  }
+</style>

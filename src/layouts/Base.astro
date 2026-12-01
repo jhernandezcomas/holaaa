@@ -1,0 +1,81 @@
+---
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
+import '../styles/global.css';
+import Header from '../components/ui/Header.astro';
+import Footer from '../components/ui/Footer.astro';
+import StickyCall from '../components/ui/StickyCall.astro';
+import Cursor from '../components/ui/Cursor.astro';
+import { t, altPath, type Lang } from '../i18n';
+import { businessSchema } from '../lib/schema';
+import { business } from '../config/business';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  image?: string;
+  schema?: Record<string, unknown>[];
+  home?: boolean;
+  preload?: { href: string; type?: string; media?: string; imagesrcset?: string }[];
+}
+const { lang, title, description, image = '/img/og.jpg', schema = [], home = false, preload = [] } = Astro.props;
+const d = t(lang);
+const path = Astro.url.pathname;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? business.siteUrl;
+const canonical = site + path;
+const enPath = altPath(path, 'en');
+const esPath = altPath(path, 'es');
+const pageTitle = title ? `${title} · ${business.shortName}` : d.meta.title;
+const desc = description ?? d.meta.description;
+const ld = [businessSchema(lang), ...schema];
+---
+<!doctype html>
+<html lang={lang} class="no-js" data-home={home ? 'true' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-US" href={site + enPath} />
+    <link rel="alternate" hreflang="es-US" href={site + esPath} />
+    <link rel="alternate" hreflang="x-default" href={site + enPath} />
+    <meta name="theme-color" content="#0e2a3b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={site + image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="US-SC" />
+    <meta name="geo.placename" content="Charleston" />
+    <meta name="geo.position" content={`${business.geo.lat};${business.geo.lon}`} />
+    {preload.map((p) => <link rel="preload" as="image" href={p.href} type={p.type} media={p.media} imagesrcset={p.imagesrcset} fetchpriority="high" />)}
+    <script is:inline>document.documentElement.classList.replace('no-js','js');</script>
+    {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">{d.nav.skip}</a>
+    <slot name="loader" />
+    <Header lang={lang} home={home} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <StickyCall lang={lang} />
+    <Cursor />
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

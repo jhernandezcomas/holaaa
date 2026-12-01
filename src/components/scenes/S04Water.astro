@@ -1,0 +1,183 @@
+---
+import { t, paths, type Lang } from '../../i18n';
+import { services } from '../../data/services';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const L = d.water.labels;
+const tankPins = [
+  { a: [160, 300], txt: L.dip },
+  { a: [210, 250], txt: L.anode },
+  { a: [262, 222], txt: L.elements },
+  { a: [170, 536], txt: L.sediment },
+  { a: [338, 132], txt: L.tp },
+];
+const tlPins = [
+  { a: [180, 270], txt: L.hx },
+  { a: [118, 500], txt: L.flow },
+  { a: [242, 560], txt: L.iso },
+];
+const wh = services.find((s) => s.slug === 'water-heaters')!;
+// serpentine heat exchanger
+const hx = Array.from({ length: 7 }, (_, i) => {
+  const y = 196 + i * 24;
+  return i % 2 === 0 ? `M92 ${y}H268` : `M268 ${y - 24}Q284 ${y - 12} 268 ${y}H92Q76 ${y + 12} 92 ${y + 24}`;
+}).join('');
+---
+<section class="scene water" id="water" data-scene="3" data-temp="120" aria-labelledby="water-h">
+  <div class="stage" data-stage>
+    <div class="veil water__warm" data-warm aria-hidden="true"></div>
+    <div class="veil veil-in" aria-hidden="true"></div>
+    <div class="veil veil-out" aria-hidden="true"></div>
+    <div class="water__grid wrap">
+      <header class="water__text">
+        <p class="kicker">{d.water.kicker}</p>
+        <h2 id="water-h" class="h2" data-split-lines>{d.water.h2}</h2>
+        <p class="water__p" data-reveal>{d.water.p}</p>
+        <div class="water__svc" data-reveal>
+          <p class="mono">{d.water.listTitle}</p>
+          <ul>{wh.work[lang].map((w) => <li>{w}</li>)}</ul>
+          <a class="textlink" href={paths.service(lang, 'water-heaters')}>{wh.title[lang]} →</a>
+        </div>
+      </header>
+
+      <div class="water__figs">
+        <figure class="wfig">
+          <figcaption class="mono">A · {d.water.tank}</figcaption>
+          <svg viewBox="0 0 420 640" class="wsvg" role="img" aria-label={`${d.water.tank}: ${[L.dip, L.anode, L.elements, L.sediment, L.tp].map((l) => l[0]).join(', ')}`}>
+            <defs>
+              <clipPath id="tank-in"><rect x="124" y="104" width="172" height="442" rx="20" /></clipPath>
+              <linearGradient id="tank-heat" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#1f5b78" /><stop offset=".45" stop-color="#6b6a52" /><stop offset="1" stop-color="#c47b36" />
+              </linearGradient>
+              <pattern id="ins" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="6" stroke="#f2efe8" stroke-width=".7" opacity=".25" /></pattern>
+            </defs>
+            <g clip-path="url(#tank-in)">
+              <rect x="124" y="104" width="172" height="442" fill="#123447" />
+              <rect class="wsvg__heat" data-heat x="124" y="104" width="172" height="442" fill="url(#tank-heat)" opacity=".85" />
+            </g>
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" class="wsvg__draw">
+              <rect pathLength="1" x="110" y="90" width="200" height="470" rx="30" stroke-width="2" />
+              <rect x="111" y="91" width="13" height="468" fill="url(#ins)" stroke="none" /><rect x="296" y="91" width="13" height="468" fill="url(#ins)" stroke="none" />
+              <rect pathLength="1" x="124" y="104" width="172" height="442" rx="20" opacity=".6" />
+              <!-- sediment -->
+              <path pathLength="1" d="M130 536q14-8 26-2t26-3 28 4 26-3 28 3 30-2" stroke="#b9a57a" />
+              {Array.from({ length: 18 }, (_, i) => <circle cx={134 + i * 9} cy={540 + (i % 3)} r="1.4" fill="#b9a57a" stroke="none" />)}
+              <!-- dip tube + cold inlet -->
+              <path pathLength="1" d="M160 30V500" stroke-width="3.4" stroke="#7fb6cf" />
+              <!-- hot outlet -->
+              <path pathLength="1" d="M260 104V30" stroke-width="3.4" stroke="var(--brass-hi)" />
+              <!-- anode rod -->
+              <path pathLength="1" d="M210 76V420" stroke-width="5" stroke="#8b979d" />
+              <path d="M206 120h8M206 180h8M206 240h8M206 300h8M206 360h8" stroke="#0e2a3b" stroke-width="2" />
+              <!-- elements -->
+              <path pathLength="1" d="M296 214H232Q222 222 232 230H296M296 462H232Q222 470 232 478H296" stroke-width="2.2" stroke="var(--signal-hi)" />
+              <rect pathLength="1" x="310" y="204" width="16" height="36" rx="2" /><rect pathLength="1" x="310" y="452" width="16" height="36" rx="2" />
+              <!-- T&P valve + discharge -->
+              <path pathLength="1" d="M310 132H330V124H346V140H330M338 140V560" stroke-width="1.8" />
+              <!-- drain valve -->
+              <path pathLength="1" d="M110 530H92V520H80V540H92" />
+              <!-- feet -->
+              <path pathLength="1" d="M140 560v14M280 560v14M100 574H320" />
+            </g>
+            <g class="wflow" fill="none" stroke-linecap="round" aria-hidden="true">
+              <path class="flow flow--cool" d="M160 30V498" />
+              <path class="flow flow--hot" d="M260 104V30" />
+            </g>
+            <g class="steam" aria-hidden="true">
+              <circle cx="258" cy="24" r="5" /><circle cx="264" cy="24" r="4" /><circle cx="254" cy="24" r="3.5" />
+            </g>
+            {tankPins.map((p, i) => (
+              <g class="wpin" data-wpin={i}>
+                <circle cx={p.a[0]} cy={p.a[1]} r="11" /><text x={p.a[0]} y={p.a[1] + 4} text-anchor="middle">{i + 1}</text>
+              </g>
+            ))}
+          </svg>
+          <ol class="wlegend">{tankPins.map((p, i) => <li data-wleg={i}><span class="mono">{i + 1}</span><strong>{p.txt[0]}</strong><span>{p.txt[1]}</span></li>)}</ol>
+        </figure>
+
+        <figure class="wfig">
+          <figcaption class="mono">B · {d.water.tankless}</figcaption>
+          <svg viewBox="0 0 360 640" class="wsvg" role="img" aria-label={`${d.water.tankless}: ${[L.hx, L.flow, L.iso].map((l) => l[0]).join(', ')}`}>
+            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" class="wsvg__draw">
+              <path pathLength="1" d="M150 130V60H210V130M140 60H220" stroke-width="1.8" />
+              <rect pathLength="1" x="60" y="130" width="240" height="340" rx="8" stroke-width="2" />
+              <path pathLength="1" class="wsvg__hx" d={hx} stroke-width="3" stroke="#7fb6cf" />
+              <path pathLength="1" d="M90 400H270M90 412H270" />
+              <!-- cold in / hot out -->
+              <path pathLength="1" d="M118 470V600" stroke-width="3.4" stroke="#7fb6cf" />
+              <path pathLength="1" d="M242 470V600" stroke-width="3.4" stroke="var(--brass-hi)" />
+              <!-- flow sensor -->
+              <rect pathLength="1" x="106" y="490" width="24" height="22" rx="3" />
+              <!-- isolation valves -->
+              <path pathLength="1" d="M106 560h24M230 560h24M118 560l-14-14M242 560l14-14" stroke-width="2.2" />
+              <path pathLength="1" d="M128 560h20v-10M232 560h-20v-10" opacity=".6" />
+            </g>
+            <g class="flames" aria-hidden="true">
+              {Array.from({ length: 9 }, (_, i) => <path d={`M${100 + i * 20} 398q-6-10 0-22q6 12 0 22z`} />)}
+            </g>
+            <g class="wflow" fill="none" stroke-linecap="round" aria-hidden="true">
+              <path class="flow flow--cool" d="M118 600V472" />
+              <path class="flow flow--hot" d="M242 472V600" />
+            </g>
+            {tlPins.map((p, i) => (
+              <g class="wpin" data-wpin={i + 5}>
+                <circle cx={p.a[0]} cy={p.a[1]} r="11" /><text x={p.a[0]} y={p.a[1] + 4} text-anchor="middle">{i + 6}</text>
+              </g>
+            ))}
+          </svg>
+          <ol class="wlegend" start="6">{tlPins.map((p, i) => <li data-wleg={i + 5}><span class="mono">{i + 6}</span><strong>{p.txt[0]}</strong><span>{p.txt[1]}</span></li>)}</ol>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .water .stage { background: radial-gradient(100% 90% at 70% 40%, #173a4a, var(--navy-deep) 72%); }
+  .water__warm { background: radial-gradient(70% 60% at 70% 30%, rgb(196 123 54 / .28), rgb(8 28 40 / 0) 70%); opacity: 0; }
+  .water__grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding-top: var(--header-h); }
+  .water__text { grid-column: 1 / span 4; display: grid; gap: 20px; }
+  .water__text .h2 { font-size: clamp(2rem, 1rem + 3vw, 4.2rem); }
+  .water__p { color: var(--salt-dim); max-width: 36ch; }
+  .water__svc { display: grid; gap: 10px; }
+  .water__svc .mono { color: var(--fog); }
+  .water__svc ul { display: grid; gap: 6px; font-size: .9rem; color: var(--salt-dim); }
+  .water__svc li { padding-left: 16px; position: relative; }
+  .water__svc li::before { content: ''; position: absolute; left: 0; top: .7em; width: 8px; height: 1px; background: var(--brass); }
+  .water__figs { grid-column: 6 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 3vw, 48px); align-items: start; }
+  .wfig { margin: 0; display: grid; gap: 10px; color: var(--salt); }
+  .wfig figcaption { color: var(--brass-hi); }
+  .wsvg { width: 100%; height: auto; max-height: 56svh; overflow: visible; }
+  .wsvg__draw [pathLength] { stroke-dasharray: 1; }
+  .wsvg__heat { transform-box: fill-box; transform-origin: 50% 100%; }
+  .flow { stroke-width: 3.4; stroke-dasharray: 2 12; animation: flow 1.2s linear infinite; opacity: 0; }
+  .flow--cool { stroke: #c5ecff; }
+  .flow--hot { stroke: #ffd49a; }
+  @keyframes flow { to { stroke-dashoffset: -28; } }
+  .steam circle { fill: rgb(242 239 232 / .5); opacity: 0; animation: steam 2.6s var(--ease-out) infinite; }
+  .steam circle:nth-child(2) { animation-delay: .8s; }
+  .steam circle:nth-child(3) { animation-delay: 1.6s; }
+  @keyframes steam { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 20% { opacity: .7; } 100% { transform: translate(8px, -40px) scale(2.4); opacity: 0; } }
+  :global(.water:not(.is-hot)) .steam circle { animation-play-state: paused; }
+  .flames path { fill: #e8a24a; opacity: .0; transform-box: fill-box; transform-origin: 50% 100%; }
+  .wpin { opacity: 0; }
+  .wpin circle { fill: var(--navy-deep); stroke: var(--brass-hi); stroke-width: 1.2; }
+  .wpin text { font-family: var(--f-mono); font-size: 11px; fill: var(--brass-hi); }
+  .wlegend { list-style: none; display: grid; gap: 6px; font-size: .8rem; color: var(--salt-dim); }
+  .wlegend li { display: grid; grid-template-columns: 18px 1fr; column-gap: 6px; color: var(--fog); }
+  .wlegend li strong { color: var(--fog); font-weight: 500; transition: color .4s; }
+  .wlegend li.is-on strong { color: var(--salt); font-weight: 600; }
+  .wlegend li > span:last-child { display: none; }
+  .wlegend li.is-cur > span:last-child { display: block; }
+  .wlegend .mono { color: var(--brass-hi); grid-row: span 2; }
+  .wlegend strong { color: var(--salt); font-weight: 600; }
+  @media (max-width: 1100px) {
+    .water__grid { align-items: start; align-content: start; padding-top: calc(var(--header-h) + 8px); row-gap: 10px; }
+    .water__text { grid-column: 1 / -1; gap: 10px; }
+    .water__text .h2 { font-size: clamp(1.8rem, 1.2rem + 3vw, 3rem); }
+    .water__p, .water__svc { display: none; }
+    .water__figs { grid-column: 1 / -1; gap: 12px; }
+    .wsvg { max-height: 40svh; }
+  }
+</style>

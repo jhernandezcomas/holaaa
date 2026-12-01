@@ -1,0 +1,112 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { t, paths, altPath, type Lang } from '../../i18n';
+import { business, telHref } from '../../config/business';
+
+interface Props { lang: Lang; home?: boolean }
+const { lang, home = false } = Astro.props;
+const d = t(lang);
+const base = home ? '' : paths.home(lang);
+const links: [string, string][] = [
+  [d.nav.services, `${base}#house`],
+  [d.nav.commercial, `${base}#commercial`],
+  [d.nav.plans, `${base}#plans`],
+  [d.nav.area, `${base}#coverage`],
+  [d.nav.contact, `${base}#contact`],
+];
+const path = Astro.url.pathname;
+---
+<header class="hdr" data-header>
+  <div class="hdr__in">
+    <Logo href={paths.home(lang)} />
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul>
+        {links.map(([label, href]) => <li><a href={href} class="hdr__link">{label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__tools">
+      {home && (
+        <button class="hdr__sound" type="button" data-sound aria-pressed="false">
+          <span class="hdr__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="mono hdr__soundtxt" data-on={d.sound.label} data-off={d.sound.label}>{d.sound.label}</span>
+        </button>
+      )}
+      <div class="hdr__lang mono" role="group" aria-label={d.nav.language}>
+        <a href={altPath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+        <span aria-hidden="true">/</span>
+        <a href={altPath(path, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+      </div>
+      <a class="btn btn--ghost hdr__call" href={telHref()} data-magnetic data-call>
+        <span class="hdr__dot" aria-hidden="true"></span>
+        <span class="btn__label">{d.nav.call}</span>
+        <span class="sr-only">{business.phone}</span>
+      </a>
+      <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>
+        <Icon name="menu" size={26} />
+        <span class="sr-only">{d.nav.menu}</span>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mobile-nav" hidden data-mnav>
+    <ul>
+      {links.map(([label, href], i) => (
+        <li><a href={href} data-mnav-link><span class="mono">0{i + 1}</span>{label}</a></li>
+      ))}
+    </ul>
+    <a class="btn btn--signal" href={telHref()}><Icon name="call" size={18} /> {d.nav.call}</a>
+  </div>
+</header>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto; z-index: 60; pointer-events: none; }
+  .hdr__in {
+    pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    height: var(--header-h); padding-inline: var(--pad);
+    background: linear-gradient(to bottom, rgb(8 28 40 / .72), rgb(8 28 40 / 0));
+    transition: transform .7s var(--ease-tide), background-color .5s;
+  }
+  :global(.hdr.is-hidden) .hdr__in { transform: translateY(-110%); }
+  .hdr__nav ul { display: flex; gap: clamp(16px, 2.2vw, 36px); }
+  .hdr__link {
+    font-family: var(--f-mono); font-size: var(--t-mono); letter-spacing: .14em; text-transform: uppercase;
+    text-decoration: none; color: var(--salt-dim); position: relative; padding-block: 8px;
+  }
+  .hdr__link::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 2px; height: 1px; background: var(--brass-hi); transition: right .5s var(--ease-out); }
+  .hdr__link:hover { color: var(--salt); }
+  .hdr__link:hover::after { right: 0; }
+  .hdr__tools { display: flex; align-items: center; gap: 18px; }
+  .hdr__lang { display: flex; gap: 6px; color: var(--fog-dim); }
+  .hdr__lang a { text-decoration: none; color: var(--fog); padding: 6px 2px; }
+  .hdr__lang a[aria-current] { color: var(--salt); text-decoration: underline; text-decoration-color: var(--brass); }
+  .hdr__call { padding: .7em 1.1em; }
+  .hdr__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 0 rgb(224 89 42 / .6); animation: ping 2.4s var(--ease-out) infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(224 89 42 / .55); } 70%, 100% { box-shadow: 0 0 0 9px rgb(224 89 42 / 0); } }
+  .hdr__sound { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 8px 4px; color: var(--fog); cursor: pointer; }
+  .hdr__bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+  .hdr__bars i { width: 2px; height: 3px; background: currentColor; transition: height .4s var(--ease-out); }
+  :global(.hdr__sound[aria-pressed='true']) { color: var(--brass-hi); }
+  :global(.hdr__sound[aria-pressed='true'] .hdr__bars i) { animation: bar 1.1s var(--ease-tide) infinite alternate; }
+  :global(.hdr__sound[aria-pressed='true'] .hdr__bars i:nth-child(2)) { animation-delay: -.3s; }
+  :global(.hdr__sound[aria-pressed='true'] .hdr__bars i:nth-child(3)) { animation-delay: -.7s; }
+  :global(.hdr__sound[aria-pressed='true'] .hdr__bars i:nth-child(4)) { animation-delay: -.5s; }
+  @keyframes bar { from { height: 3px; } to { height: 14px; } }
+  .hdr__menu { display: none; background: none; border: 0; color: var(--salt); padding: 6px; cursor: pointer; }
+
+  .mnav {
+    pointer-events: auto; position: fixed; inset: 0; z-index: -1; background: var(--navy-deep);
+    padding: calc(var(--header-h) + 32px) var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .mnav ul { display: grid; gap: 4px; }
+  .mnav a[data-mnav-link] { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; text-decoration: none; font-family: var(--f-display); font-size: clamp(2.2rem, 9vw, 3.4rem); border-bottom: 1px solid var(--line); }
+  .mnav .mono { color: var(--brass-hi); }
+  .mnav .btn { align-self: flex-start; }
+
+  @media (max-width: 1080px) {
+    .hdr__nav, .hdr__soundtxt { display: none; }
+  }
+  @media (max-width: 720px) {
+    .hdr__call, .hdr__sound { display: none; }
+    .hdr__menu { display: inline-flex; }
+  }
+</style>

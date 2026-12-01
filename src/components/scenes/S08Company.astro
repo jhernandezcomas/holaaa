@@ -1,0 +1,92 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { business, isPending } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const c = d.company;
+const stepIcons = ['call', 'diagnose', 'fix', 'follow'] as const;
+---
+<section class="scene co" id="company" data-scene="7" data-temp="72" aria-labelledby="co-h">
+  <div class="co__about wrap grid">
+    <figure class="co__img" data-reveal-img>
+      <Picture name="crew-vans" alt={c.alt} sizes="(max-width: 900px) 100vw, 55vw" />
+      <figcaption class="mono">Fig. 08 — {lang === 'es' ? 'Patio de servicio, 6:40 a. m.' : 'Service yard, 6:40 a.m.'}</figcaption>
+    </figure>
+    <div class="co__text">
+      <p class="kicker">{c.kicker}</p>
+      <h2 id="co-h" class="h2" data-split-lines>{c.h2}</h2>
+      <p class="co__p" data-reveal>{c.p}</p>
+      <div class="co__std" data-reveal>
+        <h3 class="mono">{c.standardsTitle}</h3>
+        <ul>{c.standards.map((s, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span>{s}</li>)}</ul>
+        <p class="co__certs"><span class="mono">{c.certs}</span> <span class={isPending(business.credentials.others) ? 'pending' : ''}>{business.credentials.others}</span></p>
+        <p class="co__certs"><span class="mono">{c.license}</span> <span class={isPending(business.credentials.scLicense) ? 'pending' : ''}>{business.credentials.scLicense}</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="proc" data-hscroll aria-labelledby="proc-h">
+    <div class="proc__pin">
+      <h3 id="proc-h" class="proc__title wrap"><span class="kicker">{c.processTitle}</span></h3>
+      <div class="proc__rail" aria-hidden="true"><div class="proc__fill" data-rail></div></div>
+      <ol class="proc__track" data-track>
+        {c.steps.map(([h, p], i) => (
+          <li class="proc__step">
+            <span class="proc__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <Icon name={stepIcons[i]} size={56} class="proc__icon" />
+            <h4>{h}</h4>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .co { background: var(--navy); padding-top: clamp(80px, 12vw, 180px); }
+  .co__about { row-gap: 40px; align-items: start; }
+  .co__img { grid-column: 1 / span 7; margin: 0; display: grid; gap: 10px; }
+  .co__img :global(img) { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .co__img figcaption { color: var(--fog); }
+  .co__text { grid-column: 9 / span 4; display: grid; gap: 22px; padding-top: 8vw; }
+  .co__text .h2 { font-size: clamp(2.2rem, 1rem + 3.6vw, 4.8rem); }
+  .co__p { color: var(--salt-dim); }
+  .co__std { display: grid; gap: 12px; }
+  .co__std h3 { color: var(--brass-hi); font-family: var(--f-mono); font-size: var(--t-mono); }
+  .co__std ul { display: grid; border-top: 1px solid var(--line); }
+  .co__std li { display: grid; grid-template-columns: 34px 1fr; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .co__std li .mono { color: var(--fog); padding-top: 3px; }
+  .co__certs { font-size: .88rem; color: var(--salt-dim); }
+  .co__certs .mono { color: var(--fog); margin-right: 6px; }
+
+  .proc { margin-top: clamp(80px, 10vw, 160px); }
+  .proc__pin { height: 100vh; height: 100svh; display: grid; grid-template-rows: auto auto 1fr; align-content: center; overflow: clip; padding-top: var(--header-h); }
+  .proc__title { margin-bottom: 28px; font: inherit; }
+  .proc__rail { margin-inline: var(--pad); height: 1px; background: var(--line-strong); position: relative; }
+  .proc__fill { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--brass-hi); transform-origin: left; transform: scaleX(0); }
+  .proc__track { display: flex; gap: 0; padding-left: var(--pad); width: max-content; align-self: center; }
+  .proc__step {
+    width: min(72vw, 620px); padding: 48px clamp(24px, 5vw, 80px) 0 0; display: grid; grid-template-columns: auto 1fr; column-gap: 24px; row-gap: 14px; align-content: start; position: relative;
+  }
+  .proc__step::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--navy); border: 1px solid var(--brass-hi); }
+  .proc__num { grid-row: span 3; font-family: var(--f-display); font-size: clamp(5rem, 3rem + 8vw, 11rem); line-height: .8; font-weight: 200; color: transparent; -webkit-text-stroke: 1px rgb(242 239 232 / .4); }
+  .proc__icon { color: var(--brass-hi); }
+  .proc__step h4 { font-size: clamp(2rem, 1.4rem + 2vw, 3.4rem); font-weight: 320; }
+  .proc__step p { color: var(--salt-dim); max-width: 34ch; }
+  @media (max-width: 900px) {
+    .co__img, .co__text { grid-column: 1 / -1; }
+    .co__text { padding-top: 0; }
+    .proc__pin { height: auto; padding-top: 0; }
+    .proc__rail { display: none; }
+    .proc__track { flex-direction: column; width: auto; padding-inline: var(--pad); gap: 8px; }
+    .proc__step { width: auto; padding: 28px 0; border-top: 1px solid var(--line); grid-template-columns: 1fr auto; }
+    .proc__step::before { display: none; }
+    .proc__num { grid-row: auto; grid-column: 2; grid-row: 1; font-size: 4.4rem; }
+    .proc__icon { grid-row: 1; }
+    .proc__step h4, .proc__step p { grid-column: 1 / -1; }
+  }
+</style>
