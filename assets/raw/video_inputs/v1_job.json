@@ -1,0 +1,35 @@
+[
+  {
+    "created_at": "2026-11-30T23:56:09.421952Z",
+    "display_name": "Minimax Hailuo",
+    "id": "7fe475ce-6cab-4d0c-9c65-8024a3c88c9e",
+    "job_type": "minimax_hailuo",
+    "min_result_url": null,
+    "params": {
+      "application": null,
+      "draw_input_image": null,
+      "duration": 6,
+      "enhance_prompt": false,
+      "height": 1024,
+      "input_image": {
+        "id": "e2afea15-5901-4fea-9186-fab7605d0f70",
+        "type": "media_input",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/e2afea15-5901-4fea-9186-fab7605d0f70.jpg"
+      },
+      "input_image_end": {
+        "id": "9bd82bb7-e3bc-482d-972a-4be5c32dd031",
+        "type": "media_input",
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/9bd82bb7-e3bc-482d-972a-4be5c32dd031.jpg"
+      },
+      "is_draw": false,
+      "model": "minimax",
+      "motion": null,
+      "motion_id": null,
+      "prompt": "Slow continuous camera dolly forward, gliding low over still harbor water at dawn; the low blue fog lifts and stretches into soft ribbons of cool air that drift inland over a tidal marsh, and the camera follows them toward a distant row of coastal houses among live oaks. Smooth, calm, one continuous shot, no cuts, no people, no text. Cinematic 35mm film, Kodak Vision3 500T, fine grain, teal-navy shadows, warm brass highlights, soft coastal haze.",
+      "resolution": "768",
+      "width": 1024
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261130_235609_7fe475ce-6cab-4d0c-9c65-8024a3c88c9e.mp4",
+    "status": "completed"
+  }
+]
