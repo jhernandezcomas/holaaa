@@ -7,7 +7,8 @@ export function initZip() {
     const out = form.querySelector<HTMLElement>('[data-zip-out]')!;
     const t = JSON.parse(form.querySelector('[data-zip-i18n]')!.textContent || '{}');
     let data: Record<string, [number, string, string]> | null = null;
-    const load = async () => (data ??= await fetch('/data/zips.json').then((r) => r.json()));
+    const root = import.meta.url.replace(/_astro\/[^/]*$/, '');
+    const load = async () => (data ??= await fetch(`${root}data/zips.json`).then((r) => r.json()));
     input.addEventListener('focus', () => { load(); }, { once: true });
     input.addEventListener('input', () => { input.value = input.value.replace(/\D/g, '').slice(0, 5); });
     form.addEventListener('submit', async (e) => {

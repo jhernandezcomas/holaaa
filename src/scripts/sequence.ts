@@ -11,7 +11,9 @@ export class Sequence {
   private base: string;
   constructor(private canvas: HTMLCanvasElement, name: string, private count: number) {
     const mobile = matchMedia('(max-width: 720px) and (orientation: portrait)').matches;
-    this.base = `/seq/${name}/${mobile ? 'mobile' : 'desktop'}/`;
+    // Resolve from this module's URL (…/_astro/x.js → site root) so the site works under any base path.
+    const root = import.meta.url.replace(/_astro\/[^/]*$/, '');
+    this.base = `${root}seq/${name}/${mobile ? 'mobile' : 'desktop'}/`;
     this.imgs = new Array(count).fill(null);
     this.ctx = canvas.getContext('2d', { alpha: false })!;
     this.resize();

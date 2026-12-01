@@ -406,7 +406,7 @@ function anchors() {
     await scenesBuilt;
     if (lenis) lenis.scrollTo(target, { duration: 1.8, easing: (t) => 1 - Math.pow(1 - t, 4) });
     else target.scrollIntoView();
-    history.replaceState(null, '', `#${id}`);
+    try { history.replaceState(null, '', `#${id}`); } catch { /* sandboxed frames may refuse */ }
     const focusable = target.querySelector<HTMLElement>('h1, h2, [tabindex]');
     if (focusable) { focusable.setAttribute('tabindex', '-1'); focusable.focus({ preventScroll: true }); }
   });
