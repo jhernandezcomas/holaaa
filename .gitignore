@@ -5,3 +5,7 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Raw Higgsfield clips (re-downloadable by job id, see assets/raw/v3/videos/prompts.md); web encodes live in public/video
+assets/raw/v3/videos/*.mp4
+assets/raw/v3/v_crew_test.mp4

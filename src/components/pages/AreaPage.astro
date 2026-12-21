@@ -15,7 +15,7 @@ const title = fill(d.page.areaTitle, { city: city.name });
 const crumbs: [string, string][] = [[d.nav.home, paths.home(lang)], [d.nav.area, paths.home(lang) + '#coverage'], [city.name, paths.area(lang, city.slug)]];
 const nearby = coveredCities.filter((c) => c.slug !== city.slug).sort((a, b) => miles(a, city) - miles(b, city)).slice(0, 4);
 const coastal = ['myrtle-beach', 'georgetown', 'mount-pleasant', 'hilton-head-island', 'beaufort', 'bluffton'].includes(city.slug);
-const image = coastal ? 'v2-harbor' : 'v2-house';
+const image = coastal ? 'bh-harbor' : 'bh-house';
 const cv = d.coverage;
 const f = (n: number) => n.toFixed(1);
 ---

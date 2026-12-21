@@ -13,8 +13,8 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 <Base lang={lang} home preload={[
-  { href: '/img/v2-harbor-960.avif', type: 'image/avif', media: '(min-width: 721px), (orientation: landscape)', imagesrcset: '/img/v2-harbor-960.avif 960w, /img/v2-harbor-1920.avif 1920w' },
-  { href: '/img/v2-harbor-m-800.avif', type: 'image/avif', media: '(max-width: 720px) and (orientation: portrait)' },
+  { href: '/img/bh-harbor-960.avif', type: 'image/avif', media: '(min-width: 721px), (orientation: landscape)', imagesrcset: '/img/bh-harbor-960.avif 960w, /img/bh-harbor-1920.avif 1920w' },
+  { href: '/img/bh-harbor-m-800.avif', type: 'image/avif', media: '(max-width: 720px) and (orientation: portrait)' },
 ]}>
   <Hero lang={lang} />
   <Services lang={lang} />

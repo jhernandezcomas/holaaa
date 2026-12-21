@@ -21,7 +21,7 @@ export function businessSchema(lang: Lang) {
     '@id': abs('/#business'),
     name: business.name,
     url: abs(paths.home(lang)),
-    image: abs('/img/v2-harbor-1920.webp'),
+    image: abs('/img/bh-harbor-1920.webp'),
     logo: abs('/brand/logo-640.png'),
     slogan: business.tagline[lang],
     description:

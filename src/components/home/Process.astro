@@ -10,7 +10,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const P = d.process;
-const media = ['v2-p1-call', 'v2-van', 'v2-p3-diagnose', 'v2-p4-clean', 'v2-p5-test'];
+const media = ['bh-p1-call', 'bh-van', 'bh-p3-diagnose', 'bh-p4-clean', 'bh-p5-test'];
 const icons = ['call', 'pin', 'diagnose', 'fix', 'follow'] as const;
 ---
 <section class="proc" id="process" aria-labelledby="proc-h">

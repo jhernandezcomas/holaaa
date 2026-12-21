@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const d = t(lang);
 const S = d.services;
 const P = business.prices;
-const thumbs: Record<string, string> = { tuneUp: 'v2-p4-clean', waterHeaterFlush: 'v2-water-heater', diagnostic: 'v2-comfort' };
+const thumbs: Record<string, string> = { tuneUp: 'bh-p4-clean', waterHeaterFlush: 'bh-water-heater', diagnostic: 'bh-comfort' };
 const residential = services.filter((s) => s.group !== 'commercial');
 ---
 <section class="svc section" id="services" aria-labelledby="svc-h">
@@ -22,7 +22,7 @@ const residential = services.filter((s) => s.group !== 'commercial');
 
     <div class="svc__grid">
       <article class="svc__feat card" data-svc-feat>
-        <div class="svc__featimg" data-clip><Picture name="v2-crew" alt={S.featured.img} sizes="(max-width: 900px) 100vw, 55vw" /></div>
+        <div class="svc__featimg" data-clip><Picture name="bh-crew" alt={S.featured.img} sizes="(max-width: 900px) 100vw, 55vw" /></div>
         <div class="svc__featbody">
           <h3>{S.featured.title}</h3>
           <p>{S.featured.text}</p>
