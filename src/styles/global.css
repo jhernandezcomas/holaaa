@@ -16,7 +16,7 @@
   --muted: #5b6e84;         /* small text on light (5.2:1) */
   --line: rgb(11 37 69 / 0.12);
   --line-strong: rgb(11 37 69 / 0.24);
-  --signal: #e0442a;        /* emergencies */
+  --signal: #c4361d;        /* emergencies (AA with white text) */
   --ok: #1f8a4c;
 
   --f-display: 'Fraunces Variable', Georgia, serif;
@@ -34,8 +34,8 @@
   --gutter: clamp(14px, 1.8vw, 28px);
   --maxw: 1320px;
   --header-h: 72px;
-  --radius: 18px;
-  --shadow: 0 18px 50px -18px rgb(11 37 69 / 0.35);
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(11 37 69 / .06), 0 8px 24px -12px rgb(11 37 69 / .18);
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-tide: cubic-bezier(0.62, 0.02, 0.18, 1);
@@ -76,7 +76,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Type helpers */
 .eyebrow { display: inline-flex; align-items: center; gap: .55em; font-weight: 600; font-size: .9rem; color: var(--blue); }
-.eyebrow::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--sun), var(--gold)); }
+.eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--sun); }
 .h2 { font-size: var(--t-h2); }
 .lead { font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); max-width: 44ch; }
 .muted { color: var(--muted); }
@@ -94,17 +94,16 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .btn {
   --bg: var(--blue); --fg: #fff;
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
-  min-height: 52px; padding: .85em 1.5em; border: 0; border-radius: 999px; cursor: pointer;
+  min-height: 50px; padding: .8em 1.4em; border: 0; border-radius: 10px; cursor: pointer;
   background: var(--bg); color: var(--fg); text-decoration: none; font-weight: 650; font-size: 1rem; letter-spacing: .01em;
-  box-shadow: 0 10px 24px -12px rgb(31 111 184 / .7);
-  transition: background-color .35s var(--ease-out), transform .45s var(--ease-out), box-shadow .35s;
+  transition: background-color .25s var(--ease-out), transform .35s var(--ease-out);
 }
-.btn:hover { --bg: var(--blue-deep); transform: translateY(-2px); }
+.btn:hover { --bg: var(--blue-deep); }
 .btn:active { transform: translateY(0) scale(.98); }
-.btn--sun { --bg: linear-gradient(135deg, var(--sun), var(--gold)); --fg: var(--navy); background: linear-gradient(135deg, var(--sun), var(--gold)); box-shadow: 0 12px 28px -12px rgb(247 148 29 / .8); }
-.btn--sun:hover { filter: saturate(1.15) brightness(1.03); }
-.btn--signal { --bg: var(--signal); box-shadow: 0 12px 28px -12px rgb(224 68 42 / .8); }
-.btn--signal:hover { --bg: #c7351e; }
+.btn--sun { --bg: var(--sun); --fg: var(--navy); }
+.btn--sun:hover { --bg: #e8850f; }
+.btn--signal { --bg: var(--signal); }
+.btn--signal:hover { --bg: #a92d17; }
 .btn--ghost { --bg: rgb(255 255 255 / .9); --fg: var(--navy); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 .btn--ghost:hover { --bg: #fff; }
 .btn .arrow { width: 16px; height: 16px; transition: transform .45s var(--ease-out); }
@@ -136,3 +135,18 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .15s !important; }
 }
+
+/* Inner-page building blocks */
+.page-sec { padding-block: clamp(48px, 7vw, 96px); }
+.page-sec + .page-sec { padding-top: 0; }
+.prose p + p { margin-top: 1em; }
+.prose p { color: var(--ink-2); font-size: 1.05rem; max-width: 64ch; }
+.list-check { display: grid; gap: 10px; }
+.list-check li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; color: var(--ink-2); }
+.list-check svg { color: var(--ok); margin-top: 4px; }
+details.qa { background: #fff; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 10px; padding: 0 18px; }
+details.qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; padding: 16px 0; font-weight: 650; color: var(--navy); font-size: 1.05rem; }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary::after { content: '+'; color: var(--sun); font-weight: 800; font-size: 1.3rem; line-height: 1; transition: transform .3s; }
+details.qa[open] summary::after { transform: rotate(45deg); }
+details.qa p { padding: 0 0 16px; color: var(--ink-2); max-width: 70ch; }

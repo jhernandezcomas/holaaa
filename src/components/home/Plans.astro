@@ -1,13 +1,10 @@
 ---
+import PlanCards from '../blocks/PlanCards.astro';
 import Icon from '../ui/Icon.astro';
-import { t, fill, type Lang } from '../../i18n';
-import { business } from '../../config/business';
+import { t, tp, paths, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const d = t(lang);
-const P = d.plans;
-const n = business.memberEmergencyDiscount;
-const icons = { basic: 'ac', plus: 'waterheater' } as const;
+const P = t(lang).plans;
 ---
 <section class="plans section" id="plans" aria-labelledby="plans-h">
   <div class="wrap plans__in">
@@ -15,27 +12,9 @@ const icons = { basic: 'ac', plus: 'waterheater' } as const;
       <p class="eyebrow" data-reveal>{P.eyebrow}</p>
       <h2 id="plans-h" class="h2" data-split-lines>{P.h2}</h2>
       <p class="lead" data-reveal>{P.p}</p>
+      <a class="btn btn--ghost" href={paths.plans(lang)} data-reveal>{tp(lang).home.plansMore}<Icon name="arrow" class="arrow" size={16} /></a>
     </header>
-    <ul class="plans__cards">
-      {P.cards.map((c) => {
-        const price = business.plans[c.key as keyof typeof business.plans].monthly;
-        const [dollars, cents] = price.toFixed(2).split('.');
-        const plus = c.key === 'plus';
-        return (
-          <li class={`plan card ${plus ? 'plan--plus' : ''}`} data-plan>
-            {plus && <span class="plan__badge">{P.popular}</span>}
-            <div class="plan__top">
-              <Icon name={icons[c.key as keyof typeof icons]} size={40} class="plan__icon" />
-              <div><h3>{c.name}</h3><p class="plan__for">{c.for}</p></div>
-            </div>
-            <p class="plan__price"><small>{P.from}</small><span class="plan__cur">$</span><b data-count={price}>{dollars}</b><sup>.{cents}</sup><span class="plan__per">{P.perMonth}</span></p>
-            <p class="plan__disc"><Icon name="emergency" size={18} />{fill(P.discount, { n })}</p>
-            <ul class="plan__items">{c.items.map((it) => <li><Icon name="check" size={16} />{fill(it, { n })}</li>)}</ul>
-            <a class={`btn ${plus ? 'btn--sun' : ''}`} href="#book">{P.cta} {c.name}</a>
-          </li>
-        );
-      })}
-    </ul>
+    <PlanCards lang={lang} />
     <aside class="plans__reviews" data-reveal>
       <h3>{P.reviewsTitle}</h3>
       <p class="muted">{P.reviewsNote}</p>
@@ -43,37 +22,14 @@ const icons = { basic: 'ac', plus: 'waterheater' } as const;
     </aside>
   </div>
 </section>
-
 <style>
-  .plans { background: var(--sky-soft); }
+  .plans { background: #fff; }
   .plans__in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-  .plans__head { display: grid; gap: 14px; position: sticky; top: calc(var(--header-h) + 32px); }
-  .plans__cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); perspective: 1400px; }
-  .plan { position: relative; padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 14px; align-content: start; transform-origin: 50% 100%; }
-  .plan--plus { border: 2px solid var(--sun); }
-  .plan__badge { position: absolute; top: -13px; right: 20px; padding: 5px 12px; border-radius: 999px; background: linear-gradient(135deg, var(--sun), var(--gold)); color: var(--navy); font-weight: 700; font-size: .8rem; }
-  .plan__top { display: flex; gap: 12px; align-items: center; }
-  :global(.plan__icon) { color: var(--blue); flex: none; }
-  .plan h3 { font-size: 1.5rem; }
-  .plan__for { font-size: .9rem; color: var(--muted); }
-  .plan__price { display: flex; align-items: flex-start; gap: 2px; color: var(--navy); line-height: 1; }
-  .plan__price small { align-self: center; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 8px; }
-  .plan__cur { font-size: 1.6rem; font-weight: 700; margin-top: 6px; }
-  .plan__price b { font-family: var(--f-display); font-size: 4.2rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .plan__price sup { font-size: 1.4rem; font-weight: 700; margin-top: 8px; }
-  .plan__per { align-self: flex-end; font-weight: 600; color: var(--muted); margin: 0 0 10px 4px; }
-  .plan__disc { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgb(224 68 42 / .08); color: #a92d17; font-weight: 700; font-size: .95rem; }
-  .plan__items { display: grid; gap: 8px; font-size: .94rem; color: var(--ink-2); }
-  .plan__items li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; }
-  .plan__items :global(svg) { color: var(--ok); margin-top: 4px; }
-  .plans__reviews { grid-column: 2; display: grid; gap: 10px; padding-top: 8px; }
+  .plans__head { display: grid; gap: 14px; justify-items: start; position: sticky; top: calc(var(--header-h) + 32px); }
+  .plans__reviews { grid-column: 2; display: grid; gap: 10px; }
   .plans__reviews h3 { font-size: 1.2rem; }
   .plans__slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .plans__slots p { padding: 12px; font-size: .82rem; }
-  @media (max-width: 1000px) {
-    .plans__in { grid-template-columns: 1fr; }
-    .plans__head { position: static; }
-    .plans__reviews { grid-column: 1; }
-  }
-  @media (max-width: 640px) { .plans__cards, .plans__slots { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) { .plans__in { grid-template-columns: 1fr; } .plans__head { position: static; } .plans__reviews { grid-column: 1; } }
+  @media (max-width: 640px) { .plans__slots { grid-template-columns: 1fr; } }
 </style>

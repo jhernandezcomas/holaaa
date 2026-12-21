@@ -1,15 +1,16 @@
 ---
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
-import { t, fill, type Lang } from '../../i18n';
-import { business, isPending, telHref, smsHref } from '../../config/business';
+import { t, tp, fill, paths, type Lang } from '../../i18n';
+import AutoVideo from '../blocks/AutoVideo.astro';
+import { business, isPending, telHref } from '../../config/business';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const E = d.emergency;
 ---
 <section class="emg" id="emergency" aria-labelledby="emg-h">
-  <div class="emg__bg" data-emg-bg><Picture name="bh-storm" alt={E.alt} mobile /></div>
+  <div class="emg__bg" data-emg-bg><Picture name="bh-storm" alt={E.alt} mobile /><AutoVideo src="/video/storm.mp4" poster="/img/bh-storm-1920.webp" /></div>
   <canvas class="emg__rain" data-rain aria-hidden="true"></canvas>
   <div class="emg__flash" data-flash aria-hidden="true"></div>
   <div class="emg__shade" aria-hidden="true"></div>
@@ -20,12 +21,12 @@ const E = d.emergency;
       <p class="emg__p" data-reveal>{E.p}</p>
       <div class="emg__ctas" data-reveal>
         <a class="btn btn--signal emg__call" href={telHref()} data-call><Icon name="call" size={22} />{E.button}</a>
-        <a class="emg__sms" href={smsHref()}>{E.text} →</a>
+        <a class="btn btn--ghost" href={paths.emergency(lang)}>{tp(lang).home.emergencyMore}</a>
       </div>
       {isPending(business.phone) && <p class="emg__num"><span class="pending">{business.phone}</span></p>}
     </div>
     <aside class="emg__side" data-reveal>
-      <a class="emg__member" href="#plans">
+      <a class="emg__member" href={paths.plans(lang)}>
         <span class="emg__pct"><b>{business.memberEmergencyDiscount}%</b><small>OFF</small></span>
         <span>{fill(E.member, { n: business.memberEmergencyDiscount })}<strong>{E.memberCta} →</strong></span>
       </a>
@@ -40,7 +41,7 @@ const E = d.emergency;
 <style>
   .emg { position: relative; isolation: isolate; overflow: clip; color: #fff; padding-block: clamp(80px, 12vw, 150px); }
   .emg__bg { position: absolute; inset: -8% 0; z-index: -3; }
-  .emg__bg :global(picture), .emg__bg :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .emg__bg :global(picture), .emg__bg :global(img), .emg__bg :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .emg__rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
   .emg__flash { position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 60% at 80% 10%, rgb(220 235 255 / .85), transparent 70%); opacity: 0; mix-blend-mode: screen; pointer-events: none; }
   .emg__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, rgb(8 20 40 / .9) 0%, rgb(8 20 40 / .65) 45%, rgb(8 20 40 / .2) 80%); }
@@ -56,7 +57,7 @@ const E = d.emergency;
   .emg__sms { color: #fff; font-weight: 600; }
   .emg__num .pending { color: #ffe0b8; background: rgb(247 148 29 / .25); }
   .emg__side { display: grid; gap: 14px; }
-  .emg__member { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 18px; border-radius: var(--radius); background: linear-gradient(135deg, var(--sun), var(--gold)); color: var(--navy); text-decoration: none; box-shadow: 0 20px 50px -20px rgb(247 148 29 / .9); }
+  .emg__member { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 18px; border-radius: var(--radius); background: var(--sun); color: var(--navy); text-decoration: none;  }
   .emg__pct { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--navy); color: #fff; line-height: 1; }
   .emg__pct b { font-family: var(--f-display); font-size: 1.9rem; }
   .emg__pct small { font-weight: 800; font-size: .7rem; letter-spacing: .1em; margin-top: -10px; }

@@ -1,0 +1,51 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, tp, fill, paths, type Lang } from '../../i18n';
+import { business } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const P = t(lang).plans; const N = tp(lang);
+const n = business.memberEmergencyDiscount;
+const icons = { basic: 'ac', plus: 'waterheater' } as const;
+---
+<ul class="pc">
+  {P.cards.map((c) => {
+    const price = business.plans[c.key as keyof typeof business.plans].monthly;
+    const [dollars, cents] = price.toFixed(2).split('.');
+    const plus = c.key === 'plus';
+    return (
+      <li class={`plan card ${plus ? 'plan--plus' : ''}`} data-plan>
+        {plus && <span class="plan__badge">{P.popular}</span>}
+        <div class="plan__top">
+          <Icon name={icons[c.key as keyof typeof icons]} size={38} class="plan__icon" />
+          <div><h3>{c.name}</h3><p class="plan__for">{c.for}</p></div>
+        </div>
+        <p class="plan__price"><small>{P.from}</small><span class="plan__cur">$</span><b data-count={price}>{dollars}</b><sup>.{cents}</sup><span class="plan__per">{P.perMonth}</span></p>
+        <p class="plan__disc"><Icon name="emergency" size={18} />{fill(P.discount, { n })}</p>
+        <ul class="plan__items">{c.items.map((it) => <li><Icon name="check" size={16} />{fill(it, { n })}</li>)}</ul>
+        <a class={`btn ${plus ? 'btn--sun' : ''}`} href={`${paths.contact(lang)}?plan=${c.key}`}>{N.plans.join} {c.name}</a>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .pc { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); perspective: 1400px; }
+  .plan { position: relative; padding: clamp(20px, 2.4vw, 28px); display: grid; gap: 14px; align-content: start; transform-origin: 50% 100%; }
+  .plan--plus { border: 2px solid var(--sun); }
+  .plan__badge { position: absolute; top: -12px; right: 18px; padding: 4px 10px; border-radius: 6px; background: var(--sun); color: var(--navy); font-weight: 700; font-size: .78rem; }
+  .plan__top { display: flex; gap: 12px; align-items: center; }
+  :global(.plan__icon) { color: var(--blue); flex: none; }
+  .plan h3 { font-size: 1.45rem; }
+  .plan__for { font-size: .9rem; color: var(--muted); }
+  .plan__price { display: flex; align-items: flex-start; gap: 2px; color: var(--navy); line-height: 1; }
+  .plan__price small { align-self: center; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 8px; }
+  .plan__cur { font-size: 1.5rem; font-weight: 700; margin-top: 6px; }
+  .plan__price b { font-family: var(--f-display); font-size: 3.8rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .plan__price sup { font-size: 1.3rem; font-weight: 700; margin-top: 8px; }
+  .plan__per { align-self: flex-end; font-weight: 600; color: var(--muted); margin: 0 0 10px 4px; }
+  .plan__disc { display: flex; gap: 8px; align-items: center; padding: 9px 12px; border-radius: 8px; background: rgb(224 68 42 / .08); color: #a92d17; font-weight: 700; font-size: .93rem; }
+  .plan__items { display: grid; gap: 8px; font-size: .94rem; color: var(--ink-2); }
+  .plan__items li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; }
+  .plan__items :global(svg) { color: var(--ok); margin-top: 4px; }
+  @media (max-width: 640px) { .pc { grid-template-columns: 1fr; } }
+</style>

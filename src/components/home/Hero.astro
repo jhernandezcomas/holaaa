@@ -2,6 +2,7 @@
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
 import LeadForm from './LeadForm.astro';
+import AutoVideo from '../blocks/AutoVideo.astro';
 import { t, fill, type Lang } from '../../i18n';
 import { business, usd } from '../../config/business';
 interface Props { lang: Lang }
@@ -13,6 +14,7 @@ const chipIcons = ['check', 'emergency', 'diagnose', 'follow'] as const;
 <section class="hero" id="top" data-temp aria-labelledby="hero-h">
   <div class="hero__bg" data-hero-bg>
     <Picture name="bh-harbor" alt={d.hero.alt} mobile eager />
+    <AutoVideo src="/video/hero.mp4" class="hero__video" desktopOnly />
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__in wrap">
@@ -36,7 +38,7 @@ const chipIcons = ['check', 'emergency', 'diagnose', 'follow'] as const;
 <style>
   .hero { position: relative; min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; overflow: clip; isolation: isolate; }
   .hero__bg { position: absolute; inset: 0; z-index: -2; }
-  .hero__bg :global(picture), .hero__bg :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+  .hero__bg :global(picture), .hero__bg :global(img), .hero__bg :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
   .hero__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgb(11 37 69 / .82) 0%, rgb(11 37 69 / .55) 38%, rgb(11 37 69 / .08) 62%, transparent 75%); }
   .hero__in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding-block: clamp(36px, 6vh, 72px) clamp(80px, 10vh, 120px); }
   .hero__copy { color: #fff; display: grid; gap: 18px; }
@@ -44,7 +46,7 @@ const chipIcons = ['check', 'emergency', 'diagnose', 'follow'] as const;
   .hero__h1 { font-size: var(--t-hero); color: #fff; font-weight: 700; letter-spacing: -0.03em; max-width: 10ch; text-shadow: 0 4px 30px rgb(11 37 69 / .35); }
   .hero__sub { font-size: var(--t-lead); max-width: 40ch; color: #eaf3fb; }
   .hero__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .hero__chips li { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px; background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .3); backdrop-filter: blur(6px); font-weight: 600; font-size: .9rem; }
+  .hero__chips li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; background: rgb(11 37 69 / .55); font-weight: 600; font-size: .9rem; }
   .hero__chips :global(svg) { color: var(--gold); }
   .hero__form { max-width: 460px; justify-self: end; width: 100%; }
   .hero__wave { position: absolute; left: 0; right: 0; bottom: -1px; height: clamp(36px, 6vw, 80px); z-index: 0; pointer-events: none; }

@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import CtaBand from '../blocks/CtaBand.astro';
+import { tp, fill, paths, type Lang } from '../../i18n';
+import { priceVars } from '../../config/business';
+import { breadcrumb } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const F = tp(lang).faq; const v = priceVars(lang);
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: F.groups.flatMap((g) => g.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: fill(a, v) } }))) };
+---
+<Base lang={lang} title={F.title} description={F.lead} schema={[faqLd, breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [F.title, paths.faq(lang)]])]}>
+  <PageHero lang={lang} title={F.title} h1={F.h1} lead={F.lead} image="bh-comfort" />
+  <section class="page-sec"><div class="wrap faq">
+    <nav class="toc" aria-label={F.title}><ul>{F.groups.map((g) => <li>{g.title}</li>)}</ul></nav>
+    <div>{F.groups.map((g) => (
+      <section class="grp"><h2>{g.title}</h2>{g.items.map(([q, a]) => <details class="qa"><summary>{q}</summary><p>{fill(a, v)}</p></details>)}</section>
+    ))}</div>
+  </div></section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .faq { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: start; }
+  .toc { position: sticky; top: calc(var(--header-h) + 24px); }
+  .toc ul { display: grid; gap: 8px; font-weight: 650; color: var(--navy); }
+  .grp + .grp { margin-top: 28px; }
+  .grp h2 { font-size: 1.5rem; margin-bottom: 12px; }
+  @media (max-width: 800px) { .faq { grid-template-columns: 1fr; } .toc { display: none; } }
+</style>

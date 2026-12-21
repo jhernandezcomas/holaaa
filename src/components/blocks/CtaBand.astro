@@ -1,0 +1,26 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, tp, paths, type Lang } from '../../i18n';
+import { telHref } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang); const C = tp(lang).ctaBand;
+---
+<section class="cta">
+  <div class="wrap cta__in">
+    <div><h2>{C.h2}</h2><p>{C.p}</p></div>
+    <div class="cta__btns">
+      <a class="btn btn--sun" href={paths.contact(lang)}>{C.book}<Icon name="arrow" class="arrow" size={16} /></a>
+      <a class="btn btn--ghost" href={paths.diagnose(lang)}>{C.diagnose}</a>
+      <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={18} />{d.nav.call}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cta { background: var(--blue); color: #fff; padding-block: clamp(40px, 5vw, 64px); }
+  .cta__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .cta h2 { color: #fff; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); }
+  .cta { background: var(--blue-deep); }
+  .cta p { color: #fff; margin-top: 6px; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

@@ -12,7 +12,7 @@ interface Props { lang: Lang; city: CityWithDistance }
 const { lang, city } = Astro.props;
 const d = t(lang);
 const title = fill(d.page.areaTitle, { city: city.name });
-const crumbs: [string, string][] = [[d.nav.home, paths.home(lang)], [d.nav.area, paths.home(lang) + '#coverage'], [city.name, paths.area(lang, city.slug)]];
+const crumbs: [string, string][] = [[d.nav.home, paths.home(lang)], [d.nav.area, paths.areaIndex(lang)], [city.name, paths.area(lang, city.slug)]];
 const nearby = coveredCities.filter((c) => c.slug !== city.slug).sort((a, b) => miles(a, city) - miles(b, city)).slice(0, 4);
 const coastal = ['myrtle-beach', 'georgetown', 'mount-pleasant', 'hilton-head-island', 'beaufort', 'bluffton'].includes(city.slug);
 const image = coastal ? 'bh-harbor' : 'bh-house';
@@ -32,7 +32,7 @@ const f = (n: number) => n.toFixed(1);
         <h1 class="ap__h1">{title}</h1>
         <p class="ap__lead">{fill(d.page.areaLead, { mi: city.miles })}</p>
         <div class="ap__ctas">
-          <a class="btn btn--sun" href={`${paths.home(lang)}#book`}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
+          <a class="btn btn--sun" href={paths.contact(lang)}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
           <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
         </div>
       </div>

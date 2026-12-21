@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import CtaBand from '../blocks/CtaBand.astro';
+import AutoVideo from '../blocks/AutoVideo.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { tp, paths, type Lang } from '../../i18n';
+import { business, isPending } from '../../config/business';
+import { breadcrumb } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const A = tp(lang).about; const Pr = tp(lang).process;
+const P = (v: string) => (isPending(v) ? 'pending' : '');
+---
+<Base lang={lang} title={A.title} description={A.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [A.title, paths.about(lang)]])]}>
+  <PageHero lang={lang} title={A.title} h1={A.h1} lead={A.lead} image="bh-team" alt={A.teamAlt} />
+  <section class="page-sec"><div class="wrap two">
+    <div class="prose"><h2 class="h2 sh">{A.whoTitle}</h2>{A.who.map((p) => <p>{p}</p>)}</div>
+    <div class="media"><Picture name="bh-crew" alt="" sizes="(max-width: 900px) 100vw, 45vw" /><AutoVideo src="/video/crew.mp4" poster="/img/bh-crew-960.webp" /></div>
+  </div></section>
+  <section class="page-sec"><div class="wrap">
+    <h2 class="h2 sh">{A.factsTitle}</h2>
+    <ul class="facts">{A.facts.map(([n, l]) => <li class="card"><b>{n}</b><span>{l}</span></li>)}</ul>
+  </div></section>
+  <section class="page-sec"><div class="wrap two">
+    <div class="card box"><h2 class="h2 sh">{A.standardsTitle}</h2><ul class="list-check">{Pr.standards.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
+      <a class="textlink" href={paths.process(lang)}>{tp(lang).home.processMore} →</a></div>
+    <div class="card box"><h2 class="h2 sh">{A.credsTitle}</h2>
+      <ul class="creds">
+        <li><Icon name="check" size={18} />{A.epa}</li>
+        <li><span>{A.others}:</span> <span class={P(business.credentials.others)}>{business.credentials.others}</span></li>
+        <li><span>{A.license}:</span> <span class={P(business.credentials.scLicense)}>{business.credentials.scLicense}</span></li>
+        <li><span>{A.insured}:</span> <span class={P(business.credentials.insured)}>{business.credentials.insured}</span></li>
+      </ul>
+    </div>
+  </div></section>
+  <section class="page-sec"><div class="wrap band">
+    <Picture name="bh-street" alt={A.streetAlt} sizes="100vw" />
+    <div class="band__txt"><a class="btn btn--sun" href={paths.vision(lang)}>{A.visionCta}<Icon name="arrow" class="arrow" size={16} /></a></div>
+  </div></section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .sh { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.2rem); margin-bottom: 14px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: center; }
+  .media { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; }
+  .media :global(img), .media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .facts li { padding: 20px; display: grid; gap: 4px; }
+  .facts b { font-family: var(--f-display); font-size: clamp(1.7rem, 1.1rem + 1.6vw, 2.4rem); color: var(--blue); white-space: nowrap; }
+  .facts span { color: var(--ink-2); }
+  .box { padding: clamp(20px, 3vw, 32px); display: grid; gap: 14px; align-content: start; align-self: stretch; }
+  .creds { display: grid; gap: 10px; color: var(--ink-2); }
+  .creds li { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .creds :global(svg) { color: var(--ok); }
+  .band { position: relative; border-radius: var(--radius); overflow: hidden; }
+  .band :global(img) { width: 100%; aspect-ratio: 21 / 8; object-fit: cover; }
+  .band__txt { position: absolute; left: 24px; bottom: 24px; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } .band :global(img) { aspect-ratio: 4 / 3; } }
+</style>

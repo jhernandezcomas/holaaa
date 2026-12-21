@@ -1,35 +1,56 @@
 ---
 import Icon from './Icon.astro';
-import { t, paths, altPath, type Lang } from '../../i18n';
+import { t, tp, paths, altPath, type Lang } from '../../i18n';
 import { business, telHref } from '../../config/business';
+import { services } from '../../data/services';
 
 interface Props { lang: Lang; home?: boolean }
-const { lang, home = false } = Astro.props;
+const { lang } = Astro.props;
 const d = t(lang);
-const base = home ? '' : paths.home(lang);
-const links: [string, string][] = [
-  [d.nav.services, `${base}#services`],
-  [d.nav.process, `${base}#process`],
-  [d.nav.plans, `${base}#plans`],
-  [d.nav.area, `${base}#coverage`],
-  [d.nav.diagnose, paths.diagnose(lang)],
-];
+const N = tp(lang).nav;
 const path = Astro.url.pathname;
+const svcLinks: [string, string][] = services
+  .filter((s) => s.slug !== 'emergency-hvac')
+  .map((s) => [s.title[lang], paths.service(lang, s.slug)] as [string, string]);
+type Item = { label: string; href?: string; menu?: [string, string][]; all?: [string, string] };
+const items: Item[] = [
+  { label: N.services, menu: svcLinks, all: [N.allServices, paths.services(lang)] },
+  { label: N.plans, href: paths.plans(lang) },
+  { label: N.process, href: paths.process(lang) },
+  { label: N.about, menu: [[N.aboutUs, paths.about(lang)], [N.vision, paths.vision(lang)], [N.faq, paths.faq(lang)]] },
+  { label: N.area, href: paths.areaIndex(lang) },
+  { label: N.contact, href: paths.contact(lang) },
+];
+const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== paths.home(lang) ? 'page' : undefined);
 ---
 <header class="hdr" data-header>
   <div class="hdr__in">
-    <a class="hdr__logo" href={paths.home(lang)} aria-label="Blue Harbor Comfort Solutions">
+    <a class="hdr__logo" href={paths.home(lang)}>
       <img src="/brand/emblem-96.png" width="96" height="96" alt="" />
-      <span class="hdr__word" aria-hidden="true"><b><i>BLUE</i> HARBOR</b><small>COMFORT SOLUTIONS</small></span>
+      <span class="hdr__word"><b><i>BLUE</i> HARBOR</b> <small>COMFORT SOLUTIONS</small></span>
     </a>
     <nav class="hdr__nav" aria-label="Primary">
-      <ul>{links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul>
+      <ul>
+        {items.map((it, i) => it.menu ? (
+          <li class="dd" data-dd>
+            <button type="button" class="dd__btn" aria-expanded="false" aria-controls={`dd-${i}`}>{it.label}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <ul class="dd__menu" id={`dd-${i}`}>
+              {it.menu.map(([l, h]) => <li><a href={h} aria-current={isCurrent(h)}>{l}</a></li>)}
+              {i === 0 && <li class="dd__sos"><a href={paths.emergency(lang)}>{N.emergency}</a></li>}
+              {it.all && <li class="dd__all"><a href={it.all[1]}>{it.all[0]} →</a></li>}
+            </ul>
+          </li>
+        ) : (
+          <li><a class="hdr__link" href={it.href} aria-current={isCurrent(it.href)}>{it.label}</a></li>
+        ))}
+      </ul>
     </nav>
     <div class="hdr__tools">
       <div class="hdr__lang" role="group" aria-label={d.nav.language}>
         <a href={altPath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
         <a href={altPath(path, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
       </div>
+      <a class="btn btn--ghost hdr__diag" href={paths.diagnose(lang)}>{d.nav.diagnose}</a>
       <a class="btn btn--signal hdr__call" href={telHref()} data-call>
         <Icon name="call" size={18} /><span>{d.nav.call}</span><span class="sr-only">{business.phone}</span>
       </a>
@@ -40,57 +61,77 @@ const path = Astro.url.pathname;
   </div>
   <div class="hdr__progress" aria-hidden="true"><i data-progress></i></div>
   <div class="mnav" id="mobile-nav" hidden data-mnav>
-    <ul>{links.map(([label, href]) => <li><a href={href} data-mnav-link>{label}</a></li>)}</ul>
+    {items.map((it) => it.menu ? (
+      <div class="mnav__grp">
+        <p class="mnav__h">{it.label}</p>
+        <ul>
+          {(it.all ? [it.all] : it.menu).map(([l, h]) => <li><a href={h}>{l}</a></li>)}
+        </ul>
+      </div>
+    ) : (
+      <a class="mnav__top" href={it.href}>{it.label}</a>
+    ))}
+    <a class="mnav__top mnav__sos" href={paths.emergency(lang)}>{N.emergency}</a>
+    <a class="btn btn--sun" href={paths.diagnose(lang)}>{d.nav.diagnose}</a>
     <div class="mnav__lang" role="group" aria-label={d.nav.language}>
       <a href={altPath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
       <a href={altPath(path, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
     </div>
-    <a class="btn btn--signal" href={telHref()}><Icon name="call" size={18} /> {d.nav.call}</a>
   </div>
 </header>
 
 <style>
   .hdr { position: sticky; top: 0; z-index: 60; }
   .hdr__in {
-    position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    height: var(--header-h); padding-inline: var(--pad); background: rgb(255 255 255 / .92); backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line); transition: box-shadow .3s;
+    position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: var(--header-h); padding-inline: var(--pad); background: #fff; border-bottom: 1px solid var(--line); transition: box-shadow .3s;
   }
-  :global(.hdr.is-scrolled) .hdr__in { box-shadow: 0 8px 24px -16px rgb(11 37 69 / .4); }
+  :global(.hdr.is-scrolled) .hdr__in { box-shadow: 0 6px 20px -14px rgb(11 37 69 / .35); }
   .hdr__logo { display: flex; align-items: center; gap: 10px; flex: none; text-decoration: none; }
-  .hdr__logo img { height: 52px; width: auto; }
+  .hdr__logo img { height: 50px; width: auto; }
   .hdr__word { display: grid; line-height: 1; }
-  .hdr__word b { font-family: var(--f-display); font-weight: 800; font-size: 1.45rem; letter-spacing: .01em; color: var(--navy); font-variation-settings: 'opsz' 36; }
+  .hdr__word b { font-family: var(--f-display); font-weight: 800; font-size: 1.38rem; letter-spacing: .01em; color: var(--navy); font-variation-settings: 'opsz' 36; }
   .hdr__word i { font-style: normal; color: var(--blue); }
-  .hdr__word small { font-weight: 700; font-size: .58rem; letter-spacing: .22em; color: var(--navy); margin-top: 4px; }
-  .hdr__nav ul { display: flex; gap: clamp(14px, 2vw, 30px); }
-  .hdr__nav a { text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--navy); padding: 8px 0; position: relative; }
-  .hdr__nav a::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 2px; height: 3px; border-radius: 3px; background: var(--sun); transition: right .4s var(--ease-out); }
-  .hdr__nav a:hover::after { right: 0; }
-  .hdr__tools { display: flex; align-items: center; gap: 14px; }
-  .hdr__lang { display: flex; border: 1.5px solid var(--line-strong); border-radius: 999px; overflow: hidden; }
-  .hdr__lang a { padding: 6px 10px; font-size: .8rem; font-weight: 700; text-decoration: none; color: var(--muted); }
+  .hdr__word small { font-weight: 700; font-size: .56rem; letter-spacing: .22em; color: var(--navy); margin-top: 4px; }
+  .hdr__nav > ul { display: flex; gap: clamp(2px, .8vw, 12px); align-items: center; }
+  .hdr__link, .dd__btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; padding: 10px 8px; text-decoration: none; font-weight: 600; font-size: .95rem; color: var(--navy); background: none; border: 0; cursor: pointer; border-radius: 8px; }
+  .hdr__link:hover, .dd__btn:hover, .dd:focus-within .dd__btn { background: var(--sky-soft); }
+  .hdr__link[aria-current] { color: var(--blue); box-shadow: inset 0 -2px 0 var(--sun); border-radius: 0; }
+  .dd { position: relative; }
+  .dd__menu { position: absolute; top: 100%; left: 0; min-width: 270px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); display: grid; gap: 2px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility .2s; }
+  .dd:hover .dd__menu, .dd:focus-within .dd__menu, .dd.is-open .dd__menu { opacity: 1; visibility: visible; transform: none; }
+  .dd__menu a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--navy); font-size: .93rem; font-weight: 500; }
+  .dd__menu a:hover, .dd__menu a[aria-current] { background: var(--sky-soft); color: var(--blue); }
+  .dd__all { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+  .dd__all a { font-weight: 700; color: var(--blue); }
+  .dd__sos a { color: var(--signal); font-weight: 700; }
+  .hdr__tools { display: flex; align-items: center; gap: 10px; }
+  .hdr__lang { display: flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+  .hdr__lang a { padding: 6px 9px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--muted); }
   .hdr__lang a[aria-current] { background: var(--navy); color: #fff; }
-  .hdr__call { min-height: 44px; padding: .55em 1.1em; font-size: .92rem; }
+  .hdr__diag, .hdr__call { min-height: 42px; padding: .5em 1em; font-size: .9rem; }
   .hdr__menu { display: none; background: none; border: 0; color: var(--navy); padding: 6px; cursor: pointer; }
-  .hdr__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3; }
-  .hdr__progress i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--blue), var(--sky), var(--gold), var(--sun)); }
-  .mnav { position: fixed; inset: var(--header-h) 0 0; z-index: 1; background: #fff; padding: 24px var(--pad) 40px; display: flex; flex-direction: column; gap: 28px; }
-  .mnav ul { display: grid; }
-  .mnav a[data-mnav-link] { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--f-display); font-size: 1.7rem; font-weight: 650; color: var(--navy); }
+  .hdr__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 3; }
+  .hdr__progress i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--sun); }
+  .mnav { position: fixed; inset: var(--header-h) 0 0; z-index: 1; background: #fff; padding: 16px var(--pad) 40px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+  .mnav__top { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-family: var(--f-display); font-size: 1.35rem; font-weight: 650; color: var(--navy); }
+  .mnav__sos { color: var(--signal); }
+  .mnav__h { font-family: var(--f-display); font-size: 1.35rem; font-weight: 650; color: var(--navy); padding-top: 6px; }
+  .mnav__grp ul { display: grid; gap: 2px; padding: 2px 0 10px; border-bottom: 1px solid var(--line); }
+  .mnav__grp a { display: block; padding: 7px 0 7px 14px; text-decoration: none; color: var(--ink-2); font-weight: 600; }
   .mnav .btn { align-self: flex-start; }
   .mnav__lang { display: flex; gap: 8px; }
-  .mnav__lang a { padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--line-strong); text-decoration: none; font-weight: 700; color: var(--navy); }
+  .mnav__lang a { padding: 10px 16px; border-radius: 8px; border: 1.5px solid var(--line-strong); text-decoration: none; font-weight: 700; color: var(--navy); }
   .mnav__lang a[aria-current] { background: var(--navy); color: #fff; border-color: var(--navy); }
-  @media (max-width: 1080px) { .hdr__nav { display: none; } .hdr__menu { display: inline-flex; } }
+  @media (max-width: 1360px) { .hdr__diag { display: none; } }
+  @media (max-width: 1160px) { .hdr__nav { display: none; } .hdr__menu { display: inline-flex; } }
   @media (max-width: 560px) {
     :root { --header-h: 64px; }
     .hdr__logo img { height: 42px; }
-    .hdr__word b { font-size: 1.15rem; }
+    .hdr__word b { font-size: 1.12rem; }
     .hdr__word small { font-size: .5rem; letter-spacing: .16em; }
     .hdr__call span:not(.sr-only) { display: none; }
-    .hdr__lang { display: none; }
-    .hdr__tools { gap: 8px; }
     .hdr__call { padding: 0; width: 44px; }
+    .hdr__lang { display: none; }
   }
 </style>

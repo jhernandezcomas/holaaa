@@ -5,6 +5,7 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 export function initUI(reduce: boolean) {
   header();
   menu();
+  dropdowns();
   reveals(reduce);
 }
 
@@ -48,4 +49,25 @@ function reveals(reduce: boolean) {
     entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -10% 0px' });
   els.forEach((el, i) => { el.style.transitionDelay = `${(i % 3) * 80}ms`; io.observe(el); });
+}
+
+/* Header dropdowns: hover on desktop, click/tap and keyboard everywhere */
+function dropdowns() {
+  const dds = $$('[data-dd]');
+  const shut = (keep?: HTMLElement) => dds.forEach((d) => {
+    if (d === keep) return;
+    d.classList.toggle('is-open', false);
+    $('button', d)?.setAttribute('aria-expanded', 'false');
+  });
+  dds.forEach((dd) => {
+    const btn = $<HTMLButtonElement>('button', dd)!;
+    btn.addEventListener('click', () => {
+      const open = !dd.classList.contains('is-open');
+      shut(dd);
+      dd.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-dd]')) shut(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
 }

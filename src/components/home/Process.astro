@@ -1,84 +1,27 @@
 ---
-/**
- * "How we work" — five chapters. The scroll drives the chapter; the step buttons jump to it.
- * Each chapter's media is a still now and becomes a Higgsfield video clip (data-clip) later.
- */
-import Picture from '../ui/Picture.astro';
+import ProcessPlayer from '../blocks/ProcessPlayer.astro';
 import Icon from '../ui/Icon.astro';
-import { t, type Lang } from '../../i18n';
+import { t, tp, paths, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const d = t(lang);
-const P = d.process;
-const media = ['bh-p1-call', 'bh-van', 'bh-p3-diagnose', 'bh-p4-clean', 'bh-p5-test'];
-const icons = ['call', 'pin', 'diagnose', 'fix', 'follow'] as const;
+const P = t(lang).process;
 ---
 <section class="proc" id="process" aria-labelledby="proc-h">
   <div class="proc__stage" data-proc>
     <div class="wrap proc__in">
       <header class="proc__head">
-        <p class="eyebrow">{P.eyebrow}</p>
-        <h2 id="proc-h" class="h2">{P.h2}</h2>
+        <div><p class="eyebrow">{P.eyebrow}</p><h2 id="proc-h" class="h2">{P.h2}</h2></div>
+        <a class="btn btn--ghost" href={paths.process(lang)}>{tp(lang).home.processMore}<Icon name="arrow" class="arrow" size={16} /></a>
       </header>
-
-      <div class="proc__screen" aria-live="off">
-        {P.steps.map((s, i) => (
-          <figure class="proc__media" data-media={i} aria-hidden={i ? 'true' : undefined}>
-            <Picture name={media[i]} alt={s.alt} sizes="(max-width: 900px) 100vw, 60vw" />
-          </figure>
-        ))}
-        <div class="proc__bar" aria-hidden="true"><i data-proc-bar></i></div>
-        <p class="proc__chip" aria-hidden="true"><span data-proc-num>1</span>/5</p>
-      </div>
-
-      <ol class="proc__steps" role="tablist" aria-label={P.eyebrow}>
-        {P.steps.map((s, i) => (
-          <li>
-            <button type="button" class="proc__step" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-step={i}>
-              <span class="proc__n"><Icon name={icons[i]} size={22} /></span>
-              <span class="proc__t">{s.title}</span>
-              <span class="proc__d">{s.text}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-      <p class="proc__hint">{P.hint}</p>
+      <ProcessPlayer lang={lang} mode="scroll" />
     </div>
   </div>
 </section>
-
 <style>
-  .proc { background: linear-gradient(180deg, var(--sand), var(--sky-soft)); }
+  .proc { background: var(--sky-soft); }
   .proc__stage { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--header-h) + 8px) 24px; }
-  .proc__in { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: clamp(20px, 3vw, 48px); row-gap: 18px; }
-  .proc__head { grid-column: 1 / -1; display: grid; gap: 10px; }
-  .proc__screen { position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 9; box-shadow: var(--shadow); background: var(--navy); align-self: start; }
-  .proc__media { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s var(--ease-out); }
-  .proc__media:first-of-type { opacity: 1; }
-  .proc__media :global(img), .proc__media :global(canvas), .proc__media :global(video) { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 6s linear; }
-  :global(.proc__media.is-on) { opacity: 1; }
-  :global(.proc__media.is-on img) { transform: scale(1); }
-  .proc__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgb(255 255 255 / .3); }
-  .proc__bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--sun), var(--gold)); transform-origin: left; transform: scaleX(0); }
-  .proc__chip { position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .92); font-weight: 700; color: var(--navy); font-size: .85rem; }
-  .proc__steps { display: grid; gap: 8px; align-content: start; }
-  .proc__step {
-    width: 100%; text-align: left; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; row-gap: 2px; padding: 12px 14px; cursor: pointer;
-    border: 1.5px solid transparent; border-radius: 14px; background: transparent; transition: background-color .35s, border-color .35s, box-shadow .35s;
-  }
-  .proc__n { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--blue); border: 1.5px solid var(--line); transition: background-color .35s, color .35s; }
-  .proc__t { font-family: var(--f-display); font-weight: 650; font-size: 1.12rem; color: var(--navy); align-self: center; }
-  .proc__d { grid-column: 2; font-size: .92rem; color: var(--ink-2); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .5s var(--ease-out), opacity .4s; }
-  .proc__step:hover { background: rgb(255 255 255 / .6); }
-  .proc__step[aria-selected='true'] { background: #fff; border-color: var(--line); box-shadow: var(--shadow); }
-  .proc__step[aria-selected='true'] .proc__n { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .proc__step[aria-selected='true'] .proc__d { max-height: 8em; opacity: 1; }
-  .proc__hint { grid-column: 2; font-size: .85rem; color: var(--muted); }
-  @media (max-width: 900px) {
-    .proc__stage { min-height: 0; padding-block: 64px; }
-    .proc__in { grid-template-columns: 1fr; }
-    .proc__hint { grid-column: 1; }
-    .proc__step { padding: 10px 12px; }
-  }
-  :global(html.reduce-motion) .proc__d { max-height: none; opacity: 1; }
+  .proc__in { display: grid; gap: 20px; }
+  .proc__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; }
+  .proc__head .h2 { margin-top: 8px; font-size: clamp(1.8rem, 1rem + 2.6vw, 3.2rem); }
+  @media (max-width: 900px) { .proc__stage { min-height: 0; padding-block: 64px; } }
 </style>

@@ -1,0 +1,71 @@
+---
+/**
+ * Interactive "how we work" video: five chapters (Higgsfield clips).
+ * mode="play"  → click a step to play it; chapters auto-advance (How We Work page).
+ * mode="scroll"→ the section is pinned and the scroll picks the chapter (home page).
+ */
+import Icon from '../ui/Icon.astro';
+import { t, tp, type Lang } from '../../i18n';
+interface Props { lang: Lang; mode?: 'play' | 'scroll' }
+const { lang, mode = 'play' } = Astro.props;
+const P = t(lang).process;
+const N = tp(lang).process;
+const clips = [
+  ['/video/p1.mp4', 'bh-p1-call'], ['/video/p2.mp4', 'bh-van'], ['/video/p3.mp4', 'bh-p3-diagnose'], ['/video/p4.mp4', 'bh-p4-clean'], ['/video/p5.mp4', 'bh-p5-test'],
+];
+const icons = ['call', 'pin', 'diagnose', 'fix', 'follow'] as const;
+---
+<div class={`pp pp--${mode}`} data-player={mode}>
+  <div class="pp__screen">
+    {clips.map(([src, poster], i) => (
+      <video class="pp__v" data-v={i} data-src={src} data-poster={`/img/${poster}-960.webp`} muted playsinline preload="none"
+        aria-label={P.steps[i].alt} loop={mode === 'scroll'}></video>
+    ))}
+    <div class="pp__hud">
+      <span class="pp__chip">{N.playing}: <b data-pp-title>{P.steps[0].title}</b></span>
+      <button type="button" class="pp__toggle" data-pp-toggle aria-label="Pause"><span class="pp__pause" aria-hidden="true"></span></button>
+    </div>
+    <ol class="pp__bars" aria-hidden="true">{clips.map(() => <li><i></i></li>)}</ol>
+  </div>
+  <ol class="pp__steps" aria-label={P.eyebrow}>
+    {P.steps.map((s, i) => (
+      <li>
+        <button type="button" class="pp__step" aria-pressed={i === 0 ? 'true' : 'false'} data-step={i}>
+          <span class="pp__n"><Icon name={icons[i]} size={20} /></span>
+          <span class="pp__t"><small>{String(i + 1).padStart(2, '0')}</small> {s.title}</span>
+          <span class="pp__d">{s.text}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .pp { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: start; }
+  .pp__screen { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); box-shadow: var(--shadow); }
+  .pp__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease-out); }
+  .pp__v:first-child { opacity: 1; }
+  :global(.pp__v.is-on) { opacity: 1; }
+  :global(.pp__v:not(.is-on)) { opacity: 0; }
+  .pp__hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pp__chip { padding: 6px 12px; border-radius: 8px; background: rgb(255 255 255 / .94); color: var(--navy); font-size: .85rem; }
+  .pp__toggle { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .94); cursor: pointer; display: grid; place-items: center; }
+  .pp__pause { width: 12px; height: 14px; border-left: 4px solid var(--navy); border-right: 4px solid var(--navy); }
+  :global(.pp.is-paused) .pp__pause { width: 0; height: 0; border-left: 12px solid var(--navy); border-right: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
+  .pp--scroll .pp__toggle { display: none; }
+  .pp__bars { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .pp__bars li { height: 4px; border-radius: 2px; background: rgb(255 255 255 / .45); overflow: hidden; }
+  .pp__bars i { display: block; height: 100%; background: var(--sun); transform-origin: left; transform: scaleX(0); }
+  .pp__steps { display: grid; gap: 6px; }
+  .pp__step { width: 100%; text-align: left; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 10px 12px; cursor: pointer; border: 1.5px solid transparent; border-radius: 10px; background: transparent; transition: background-color .3s, border-color .3s; }
+  .pp__n { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--blue); border: 1.5px solid var(--line); }
+  .pp__t { font-weight: 650; font-size: 1.05rem; color: var(--navy); align-self: center; }
+  .pp__t small { color: var(--blue); font-weight: 800; margin-right: 4px; }
+  .pp__d { grid-column: 2; font-size: .92rem; color: var(--ink-2); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .45s var(--ease-out), opacity .35s; }
+  .pp__step:hover { background: rgb(255 255 255 / .7); }
+  .pp__step[aria-pressed='true'] { background: #fff; border-color: var(--line); box-shadow: var(--shadow); }
+  .pp__step[aria-pressed='true'] .pp__n { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .pp__step[aria-pressed='true'] .pp__d { max-height: 8em; opacity: 1; margin-top: 2px; }
+  @media (max-width: 900px) { .pp { grid-template-columns: 1fr; } }
+  :global(html.reduce-motion) .pp__d { max-height: none; opacity: 1; }
+</style>

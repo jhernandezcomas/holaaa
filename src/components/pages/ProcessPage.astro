@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import ProcessPlayer from '../blocks/ProcessPlayer.astro';
+import CtaBand from '../blocks/CtaBand.astro';
+import Icon from '../ui/Icon.astro';
+import { tp, paths, type Lang } from '../../i18n';
+import { breadcrumb } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const P = tp(lang).process;
+---
+<Base lang={lang} title={P.title} description={P.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [P.title, paths.process(lang)]])]}>
+  <PageHero lang={lang} title={P.title} h1={P.h1} lead={P.lead} image="bh-p3-diagnose" ctas={false} />
+  <section class="page-sec"><div class="wrap"><ProcessPlayer lang={lang} mode="play" /></div></section>
+  <section class="page-sec"><div class="wrap std card">
+    <h2 class="h2">{P.standardsTitle}</h2>
+    <ul class="list-check">{P.standards.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>
+  </div></section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .std { padding: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 24px; align-items: center; }
+  .std .h2 { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); }
+  @media (max-width: 800px) { .std { grid-template-columns: 1fr; } }
+</style>

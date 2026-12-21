@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import PlanCards from '../blocks/PlanCards.astro';
+import CtaBand from '../blocks/CtaBand.astro';
+import Icon from '../ui/Icon.astro';
+import { t, tp, fill, paths, type Lang } from '../../i18n';
+import { priceVars } from '../../config/business';
+import { serviceBySlug } from '../../data/services';
+import { breadcrumb } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const P = tp(lang).plans; const v = priceVars(lang);
+const names = t(lang).plans.cards.map((c) => c.name);
+const faq = serviceBySlug('maintenance-plans').faq;
+---
+<Base lang={lang} title={P.title} description={fill(P.lead, v)} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [P.title, paths.plans(lang)]])]}>
+  <PageHero lang={lang} title={P.title} h1={P.h1} lead={fill(P.lead, v)} image="bh-p4-clean" video="/video/p4.mp4" />
+  <section class="page-sec"><div class="wrap"><h2 class="sr-only">{P.title}</h2><PlanCards lang={lang} /></div></section>
+  <section class="page-sec"><div class="wrap">
+    <h2 class="h2 sh">{P.compareTitle}</h2>
+    <div class="tbl card"><table>
+      <thead><tr><th>{P.feature}</th>{names.map((n) => <th>{n}</th>)}</tr></thead>
+      <tbody>{P.rows.map(([label, a, b]) => (
+        <tr><td>{fill(String(label), v)}</td>{[a, b].map((x) => <td class="c">{x ? <Icon name="check" size={20} title="✓" /> : <span class="no">—</span>}</td>)}</tr>
+      ))}</tbody>
+    </table></div>
+  </div></section>
+  <section class="page-sec"><div class="wrap">
+    <h2 class="h2 sh">{P.howTitle}</h2>
+    <ol class="how">{P.how.map(([h, p], i) => <li class="card"><span>{i + 1}</span><h3>{h}</h3><p>{fill(p, v)}</p></li>)}</ol>
+  </div></section>
+  <section class="page-sec"><div class="wrap narrow">
+    <h2 class="h2 sh">{P.faqTitle}</h2>
+    {faq.map((f) => <details class="qa"><summary>{f.q[lang]}</summary><p>{f.a[lang]}</p></details>)}
+  </div></section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .sh { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); margin-bottom: 20px; }
+  .narrow { max-width: 900px; }
+  .tbl { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; }
+  th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--f-display); font-size: 1.1rem; color: var(--navy); background: var(--sky-soft); }
+  td { color: var(--ink-2); }
+  .c { text-align: center; color: var(--ok); width: 22%; }
+  .c :global(svg) { margin-inline: auto; }
+  th + th { text-align: center; }
+  .no { color: #b3bfcc; }
+  .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); }
+  .how li { padding: 20px; display: grid; gap: 8px; align-content: start; }
+  .how span { width: 34px; height: 34px; border-radius: 50%; background: var(--sun); color: var(--navy); font-weight: 800; display: grid; place-items: center; }
+  .how h3 { font-size: 1.2rem; }
+  .how p { color: var(--ink-2); font-size: .94rem; }
+  @media (max-width: 900px) { .how { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .how { grid-template-columns: 1fr; } }
+</style>

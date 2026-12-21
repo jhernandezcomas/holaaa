@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import LeadForm from '../home/LeadForm.astro';
+import Icon from '../ui/Icon.astro';
+import { t, tp, paths, type Lang } from '../../i18n';
+import { business, isPending, telHref, smsHref, mailHref } from '../../config/business';
+import { breadcrumb } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const C = tp(lang).contact; const d = t(lang);
+const P = (v: string) => (isPending(v) ? 'pending' : '');
+---
+<Base lang={lang} title={C.title} description={C.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [C.title, paths.contact(lang)]])]}>
+  <PageHero lang={lang} title={C.title} h1={C.h1} lead={C.lead} image="bh-sunset" ctas={false} />
+  <section class="page-sec"><div class="wrap ct">
+    <div class="ct__form"><LeadForm lang={lang} id="contact" source="contact" title={d.hero.formTitle} sub={d.hero.formSub} /></div>
+    <aside class="ct__side">
+      <div class="card box">
+        <h2>{C.directTitle}</h2>
+        <ul class="direct">
+          <li><Icon name="call" size={22} /><a href={telHref()} class={P(business.phone)} data-call>{business.phone}</a></li>
+          <li><Icon name="sms" size={22} /><a href={smsHref()}>{d.nav.text}</a></li>
+          <li><Icon name="follow" size={22} /><a href={mailHref()} class={P(business.email)}>{business.email}</a></li>
+        </ul>
+      </div>
+      <div class="card box">
+        <h2>{C.hoursTitle}</h2>
+        <p><strong>{C.emergency}</strong></p>
+        <p>{C.office}: <span class={P(business.hours.office)}>{business.hours.office}</span></p>
+      </div>
+      <div class="card box">
+        <h2>{C.areaTitle}</h2>
+        <p>{C.areaText}</p>
+        <a class="textlink" href={paths.areaIndex(lang)}>{C.areaCta} →</a>
+      </div>
+      <a class="diag" href={paths.diagnose(lang)}><Icon name="diagnose" size={34} /><span><strong>{d.services.diagnose.title}</strong> {d.services.diagnose.cta} →</span></a>
+    </aside>
+  </div></section>
+</Base>
+<style>
+  .ct { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+  .ct__side { display: grid; gap: 14px; }
+  .box { padding: 20px; display: grid; gap: 8px; }
+  .box h2 { font-size: 1.25rem; }
+  .box p { color: var(--ink-2); }
+  .direct { display: grid; gap: 10px; }
+  .direct li { display: flex; align-items: center; gap: 10px; }
+  .direct :global(svg) { color: var(--blue); }
+  .direct a { color: var(--navy); font-weight: 600; text-decoration: none; }
+  .diag { display: flex; gap: 14px; align-items: center; padding: 18px; border-radius: var(--radius); background: var(--gold); color: var(--navy); text-decoration: none; }
+  .diag strong { display: block; font-family: var(--f-display); font-size: 1.15rem; }
+  @media (max-width: 900px) { .ct { grid-template-columns: 1fr; } }
+</style>

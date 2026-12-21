@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import CtaBand from '../blocks/CtaBand.astro';
+import Icon from '../ui/Icon.astro';
+import { t, tp, fill, paths, type Lang } from '../../i18n';
+import { business, isPending, priceVars, telHref, smsHref } from '../../config/business';
+import { serviceBySlug } from '../../data/services';
+import { breadcrumb, serviceSchema } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const E = tp(lang).emergency; const d = t(lang); const v = priceVars(lang);
+const svc = serviceBySlug('emergency-hvac');
+---
+<Base lang={lang} title={E.title} description={E.lead} schema={[serviceSchema(svc, lang), breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [E.title, paths.emergency(lang)]])]}>
+  <PageHero lang={lang} title={E.title} h1={E.h1} lead={E.lead} image="bh-storm" video="/video/storm.mp4" ctas={false} tall>
+    <div class="ectas">
+      <a class="btn btn--signal big" href={telHref()} data-call><Icon name="call" size={22} />{d.nav.call}</a>
+      <a class="btn btn--ghost" href={smsHref()}>{d.nav.text}</a>
+      {isPending(business.phone) && <span class="pending">{business.phone}</span>}
+    </div>
+  </PageHero>
+  <section class="page-sec"><div class="wrap two">
+    <div class="card box"><h2 class="h2 sh">{E.whenTitle}</h2><ul class="list-check">{svc.signs[lang].map((s) => <li><Icon name="emergency" size={18} />{s}</li>)}</ul></div>
+    <div class="card box"><h2 class="h2 sh">{E.waitTitle}</h2><ol class="wait">{E.wait.map((w) => <li>{w}</li>)}</ol></div>
+  </div></section>
+  <section class="page-sec"><div class="wrap">
+    <a class="member" href={paths.plans(lang)}>
+      <span class="pct"><b>{business.memberEmergencyDiscount}%</b><small>OFF</small></span>
+      <span><strong>{fill(E.memberTitle, v)}</strong> {fill(E.memberText, v)}</span>
+      <span class="btn">{E.memberCta}</span>
+    </a>
+    <p class="rates">{E.rates}: <span class="pending">[PENDIENTE – emergency rate policy]</span></p>
+  </div></section>
+  <CtaBand lang={lang} />
+</Base>
+<style>
+  .ectas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
+  .big { min-height: 60px; font-size: 1.15rem; padding-inline: 1.6em; }
+  .ectas .pending { color: #ffe0b8; background: rgb(247 148 29 / .25); }
+  .sh { font-size: clamp(1.4rem, 1rem + 1.2vw, 2rem); margin-bottom: 12px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
+  .box { padding: clamp(20px, 3vw, 32px); }
+  .list-check :global(svg) { color: var(--signal); }
+  .wait { display: grid; gap: 10px; list-style: decimal; padding-left: 20px; color: var(--ink-2); }
+  .member { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 20px; border-radius: var(--radius); background: var(--gold); color: var(--navy); text-decoration: none; }
+  .pct { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--navy); color: #fff; line-height: 1; }
+  .pct b { font-family: var(--f-display); font-size: 1.9rem; }
+  .pct small { font-weight: 800; font-size: .7rem; letter-spacing: .1em; margin-top: -10px; }
+  .rates { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } .member { grid-template-columns: auto 1fr; } .member .btn { grid-column: 1 / -1; } }
+</style>

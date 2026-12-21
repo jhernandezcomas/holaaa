@@ -5,9 +5,10 @@ import Services from '../home/Services.astro';
 import Process from '../home/Process.astro';
 import Plans from '../home/Plans.astro';
 import Emergency from '../home/Emergency.astro';
+import AboutTeaser from '../home/AboutTeaser.astro';
 import SmallBiz from '../home/SmallBiz.astro';
 import Coverage from '../home/Coverage.astro';
-import Contact from '../home/Contact.astro';
+import CtaBand from '../blocks/CtaBand.astro';
 import type { Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -21,7 +22,8 @@ const { lang } = Astro.props;
   <Process lang={lang} />
   <Plans lang={lang} />
   <Emergency lang={lang} />
+  <AboutTeaser lang={lang} />
   <SmallBiz lang={lang} />
-  <Coverage lang={lang} />
-  <Contact lang={lang} />
+  <Coverage lang={lang} more />
+  <CtaBand lang={lang} />
 </Base>

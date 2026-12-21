@@ -17,6 +17,7 @@ const i18n = { required: L.required, invalidPhone: L.invalidPhone, invalidZip: L
   <input type="hidden" name="form-name" value="lead" />
   <input type="hidden" name="source" value={source} />
   <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="plan" value="" data-plan-field />
   <p class="lf__hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
   {title && <h2 id={`${id}-t`} class="lf__title">{title}</h2>}
   {sub && <p class="lf__sub">{sub}</p>}

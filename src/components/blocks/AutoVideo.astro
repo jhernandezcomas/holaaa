@@ -1,0 +1,15 @@
+---
+/**
+ * Muted looping clip layered over its matching still. It only loads and plays while on screen,
+ * and fades in once it is actually playing, so no poster image is downloaded.
+ * desktopOnly: skip on small screens / data-saver (keeps phones fast).
+ */
+interface Props { src: string; poster?: string; alt?: string; class?: string; loop?: boolean; desktopOnly?: boolean }
+const { src, alt = '', class: cls = '', loop = true, desktopOnly = false } = Astro.props;
+---
+<video class={`autovideo ${cls}`} data-autovideo data-src={src} data-desktop-only={desktopOnly ? '' : undefined} muted playsinline loop={loop} preload="none"
+  aria-label={alt || undefined} aria-hidden={alt ? undefined : 'true'}></video>
+<style>
+  .autovideo { opacity: 0; transition: opacity .8s ease; }
+  .autovideo.is-playing { opacity: 1; }
+</style>

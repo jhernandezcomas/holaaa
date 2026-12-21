@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../blocks/PageHero.astro';
+import ServiceGrid from '../blocks/ServiceGrid.astro';
+import CtaBand from '../blocks/CtaBand.astro';
+import { tp, paths, type Lang } from '../../i18n';
+import { services } from '../../data/services';
+import { breadcrumb } from '../../lib/schema';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const S = tp(lang).services;
+const groups: [string, typeof services][] = [
+  [S.homeGroup, services.filter((s) => s.group === 'residential' || s.group === 'water')],
+  [S.careGroup, services.filter((s) => s.group === 'care')],
+  [S.bizGroup, services.filter((s) => s.group === 'commercial')],
+];
+---
+<Base lang={lang} title={S.title} description={S.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [S.title, paths.services(lang)]])]}>
+  <PageHero lang={lang} title={S.title} h1={S.h1} lead={S.lead} image="bh-crew" video="/video/crew.mp4" />
+  {groups.map(([g, items]) => (
+    <section class="page-sec"><div class="wrap">
+      <h2 class="h2 grp">{g}</h2>
+      <ServiceGrid lang={lang} items={items} />
+    </div></section>
+  ))}
+  <CtaBand lang={lang} />
+</Base>
+<style>.grp { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); margin-bottom: 20px; }</style>

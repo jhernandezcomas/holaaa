@@ -14,7 +14,7 @@ const d = t(lang);
   .sticky { display: none; position: fixed; z-index: 70; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); grid-template-columns: 1fr 1fr; gap: 8px; transition: transform .5s var(--ease-tide); }
   .sticky a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .95rem; box-shadow: 0 10px 30px rgb(11 37 69 / .3); }
   .sticky__call { background: var(--signal); color: #fff; }
-  .sticky__book { background: linear-gradient(135deg, var(--sun), var(--gold)); color: var(--navy); }
+  .sticky__book { background: var(--sun); color: var(--navy); }
   :global(.sticky.is-hidden) { transform: translateY(140%); }
   @media (max-width: 720px) { .sticky { display: grid; } }
 </style>

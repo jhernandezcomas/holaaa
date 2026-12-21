@@ -91,9 +91,21 @@ export const business = {
 /** "$89", "$14.99" */
 export const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
-export const telHref = () => (business.phoneE164 ? `tel:${business.phoneE164}` : '#contact');
+export const telHref = () => (business.phoneE164 ? `tel:${business.phoneE164}` : '/contact/');
 export const smsHref = () => {
   const n = business.smsE164 || business.phoneE164;
-  return n ? `sms:${n}` : '#contact';
+  return n ? `sms:${n}` : '/contact/';
 };
-export const mailHref = () => (isPending(business.email) ? '#contact' : `mailto:${business.email}`);
+export const mailHref = () => (isPending(business.email) ? '/contact/' : `mailto:${business.email}`);
+
+/** Values for {diag} {plan} {plus} {n} {flush} {biz} placeholders in copy. */
+export const priceVars = (lang: 'en' | 'es' = 'en') => ({
+  diag: usd(business.prices.diagnostic),
+  tune: usd(business.prices.tuneUp),
+  flush: usd(business.prices.waterHeaterFlush),
+  biz: usd(business.prices.smallBusinessDiagnostic),
+  plan: usd(business.plans.basic.monthly),
+  plus: usd(business.plans.plus.monthly),
+  n: business.memberEmergencyDiscount,
+  mo: lang === 'es' ? '/mes' : '/mo',
+});

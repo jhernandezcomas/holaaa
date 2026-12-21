@@ -1,0 +1,48 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import AutoVideo from './AutoVideo.astro';
+import { t, tp, paths, type Lang } from '../../i18n';
+import { telHref } from '../../config/business';
+interface Props { lang: Lang; title: string; h1: string; lead?: string; image: string; video?: string; alt?: string; crumbs?: [string, string][]; ctas?: boolean; tall?: boolean }
+const { lang, title, h1, lead, image, video, alt = '', crumbs = [], ctas = true, tall = false } = Astro.props;
+const d = t(lang); const P = tp(lang);
+const trail: [string, string][] = [[P.crumbs.home, paths.home(lang)], ...crumbs];
+---
+<header class={`ph ${tall ? 'ph--tall' : ''}`}>
+  <div class="ph__bg">
+    <Picture name={image} alt={alt} eager />
+    {video && <AutoVideo src={video} poster={`/img/${image}-1920.webp`} />}
+  </div>
+  <div class="ph__shade" aria-hidden="true"></div>
+  <div class="wrap ph__in">
+    <nav aria-label="Breadcrumb" class="ph__crumbs"><ol>
+      {trail.map(([n, h]) => <li><a href={h}>{n}</a></li>)}
+      <li><span aria-current="page">{title}</span></li>
+    </ol></nav>
+    <h1>{h1}</h1>
+    {lead && <p class="ph__lead">{lead}</p>}
+    <slot />
+    {ctas && (
+      <div class="ph__ctas">
+        <a class="btn btn--sun" href={paths.contact(lang)}>{P.nav.book}<Icon name="arrow" class="arrow" size={16} /></a>
+        <a class="btn btn--ghost" href={telHref()} data-call><Icon name="call" size={18} />{d.nav.call}</a>
+      </div>
+    )}
+  </div>
+</header>
+<style>
+  .ph { position: relative; isolation: isolate; overflow: clip; min-height: 52svh; display: grid; align-items: end; color: #fff; }
+  .ph--tall { min-height: 70svh; }
+  .ph__bg { position: absolute; inset: 0; z-index: -2; }
+  .ph__bg :global(picture), .ph__bg :global(img), .ph__bg :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 37 69 / .82), rgb(11 37 69 / .5) 55%, rgb(11 37 69 / .15)); }
+  .ph__in { padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 72px); display: grid; gap: 16px; justify-items: start; }
+  .ph__crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: .86rem; color: #d6e4f2; }
+  .ph__crumbs li + li::before { content: '/'; margin-right: 8px; opacity: .6; }
+  .ph__crumbs a { color: #fff; }
+  .ph h1 { color: #fff; font-size: clamp(2.2rem, 1.2rem + 3.8vw, 4.6rem); max-width: 18ch; }
+  .ph__lead { font-size: var(--t-lead); color: #e8f1fa; max-width: 48ch; }
+  .ph__ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  @media (max-width: 800px) { .ph__shade { background: linear-gradient(to top, rgb(11 37 69 / .9), rgb(11 37 69 / .45)); } }
+</style>
