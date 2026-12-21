@@ -4,6 +4,8 @@ type LL = { en: string[]; es: string[] };
 
 export type Service = {
   slug: string;
+  /** key into business.prices, or 'plan' for the maintenance plan monthly price */
+  from?: 'diagnostic' | 'tuneUp' | 'waterHeaterFlush' | 'smallBusinessDiagnostic' | 'plan';
   group: 'residential' | 'water' | 'commercial' | 'care';
   image: string; // base name in /public/img
   title: L;
@@ -16,7 +18,7 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: 'ac-repair', group: 'residential', image: 'lowcountry-house',
+    slug: 'ac-repair', from: 'diagnostic', group: 'residential', image: 'v2-crew',
     title: { en: 'AC Repair', es: 'Reparación de aire acondicionado' },
     short: { en: 'Diagnosis with gauges and a meter, not guesswork.', es: 'Diagnóstico con manómetros y multímetro, no a ojo.' },
     intro: {
@@ -32,12 +34,12 @@ export const services: Service[] = [
       es: ['El ventilador exterior no gira o el condensador zumba', 'Hielo en la tubería de cobre', 'Agua en la bandeja o termostato apagado (flotador activado)', 'Sale aire, pero nunca baja de 18–20 °C en la rejilla'],
     },
     faq: [
-      { q: { en: 'Do you charge a diagnostic fee?', es: '¿Cobran por diagnóstico?' }, a: { en: 'Our diagnostic fee and how it applies to the repair are confirmed when you book. [PENDIENTE – diagnostic fee policy]', es: 'La tarifa de diagnóstico y cómo se aplica a la reparación se confirman al agendar. [PENDIENTE – política de diagnóstico]' } },
+      { q: { en: 'Do you charge a diagnostic fee?', es: '¿Cobran por diagnóstico?' }, a: { en: 'Yes: diagnostic visits start at $89, and you get a written repair price before any work begins.', es: 'Sí: las visitas de diagnóstico empiezan en $89 y recibe un precio por escrito antes de empezar cualquier trabajo.' } },
       { q: { en: 'My system uses R-22. Can you still repair it?', es: 'Mi equipo usa R-22. ¿Todavía se puede reparar?' }, a: { en: 'Often yes, but R-22 is no longer produced and reclaimed refrigerant is expensive. If the repair involves a leak, we will price both the repair and a replacement so you can compare.', es: 'A menudo sí, pero el R-22 ya no se fabrica y el refrigerante recuperado es caro. Si la reparación implica una fuga, le cotizamos la reparación y el reemplazo para que compare.' } },
     ],
   },
   {
-    slug: 'ac-installation', group: 'residential', image: 'lowcountry-house',
+    slug: 'ac-installation', group: 'residential', image: 'v2-house',
     title: { en: 'AC Installation & Replacement', es: 'Instalación y reemplazo de aire acondicionado' },
     short: { en: 'Sized by Manual J, installed by the book.', es: 'Dimensionado con Manual J, instalado según norma.' },
     intro: {
@@ -58,7 +60,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'heat-pumps', group: 'residential', image: 'lowcountry-house',
+    slug: 'heat-pumps', from: 'diagnostic', group: 'residential', image: 'v2-house',
     title: { en: 'Heat Pumps', es: 'Bombas de calor' },
     short: { en: 'One system for our long summers and short winters.', es: 'Un solo sistema para veranos largos e inviernos cortos.' },
     intro: {
@@ -79,7 +81,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'mini-splits', group: 'residential', image: 'lowcountry-house',
+    slug: 'mini-splits', from: 'diagnostic', group: 'residential', image: 'v2-house',
     title: { en: 'Ductless Mini-Splits', es: 'Mini-splits sin ductos' },
     short: { en: 'For porches, bonus rooms and houses that were never ducted.', es: 'Para porches cerrados, cuartos extra y casas sin ductos.' },
     intro: {
@@ -100,7 +102,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'ductwork', group: 'residential', image: 'lowcountry-house',
+    slug: 'ductwork', from: 'diagnostic', group: 'residential', image: 'v2-house',
     title: { en: 'Ductwork', es: 'Ductos' },
     short: { en: 'Sealed, sized and tested — where comfort is won or lost.', es: 'Sellados, dimensionados y probados: ahí se gana o se pierde el confort.' },
     intro: {
@@ -121,7 +123,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'smart-thermostats', group: 'residential', image: 'lowcountry-house',
+    slug: 'smart-thermostats', from: 'diagnostic', group: 'residential', image: 'v2-comfort',
     title: { en: 'Smart Thermostats', es: 'Termostatos inteligentes' },
     short: { en: 'Set up for humidity, not just temperature.', es: 'Configurados para la humedad, no solo la temperatura.' },
     intro: {
@@ -142,7 +144,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'indoor-air-quality', group: 'residential', image: 'marsh-air',
+    slug: 'indoor-air-quality', from: 'diagnostic', group: 'residential', image: 'v2-comfort',
     title: { en: 'Indoor Air Quality', es: 'Calidad del aire interior' },
     short: { en: 'Dehumidification, filtration and fresh air.', es: 'Deshumidificación, filtración y aire fresco.' },
     intro: {
@@ -163,7 +165,7 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'water-heaters', group: 'water', image: 'harbor-night',
+    slug: 'water-heaters', from: 'waterHeaterFlush', group: 'water', image: 'v2-water-heater',
     title: { en: 'Water Heaters', es: 'Calentadores de agua' },
     short: { en: 'Tank, tankless and heat pump water heaters.', es: 'De tanque, sin tanque (tankless) y con bomba de calor.' },
     intro: {
@@ -184,28 +186,28 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'commercial-hvac', group: 'commercial', image: 'rooftop-rtu',
-    title: { en: 'Commercial HVAC & Rooftop Units', es: 'HVAC comercial y unidades de techo' },
-    short: { en: 'RTUs, split systems and planned maintenance for working buildings.', es: 'RTU, sistemas divididos y mantenimiento planificado para edificios en operación.' },
+    slug: 'small-business-hvac', group: 'commercial', image: 'v2-small-business', from: 'smallBusinessDiagnostic',
+    title: { en: 'Small Business HVAC: Diagnostics & Repair', es: 'Climatización para pequeños negocios: diagnóstico y reparación' },
+    short: { en: 'Shops, offices and restaurants: we find the fault and fix it.', es: 'Tiendas, oficinas y restaurantes: encontramos la falla y la reparamos.' },
     intro: {
-      en: 'Offices, retail, restaurants, churches and light industrial buildings. We repair and replace packaged rooftop units and commercial split systems, and run maintenance contracts on a schedule built around your hours, not ours.',
-      es: 'Oficinas, comercios, restaurantes, iglesias e industria ligera. Reparamos y reemplazamos unidades de techo (RTU) y sistemas divididos comerciales, y operamos contratos de mantenimiento con un calendario según sus horarios, no los nuestros.',
+      en: 'We focus on homes, but we also keep small businesses comfortable. For shops, offices, salons and restaurants we diagnose and repair split systems, mini-splits and light-commercial units, with a written price before any work.',
+      es: 'Nos enfocamos en hogares, pero también mantenemos cómodos a los pequeños negocios. Para tiendas, oficinas, salones y restaurantes diagnosticamos y reparamos sistemas divididos, mini-splits y unidades comerciales ligeras, con un precio por escrito antes de empezar.',
     },
     work: {
-      en: ['Packaged rooftop unit (RTU) repair and replacement', 'Planned maintenance contracts with written reports', 'Belt, filter and coil cleaning schedules', 'Economizer and controls checks', 'Priority response for contract customers'],
-      es: ['Reparación y reemplazo de unidades de techo (RTU)', 'Contratos de mantenimiento planificado con reportes escritos', 'Programas de cambio de correas, filtros y limpieza de serpentines', 'Revisión de economizadores y controles', 'Respuesta prioritaria para clientes con contrato'],
+      en: ['Diagnostic visits with written findings', 'Split-system and mini-split repair', 'Capacitor, contactor, motor and control repairs', 'Refrigerant leak search and recharge', 'Condensate and drain-line clearing'],
+      es: ['Visitas de diagnóstico con hallazgos por escrito', 'Reparación de sistemas divididos y mini-splits', 'Reparación de capacitores, contactores, motores y controles', 'Búsqueda de fugas y recarga de refrigerante', 'Destape de líneas de condensado y drenaje'],
     },
     signs: {
-      en: ['Hot and cold spots across a sales floor or office', 'RTU short cycling or tripping breakers', 'Water leaking through ceiling tiles under a unit', 'No maintenance records for your equipment'],
-      es: ['Zonas frías y calientes en el piso de ventas u oficina', 'RTU con ciclos cortos o que dispara breakers', 'Agua filtrándose por el techo bajo una unidad', 'Sin registros de mantenimiento de sus equipos'],
+      en: ['Customers or staff complaining it is too hot', 'Unit short cycling or tripping breakers', 'Water dripping from an indoor unit', 'Loud or new noises from the outdoor unit'],
+      es: ['Clientes o empleados se quejan del calor', 'La unidad hace ciclos cortos o dispara breakers', 'Gotea agua de una unidad interior', 'Ruidos fuertes o nuevos en la unidad exterior'],
     },
     faq: [
-      { q: { en: 'Can you work after hours?', es: '¿Pueden trabajar fuera de horario?' }, a: { en: 'Yes. Maintenance can be scheduled before opening or after close, and emergency service runs 24/7.', es: 'Sí. El mantenimiento se puede programar antes de abrir o después de cerrar, y el servicio de emergencia funciona 24/7.' } },
-      { q: { en: 'Do you handle multiple sites?', es: '¿Atienden varias ubicaciones?' }, a: { en: 'Within our 100-mile radius, yes, with one contract and one report format for every site.', es: 'Dentro de nuestro radio de 100 millas, sí: un solo contrato y un mismo formato de reporte para cada sitio.' } },
+      { q: { en: 'Do you offer commercial maintenance contracts?', es: '¿Ofrecen contratos de mantenimiento comercial?' }, a: { en: 'Our focus is residential maintenance. For small businesses we provide diagnostics and repairs on request.', es: 'Nuestro enfoque es el mantenimiento residencial. Para pequeños negocios ofrecemos diagnóstico y reparación cuando lo necesite.' } },
+      { q: { en: 'Can you come before we open?', es: '¿Pueden venir antes de abrir?' }, a: { en: 'Yes, early-morning visits can be scheduled, and emergency service is available 24/7.', es: 'Sí, se pueden agendar visitas temprano y el servicio de emergencia funciona 24/7.' } },
     ],
   },
   {
-    slug: 'maintenance-plans', group: 'care', image: 'after-storm',
+    slug: 'maintenance-plans', from: 'plan', group: 'care', image: 'v2-p4-clean',
     title: { en: 'Maintenance Plans', es: 'Planes de mantenimiento' },
     short: { en: 'Two visits a year, before the season, not during it.', es: 'Dos visitas al año, antes de la temporada, no durante.' },
     intro: {
@@ -221,12 +223,12 @@ export const services: Service[] = [
       es: ['Sin servicio en los últimos 12 meses', 'Equipo con más de 5 años', 'Casa costera expuesta a la sal', 'Alquiler o segunda vivienda que necesita registros'],
     },
     faq: [
-      { q: { en: 'What does a plan cost?', es: '¿Cuánto cuesta un plan?' }, a: { en: 'Current pricing: [PENDIENTE – plan prices].', es: 'Precios actuales: [PENDIENTE – precios de planes].' } },
-      { q: { en: 'Do members get priority?', es: '¿Los miembros tienen prioridad?' }, a: { en: 'Member benefits: [PENDIENTE – member benefits].', es: 'Beneficios de miembro: [PENDIENTE – beneficios].' } },
+      { q: { en: 'What does a plan cost?', es: '¿Cuánto cuesta un plan?' }, a: { en: 'Harbor Care starts at $14.99/month for one system; Harbor Care Plus, which adds your water heater, starts at $21.99/month.', es: 'Harbor Care empieza en $14.99/mes por un sistema; Harbor Care Plus, que agrega su calentador de agua, empieza en $21.99/mes.' } },
+      { q: { en: 'What do members get on emergencies?', es: '¿Qué beneficio tienen los miembros en emergencias?' }, a: { en: 'Members save 15% on every emergency and after-hours call, on top of their two yearly tune-ups.', es: 'Los miembros ahorran 15% en cada emergencia y servicio fuera de horario, además de sus dos revisiones anuales.' } },
     ],
   },
   {
-    slug: 'emergency-hvac', group: 'care', image: 'storm-callout',
+    slug: 'emergency-hvac', group: 'care', image: 'v2-storm',
     title: { en: '24/7 Emergency Service', es: 'Servicio de emergencia 24/7' },
     short: { en: 'Nights, weekends, storms.', es: 'Noches, fines de semana, tormentas.' },
     intro: {
@@ -243,7 +245,7 @@ export const services: Service[] = [
     },
     faq: [
       { q: { en: 'What should I do while I wait?', es: '¿Qué hago mientras espero?' }, a: { en: 'If you smell burning or see ice, turn the system off at the thermostat. If a water heater is leaking, close the cold-water valve on top and switch off its breaker or set the gas valve to "pilot".', es: 'Si huele a quemado o ve hielo, apague el sistema en el termostato. Si un calentador gotea, cierre la válvula de agua fría de arriba y apague su breaker o ponga la válvula de gas en "pilot".' } },
-      { q: { en: 'Is after-hours service priced differently?', es: '¿El servicio fuera de horario tiene otro precio?' }, a: { en: 'After-hours rates: [PENDIENTE – emergency rate policy].', es: 'Tarifas fuera de horario: [PENDIENTE – política de tarifas de emergencia].' } },
+      { q: { en: 'Is after-hours service priced differently?', es: '¿El servicio fuera de horario tiene otro precio?' }, a: { en: 'After-hours rates: [PENDIENTE – emergency rate policy]. Maintenance plan members save 15% on every emergency call.', es: 'Tarifas fuera de horario: [PENDIENTE – política de tarifas de emergencia]. Los miembros de un plan ahorran 15% en cada emergencia.' } },
     ],
   },
 ];

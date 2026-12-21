@@ -1,79 +1,67 @@
-/** Service-request form: visual selector, validation, JSON POST to PUBLIC_FORM_ENDPOINT. */
-export function initForm() {
-  const form = document.querySelector<HTMLFormElement>('[data-request]');
-  if (!form) return;
-  const t = JSON.parse(form.querySelector('[data-form-i18n]')!.textContent || '{}');
-  const status = form.querySelector<HTMLElement>('[data-status]')!;
-  const sos = form.querySelector<HTMLElement>('[data-sos]')!;
-  const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const label = submit.querySelector<HTMLElement>('.btn__label')!;
-  const endpoint = form.getAttribute('action') || '';
+/**
+ * Lead forms: validation + submission.
+ * Default: Netlify Forms (urlencoded POST to "/", form-name field included).
+ * If the form has data-endpoint (PUBLIC_FORM_ENDPOINT), POST JSON there instead.
+ */
+export type SubmitResult = { ok: boolean };
 
-  form.addEventListener('change', (e) => {
-    const el = e.target as HTMLInputElement;
-    if (el.name === 'urgency') sos.hidden = el.value !== 'emergency';
-    const fs = el.closest('fieldset');
-    if (fs) { const err = fs.querySelector<HTMLElement>(':scope > [data-err]'); if (err) err.textContent = ''; }
-  });
-  form.querySelector<HTMLInputElement>('[name="zip"]')?.addEventListener('input', (e) => {
-    const i = e.target as HTMLInputElement; i.value = i.value.replace(/\D/g, '').slice(0, 5);
-  });
+export async function submitForm(form: HTMLFormElement, extra: Record<string, string> = {}): Promise<SubmitResult> {
+  const fd = new FormData(form);
+  Object.entries(extra).forEach(([k, v]) => fd.set(k, v));
+  if (fd.get('bot-field')) return { ok: true };
+  const endpoint = form.dataset.endpoint;
+  try {
+    const res = endpoint
+      ? await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(fd.entries())) })
+      : await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd as unknown as Record<string, string>).toString() });
+    return { ok: res.ok };
+  } catch {
+    return { ok: false };
+  }
+}
 
-  const setErr = (name: string, msg: string) => {
+export function validateLead(form: HTMLFormElement, t: Record<string, string>) {
+  let first: HTMLElement | null = null;
+  const set = (name: string, msg: string) => {
     const input = form.elements.namedItem(name) as HTMLInputElement | null;
-    const wrap = input?.closest('.in');
+    const wrap = input?.closest('.field');
     if (!input || !wrap) return;
     wrap.classList.toggle('is-invalid', !!msg);
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     const em = wrap.querySelector<HTMLElement>('[data-err]');
-    if (em) { em.textContent = msg; em.id = `${name}-err`; input.setAttribute('aria-describedby', em.id); }
+    if (em) { em.textContent = msg; em.id = `${input.id}-err`; input.setAttribute('aria-describedby', em.id); }
+    if (msg && !first) first = input;
   };
+  const v = (n: string) => String((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+  if (form.elements.namedItem('name')) set('name', v('name') ? '' : t.required);
+  if (form.elements.namedItem('phone')) set('phone', v('phone').replace(/\D/g, '').length >= 10 ? '' : t.invalidPhone);
+  if (form.elements.namedItem('zip')) set('zip', /^\d{5}$/.test(v('zip')) ? '' : t.invalidZip);
+  return first as HTMLElement | null;
+}
 
-  const validate = () => {
-    let first: HTMLElement | null = null;
-    const fd = new FormData(form);
-    const mark = (el: HTMLElement | null) => { if (!first && el) first = el; };
-    form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-required]').forEach((fs) => {
-      const name = fs.querySelector<HTMLInputElement>('input')!.name;
-      const err = fs.querySelector<HTMLElement>(':scope > [data-err]')!;
-      if (!fd.get(name)) { err.textContent = t.needOne; mark(fs.querySelector('input')); } else err.textContent = '';
+export function initForms() {
+  document.querySelectorAll<HTMLFormElement>('form[data-lead]').forEach((form) => {
+    const t = JSON.parse(form.querySelector('[data-form-i18n]')?.textContent || '{}');
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = btn.querySelector<HTMLElement>('.btn__label')!;
+    const zip = form.elements.namedItem('zip') as HTMLInputElement | null;
+    zip?.addEventListener('input', () => { zip.value = zip.value.replace(/\D/g, '').slice(0, 5); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'lf__status'; status.textContent = '';
+      const bad = validateLead(form, t);
+      if (bad) { bad.focus(); return; }
+      btn.disabled = true; label.textContent = t.sending;
+      const { ok } = await submitForm(form, { page: location.pathname });
+      btn.disabled = false; label.textContent = t.submit;
+      if (ok) {
+        const urgent = (form.elements.namedItem('urgency') as RadioNodeList | null)?.value === 'emergency';
+        status.textContent = urgent ? t.successEmergency : t.success; status.classList.add('is-ok');
+        form.querySelectorAll<HTMLInputElement>('input[name="name"], input[name="phone"], input[name="zip"]').forEach((i) => (i.value = ''));
+      } else {
+        status.textContent = t.error; status.classList.add('is-err');
+      }
     });
-    const v = (n: string) => String(fd.get(n) || '').trim();
-    setErr('name', v('name') ? '' : t.required); if (!v('name')) mark(form.elements.namedItem('name') as HTMLElement);
-    const zipOk = /^\d{5}$/.test(v('zip'));
-    setErr('zip', zipOk ? '' : t.invalidZip); if (!zipOk) mark(form.elements.namedItem('zip') as HTMLElement);
-    const phone = v('phone').replace(/\D/g, ''), email = v('email');
-    const phoneOk = !phone || phone.length >= 10;
-    const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-    setErr('phone', phoneOk ? (phone || email ? '' : t.needContact) : t.invalidPhone);
-    setErr('email', emailOk ? '' : t.invalidEmail);
-    if (!phoneOk || (!phone && !email)) mark(form.elements.namedItem('phone') as HTMLElement);
-    if (!emailOk) mark(form.elements.namedItem('email') as HTMLElement);
-    return first as HTMLElement | null;
-  };
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    status.className = 'rq__status';
-    const bad = validate();
-    if (bad) { bad.focus(); return; }
-    const fd = new FormData(form);
-    if (fd.get('_gotcha')) return; // bot
-    if (!endpoint) { status.textContent = t.notConfigured; status.classList.add('is-err'); return; }
-    submit.disabled = true; label.textContent = t.sending;
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(Object.fromEntries(fd.entries())),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset(); sos.hidden = true;
-      status.textContent = t.success; status.classList.add('is-ok');
-    } catch {
-      status.textContent = t.error; status.classList.add('is-err');
-    } finally {
-      submit.disabled = false; label.textContent = t.submit;
-    }
   });
 }

@@ -1,0 +1,86 @@
+---
+import { t, paths, type Lang } from '../../i18n';
+import { chartData as C, coveredCities, hq } from '../../lib/geo';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const cv = d.coverage;
+const f = (n: number) => n.toFixed(1);
+---
+<section class="cov section" id="coverage" aria-labelledby="cov-h">
+  <div class="wrap cov__in">
+    <div class="cov__side">
+      <p class="eyebrow" data-reveal>{cv.eyebrow}</p>
+      <h2 id="cov-h" class="h2" data-split-lines>{cv.h2}</h2>
+      <p class="lead" data-reveal>{cv.p}</p>
+      <form class="zip card" data-zip novalidate data-reveal>
+        <label for="zip-in">{cv.zipLabel}</label>
+        <div class="zip__row">
+          <input id="zip-in" name="zipcheck" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder={cv.zipPlaceholder} />
+          <button class="btn" type="submit">{cv.zipButton}</button>
+        </div>
+        <p class="zip__out" data-zip-out aria-live="polite"></p>
+        <script type="application/json" data-zip-i18n set:html={JSON.stringify({ inside: cv.zipInside, outside: cv.zipOutside, unknown: cv.zipUnknown, invalid: cv.zipInvalid, loading: cv.zipLoading })} />
+      </form>
+      <h3 class="cov__ct">{cv.citiesTitle}</h3>
+      <ol class="cov__cities">
+        {coveredCities.map((c, i) => <li data-city-li={i}><a href={paths.area(lang, c.slug)}><span>{c.name}</span><span>{c.miles} {cv.mi}</span></a></li>)}
+      </ol>
+    </div>
+    <figure class="cov__map card">
+      <svg viewBox={`0 0 ${C.width} ${C.height}`} role="img" aria-labelledby="chart-t">
+        <title id="chart-t">{cv.chartTitle}</title>
+        <defs><clipPath id="chart-clip"><rect width={C.width} height={C.height} rx="18" /></clipPath></defs>
+        <g clip-path="url(#chart-clip)">
+          <rect width={C.width} height={C.height} fill="#cfeaf8" />
+          {[46, 30, 16].map((w) => (<><path d={C.land} fill="none" stroke="#a9d8f0" stroke-width={w} stroke-linejoin="round" /><path d={C.land} fill="none" stroke="#cfeaf8" stroke-width={w - 2} stroke-linejoin="round" /></>))}
+          <path d={C.land} fill="#fff6e6" stroke="#7aa9c8" stroke-width="1.4" stroke-linejoin="round" />
+          <path d={C.borders} fill="none" stroke="#9bb3c6" stroke-width="1.2" stroke-dasharray="6 5" />
+        </g>
+        <g transform={`translate(${f(hq.x)} ${f(hq.y)})`}>
+          <g data-ring><circle r={f(hq.r100)} fill="rgb(31 111 184 / .1)" stroke="#1f6fb8" stroke-width="3" /></g>
+        </g>
+        {coveredCities.map((c, i) => (
+          <g class="city" data-city={i} data-mi={c.miles} transform={`translate(${f(c.x)} ${f(c.y)})`}>
+            <circle r="10" class="city__dot" />
+            <text x={c.label === 'l' ? -16 : 16} y="6" text-anchor={c.label === 'l' ? 'end' : 'start'} class="city__name">{c.name}</text>
+          </g>
+        ))}
+        <g transform={`translate(${f(hq.x)} ${f(hq.y)})`}>
+          <circle r="16" fill="#e0442a" stroke="#fff" stroke-width="4" />
+          <text x="-24" y="46" text-anchor="end" class="hq__label">{cv.hq}</text>
+        </g>
+      </svg>
+      <figcaption>{cv.ring}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .cov__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .cov__side { display: grid; gap: 14px; }
+  .zip { display: grid; gap: 8px; padding: 18px; }
+  .zip label { font-weight: 700; color: var(--navy); }
+  .zip__row { display: flex; gap: 8px; }
+  .zip input { flex: 1; min-width: 0; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line-strong); font-size: 18px; letter-spacing: .12em; }
+  .zip input:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgb(31 111 184 / .15); }
+  .zip__out { font-size: .94rem; color: var(--ink-2); }
+  .zip__out:empty { display: none; }
+  :global(.zip__out.is-in) { color: var(--ok); font-weight: 600; }
+  :global(.zip__out.is-out) { color: #a92d17; font-weight: 600; }
+  .cov__ct { font-family: var(--f-body); font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-top: 8px; }
+  .cov__cities { columns: 2; column-gap: 18px; }
+  .cov__cities li { break-inside: avoid; }
+  .cov__cities a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: .92rem; color: var(--ink-2); }
+  .cov__cities a span:last-child { color: var(--blue); font-weight: 700; font-size: .82rem; }
+  :global(.cov__cities li.is-lit) a span:first-child { color: var(--navy); font-weight: 600; }
+  .cov__map { margin: 0; padding: 10px; display: grid; gap: 6px; }
+  .cov__map svg { width: 100%; height: auto; }
+  .cov__map figcaption { text-align: center; font-weight: 700; color: var(--blue); font-size: .9rem; }
+  .city__dot { fill: #9bb3c6; stroke: #fff; stroke-width: 3; transition: fill .4s; }
+  .city__name { font-family: var(--f-body); font-size: 26px; font-weight: 600; fill: #5b6e84; paint-order: stroke; stroke: #fff6e6; stroke-width: 6px; transition: fill .4s; }
+  :global(.city.is-lit) .city__dot { fill: #f7941d; }
+  :global(.city.is-lit) .city__name { fill: #0b2545; }
+  .hq__label { font-family: var(--f-body); font-size: 30px; font-weight: 800; fill: #0b2545; paint-order: stroke; stroke: #fff6e6; stroke-width: 7px; }
+  @media (max-width: 900px) { .cov__in { grid-template-columns: 1fr; } .city__name { display: none; } }
+  :global(html.reduce-motion) .city__dot { fill: #f7941d; }
+</style>

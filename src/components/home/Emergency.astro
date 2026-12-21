@@ -1,0 +1,72 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, fill, type Lang } from '../../i18n';
+import { business, isPending, telHref, smsHref } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const E = d.emergency;
+---
+<section class="emg" id="emergency" aria-labelledby="emg-h">
+  <div class="emg__bg" data-emg-bg><Picture name="v2-storm" alt={E.alt} mobile /></div>
+  <canvas class="emg__rain" data-rain aria-hidden="true"></canvas>
+  <div class="emg__flash" data-flash aria-hidden="true"></div>
+  <div class="emg__shade" aria-hidden="true"></div>
+  <div class="wrap emg__in">
+    <div class="emg__copy">
+      <p class="emg__eyebrow" data-reveal><span class="emg__dot"></span>{E.eyebrow} · {E.time}</p>
+      <h2 id="emg-h" class="h2" data-split-lines>{E.h2}</h2>
+      <p class="emg__p" data-reveal>{E.p}</p>
+      <div class="emg__ctas" data-reveal>
+        <a class="btn btn--signal emg__call" href={telHref()} data-call><Icon name="call" size={22} />{E.button}</a>
+        <a class="emg__sms" href={smsHref()}>{E.text} →</a>
+      </div>
+      {isPending(business.phone) && <p class="emg__num"><span class="pending">{business.phone}</span></p>}
+    </div>
+    <aside class="emg__side" data-reveal>
+      <a class="emg__member" href="#plans">
+        <span class="emg__pct"><b>{business.memberEmergencyDiscount}%</b><small>OFF</small></span>
+        <span>{fill(E.member, { n: business.memberEmergencyDiscount })}<strong>{E.memberCta} →</strong></span>
+      </a>
+      <div class="emg__wait">
+        <h3>{E.waitTitle}</h3>
+        <ol>{E.wait.map((w) => <li>{w}</li>)}</ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .emg { position: relative; isolation: isolate; overflow: clip; color: #fff; padding-block: clamp(80px, 12vw, 150px); }
+  .emg__bg { position: absolute; inset: -8% 0; z-index: -3; }
+  .emg__bg :global(picture), .emg__bg :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .emg__rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+  .emg__flash { position: absolute; inset: 0; z-index: -2; background: radial-gradient(70% 60% at 80% 10%, rgb(220 235 255 / .85), transparent 70%); opacity: 0; mix-blend-mode: screen; pointer-events: none; }
+  .emg__shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, rgb(8 20 40 / .9) 0%, rgb(8 20 40 / .65) 45%, rgb(8 20 40 / .2) 80%); }
+  .emg__in { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 64px); align-items: end; }
+  .emg__copy { display: grid; gap: 18px; }
+  .emg__eyebrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: #ffb3a3; }
+  .emg__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); animation: ping 1.8s var(--ease-out) infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(224 68 42 / .7); } 80%, 100% { box-shadow: 0 0 0 12px rgb(224 68 42 / 0); } }
+  .emg h2 { color: #fff; max-width: 16ch; }
+  .emg__p { font-size: var(--t-lead); color: #e3edf7; max-width: 42ch; }
+  .emg__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .emg__call { min-height: 64px; padding-inline: 2em; font-size: 1.2rem; }
+  .emg__sms { color: #fff; font-weight: 600; }
+  .emg__num .pending { color: #ffe0b8; background: rgb(247 148 29 / .25); }
+  .emg__side { display: grid; gap: 14px; }
+  .emg__member { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; padding: 18px; border-radius: var(--radius); background: linear-gradient(135deg, var(--sun), var(--gold)); color: var(--navy); text-decoration: none; box-shadow: 0 20px 50px -20px rgb(247 148 29 / .9); }
+  .emg__pct { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--navy); color: #fff; line-height: 1; }
+  .emg__pct b { font-family: var(--f-display); font-size: 1.9rem; }
+  .emg__pct small { font-weight: 800; font-size: .7rem; letter-spacing: .1em; margin-top: -10px; }
+  .emg__member span:last-child { font-weight: 600; }
+  .emg__member strong { display: block; margin-top: 4px; }
+  .emg__wait { padding: 16px 18px; border-radius: var(--radius); background: rgb(8 20 40 / .6); border: 1px solid rgb(255 255 255 / .18); backdrop-filter: blur(6px); }
+  .emg__wait h3 { color: var(--gold); font-family: var(--f-body); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .emg__wait ol { display: grid; gap: 6px; font-size: .9rem; color: #dbe6f3; list-style: decimal; padding-left: 18px; }
+  @media (max-width: 900px) {
+    .emg__in { grid-template-columns: 1fr; }
+    .emg__shade { background: linear-gradient(to bottom, rgb(8 20 40 / .55), rgb(8 20 40 / .9)); }
+  }
+</style>

@@ -1,12 +1,10 @@
 ---
 import '@fontsource-variable/fraunces/opsz.css';
 import '@fontsource-variable/instrument-sans/wght.css';
-import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
 import Header from '../components/ui/Header.astro';
 import Footer from '../components/ui/Footer.astro';
 import StickyCall from '../components/ui/StickyCall.astro';
-import Cursor from '../components/ui/Cursor.astro';
 import { t, altPath, type Lang } from '../i18n';
 import { businessSchema } from '../lib/schema';
 import { business } from '../config/business';
@@ -42,8 +40,9 @@ const ld = [businessSchema(lang), ...schema];
     <link rel="alternate" hreflang="en-US" href={site + enPath} />
     <link rel="alternate" hreflang="es-US" href={site + esPath} />
     <link rel="alternate" hreflang="x-default" href={site + enPath} />
-    <meta name="theme-color" content="#0e2a3b" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/brand/emblem-96.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/brand/emblem-192.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
@@ -65,15 +64,12 @@ const ld = [businessSchema(lang), ...schema];
   </head>
   <body>
     <a class="skip" href="#main">{d.nav.skip}</a>
-    <slot name="loader" />
     <Header lang={lang} home={home} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer lang={lang} />
     <StickyCall lang={lang} />
-    <Cursor />
-    <div class="grain" aria-hidden="true"></div>
     <script>
       import '../scripts/site.ts';
     </script>

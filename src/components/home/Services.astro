@@ -1,0 +1,101 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, paths, type Lang } from '../../i18n';
+import { business, usd } from '../../config/business';
+import { services } from '../../data/services';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const S = d.services;
+const P = business.prices;
+const thumbs: Record<string, string> = { tuneUp: 'v2-p4-clean', waterHeaterFlush: 'v2-water-heater', diagnostic: 'v2-comfort' };
+const residential = services.filter((s) => s.group !== 'commercial');
+---
+<section class="svc section" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <header class="svc__head">
+      <p class="eyebrow" data-reveal>{S.eyebrow}</p>
+      <h2 id="svc-h" class="h2" data-split-lines>{S.h2}</h2>
+      <p class="lead" data-reveal>{S.p}</p>
+    </header>
+
+    <div class="svc__grid">
+      <article class="svc__feat card" data-svc-feat>
+        <div class="svc__featimg" data-clip><Picture name="v2-crew" alt={S.featured.img} sizes="(max-width: 900px) 100vw, 55vw" /></div>
+        <div class="svc__featbody">
+          <h3>{S.featured.title}</h3>
+          <p>{S.featured.text}</p>
+          <div class="svc__featfoot">
+            <p class="from"><small>{S.from}</small><b data-count={P.diagnostic}>{usd(P.diagnostic)}</b><i>{S.featured.price}</i></p>
+            <a class="btn" href="#book"><span class="btn__label">{d.lead.submit}</span><Icon name="arrow" class="arrow" size={16} /></a>
+          </div>
+        </div>
+      </article>
+
+      <ul class="svc__list">
+        {S.items.map((it) => {
+          const price = P[it.key as keyof typeof P];
+          return (
+            <li class="svc__item card" data-svc-item>
+              <a href={paths.service(lang, it.slug)}>
+                <div class="svc__thumb"><Picture name={thumbs[it.key]} alt="" sizes="160px" /></div>
+                <div class="svc__txt">
+                  <h3>{it.title}</h3>
+                  <p>{it.text}</p>
+                  <p class="from"><small>{S.from}</small><b data-count={price}>{usd(price)}</b><i>{it.price}</i></p>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+
+    <a class="svc__diag" href={paths.diagnose(lang)} data-reveal>
+      <Icon name="diagnose" size={52} class="svc__diagicon" />
+      <span><strong>{S.diagnose.title}</strong> {S.diagnose.text}</span>
+      <span class="btn btn--ghost">{S.diagnose.cta}<Icon name="arrow" class="arrow" size={16} /></span>
+    </a>
+
+    <nav class="svc__all" aria-label={S.more} data-reveal>
+      {residential.map((s) => <a href={paths.service(lang, s.slug)}>{s.title[lang]}</a>)}
+    </nav>
+  </div>
+</section>
+
+<style>
+  .svc__head { display: grid; gap: 14px; max-width: 760px; margin-bottom: clamp(32px, 4vw, 56px); }
+  .svc__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gutter); align-items: stretch; }
+  .svc__feat { overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .svc__featimg { aspect-ratio: 16 / 9; overflow: hidden; }
+  .svc__featimg :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .svc__featbody { padding: clamp(20px, 2.4vw, 32px); display: grid; gap: 12px; align-content: start; }
+  .svc__featbody h3 { font-size: var(--t-h3); }
+  .svc__featbody > p { color: var(--ink-2); }
+  .svc__featfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .svc__feat .from b { font-size: 2.2em; color: var(--blue); }
+  .svc__list { display: grid; gap: var(--gutter); }
+  .svc__item a { display: grid; grid-template-columns: 132px 1fr; gap: 16px; padding: 12px; text-decoration: none; height: 100%; align-items: center; border-radius: var(--radius); transition: transform .45s var(--ease-out); }
+  .svc__item a:hover { transform: translateY(-3px); }
+  .svc__thumb { aspect-ratio: 1; border-radius: 12px; overflow: hidden; }
+  .svc__thumb :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .svc__txt { display: grid; gap: 4px; }
+  .svc__txt h3 { font-size: 1.25rem; }
+  .svc__txt > p:not(.from) { font-size: .92rem; color: var(--ink-2); line-height: 1.45; }
+  .svc__diag {
+    margin-top: var(--gutter); display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; text-decoration: none;
+    padding: clamp(18px, 2.4vw, 28px); border-radius: var(--radius); background: linear-gradient(120deg, var(--sun), var(--gold)); color: var(--navy);
+    box-shadow: 0 18px 40px -22px rgb(247 148 29 / .9);
+  }
+  .svc__diag strong { font-family: var(--f-display); font-size: 1.3rem; display: block; margin-bottom: 2px; }
+  :global(.svc__diagicon) { color: var(--navy); }
+  .svc__all { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .svc__all a { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); text-decoration: none; font-size: .88rem; font-weight: 600; color: var(--navy); }
+  .svc__all a:hover { border-color: var(--blue); color: var(--blue); }
+  @media (max-width: 900px) {
+    .svc__grid { grid-template-columns: 1fr; }
+    .svc__item a { grid-template-columns: 96px 1fr; }
+    .svc__diag { grid-template-columns: 1fr; text-align: left; }
+  }
+</style>

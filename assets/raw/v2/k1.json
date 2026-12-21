@@ -1,0 +1,24 @@
+[
+  {
+    "created_at": "2026-12-21T20:47:53.665016Z",
+    "display_name": "GPT Image 2.6",
+    "id": "1e66b861-114a-4686-aeab-93f50b57ea6a",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_204753_1e66b861-114a-4686-aeab-93f50b57ea6a_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Golden-hour view across Charleston Harbor: a classic white-and-black striped lighthouse on a rocky point at the far left, a long cable-stayed bridge with two diamond-shaped towers spanning the water in the middle distance, sabal palm trees on the right shore, a few sailboats, sparkling blue water in the foreground, warm orange and gold sunset glow low in a clear blue sky, wide 16:9 composition with the left half of the sky calm and open for a headline. Bright cinematic commercial photograph, 35mm lens, Charleston South Carolina Lowcountry, clear golden-hour or bright late-morning sunlight, vivid but natural color: deep ocean blue, clear sky blue, crisp white, warm sunset orange and gold accents, high dynamic range, crisp detail, clean and optimistic, photoreal, editorial composition with clear negative space. No text, no watermark, no signage, no close-up faces.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_204753_1e66b861-114a-4686-aeab-93f50b57ea6a.png",
+    "status": "completed"
+  }
+]

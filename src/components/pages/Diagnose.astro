@@ -1,0 +1,163 @@
+---
+/**
+ * Free diagnosis landing page.
+ * Step 1 captures the lead first (Netlify form "lead", source=diagnose), so nothing is lost if they stop.
+ * Step 2 asks about the equipment (Netlify form "diagnosis") and shows an instant recommendation.
+ */
+import Base from '../../layouts/Base.astro';
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, fill, type Lang } from '../../i18n';
+import { business, usd, telHref } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const D = d.diagnose;
+const L = d.lead;
+const i18n = {
+  required: L.required, invalidPhone: L.invalidPhone, invalidZip: L.invalidZip, saving: D.saving, continue: D.continue,
+  verdicts: D.verdicts, reasons: D.reasons, tons: D.tons, error: L.error,
+};
+---
+<Base lang={lang} title={D.title} description={D.lead}>
+  <section class="dg">
+    <div class="dg__bg"><Picture name="v2-p3-diagnose" alt="" eager /></div>
+    <div class="dg__shade" aria-hidden="true"></div>
+    <div class="wrap dg__in">
+      <header class="dg__head">
+        <p class="dg__kicker"><Icon name="diagnose" size={22} /> {D.title}</p>
+        <h1>{D.title}</h1>
+        <p>{D.lead}</p>
+        <ol class="dg__steps" aria-hidden="true"><li class="is-on" data-dot="1">1</li><li data-dot="2">2</li><li data-dot="3"><Icon name="check" size={16} /></li></ol>
+      </header>
+
+      <div class="dg__card card">
+        <!-- Step 1: contact (lead captured here) -->
+        <form class="dg__step" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-diag-1 novalidate
+          data-endpoint={business.formEndpoint || undefined}>
+          <input type="hidden" name="form-name" value="lead" />
+          <input type="hidden" name="source" value="diagnose" />
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="service" value="diagnosis" />
+          <input type="hidden" name="urgency" value="flexible" />
+          <p class="dg__hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <p class="dg__count">{D.step} 1 {D.of} 2</p>
+          <h2>{D.s1Title}</h2>
+          <p class="muted">{D.s1Sub}</p>
+          <div class="dg__grid">
+            <label class="field dg__full"><span>{L.name}</span><input id="dg-name" name="name" autocomplete="name" required /><em data-err></em></label>
+            <label class="field"><span>{L.phone}</span><input id="dg-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required /><em data-err></em></label>
+            <label class="field"><span>{L.zip}</span><input id="dg-zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required /><em data-err></em></label>
+            <label class="field dg__full"><span>{D.email}</span><input id="dg-email" name="email" type="email" autocomplete="email" /></label>
+          </div>
+          <button class="btn btn--sun" type="submit"><span class="btn__label">{D.continue}</span><Icon name="arrow" class="arrow" size={16} /></button>
+          <p class="dg__status" data-status role="status" aria-live="polite"></p>
+          <p class="dg__privacy">{L.privacy}</p>
+        </form>
+
+        <!-- Step 2: equipment questions -->
+        <form class="dg__step" name="diagnosis" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-diag-2 hidden novalidate
+          data-endpoint={business.formEndpoint || undefined}>
+          <input type="hidden" name="form-name" value="diagnosis" />
+          <input type="hidden" name="lang" value={lang} />
+          <input type="hidden" name="name" /><input type="hidden" name="phone" /><input type="hidden" name="zip" /><input type="hidden" name="email" />
+          <input type="hidden" name="verdict" /><input type="hidden" name="tons_estimate" />
+          <p class="dg__hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <p class="dg__count">{D.step} 2 {D.of} 2</p>
+          <h2 tabindex="-1">{D.s2Title}</h2>
+          <fieldset class="dg__pick"><legend>{D.equipment}</legend>
+            <div class="dg__opts dg__opts--4">{D.equipmentOpts.map(([v, l], i) => (
+              <label><input type="radio" name="equipment" value={v} checked={i === 0} /><span><Icon name={v === 'waterheater' ? 'waterheater' : v === 'heatpump' ? 'heatpump' : 'ac'} size={30} />{l}</span></label>
+            ))}</div>
+          </fieldset>
+          <fieldset class="dg__pick"><legend>{D.age}</legend>
+            <div class="dg__opts dg__opts--5">{D.ageOpts.map(([v, l], i) => <label><input type="radio" name="age" value={v} checked={i === 4} /><span>{l}</span></label>)}</div>
+          </fieldset>
+          <div class="dg__sizes" data-only="hvac">
+            <label class="field"><span>{D.size}</span>
+              <select name="size">{D.sizeOpts.map(([v, l]) => <option value={v} selected={v === ''}>{l}</option>)}</select>
+            </label>
+            <label class="field"><span>{D.sqft}</span><input name="sqft" inputmode="numeric" placeholder="1,800" /></label>
+          </div>
+          <fieldset class="dg__pick"><legend>{D.symptoms}</legend>
+            <div class="dg__chips" data-only="hvac">{D.symptomsHvac.map(([v, l]) => <label><input type="checkbox" name="symptoms" value={v} /><span>{l}</span></label>)}</div>
+            <div class="dg__chips" data-only="wh" hidden>{D.symptomsWh.map(([v, l]) => <label><input type="checkbox" name="symptoms" value={v} /><span>{l}</span></label>)}</div>
+          </fieldset>
+          <label class="dg__check" data-only="hvac"><input type="checkbox" name="r22" value="yes" /><span>{D.r22}</span></label>
+          <div class="dg__actions">
+            <button class="btn" type="submit"><span class="btn__label">{D.getResult}</span><Icon name="arrow" class="arrow" size={16} /></button>
+          </div>
+        </form>
+
+        <!-- Result -->
+        <div class="dg__step dg__result" data-diag-result hidden>
+          <p class="dg__count"><Icon name="check" size={16} /> {D.saved}</p>
+          <h2 tabindex="-1">{D.resultTitle}</h2>
+          <p class="dg__verdict" data-verdict></p>
+          <ul class="dg__reasons" data-reasons></ul>
+          <p class="dg__tons" data-tons hidden></p>
+          <div class="dg__actions">
+            <a class="btn btn--sun" href={`${lang === 'es' ? '/es/' : '/'}#book`}>{fill(D.book, { diag: usd(business.prices.diagnostic) })}</a>
+            <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={18} />{d.nav.call}</a>
+          </div>
+          <p class="dg__privacy">{D.disclaimer}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="dg-i18n" set:html={JSON.stringify(i18n)} />
+  <script>
+    import { initDiagnose } from '../../scripts/diagnose';
+    initDiagnose();
+  </script>
+</Base>
+
+<style>
+  .dg { position: relative; isolation: isolate; padding-block: clamp(40px, 6vw, 88px) clamp(64px, 8vw, 110px); }
+  .dg__bg { position: absolute; inset: 0 0 auto; height: min(70vh, 620px); z-index: -2; }
+  .dg__bg :global(picture), .dg__bg :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .dg__shade { position: absolute; inset: 0 0 auto; height: min(70vh, 620px); z-index: -1; background: linear-gradient(100deg, rgb(11 37 69 / .88), rgb(11 37 69 / .45) 60%, rgb(11 37 69 / .2)), linear-gradient(to bottom, transparent 70%, var(--sand)); }
+  .dg__in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+  .dg__head { color: #fff; display: grid; gap: 14px; padding-top: 4vh; }
+  .dg__kicker { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--gold); }
+  .dg__head h1 { color: #fff; font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem); }
+  .dg__head > p { font-size: var(--t-lead); color: #eaf3fb; max-width: 38ch; }
+  .dg__steps { display: flex; gap: 8px; margin-top: 8px; }
+  .dg__steps li { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: rgb(255 255 255 / .2); color: #fff; }
+  .dg__steps li.is-on { background: var(--gold); color: var(--navy); }
+  .dg__card { padding: clamp(20px, 3vw, 36px); }
+  .dg__step { display: grid; gap: 14px; }
+  .dg__step h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem); }
+  .dg__count { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; font-size: .85rem; color: var(--blue); }
+  .dg__hp { position: absolute; left: -9999px; }
+  .dg__grid, .dg__sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dg__full { grid-column: 1 / -1; }
+  .dg__pick { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .dg__pick legend { font-weight: 700; font-size: .92rem; color: var(--navy); margin-bottom: 8px; padding: 0; }
+  .dg__opts { display: grid; gap: 8px; }
+  .dg__opts--4 { grid-template-columns: repeat(4, 1fr); }
+  .dg__opts--5 { grid-template-columns: repeat(5, 1fr); }
+  .dg__opts label, .dg__chips label, .dg__check { position: relative; cursor: pointer; }
+  .dg__opts input, .dg__chips input, .dg__check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .dg__opts span { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 52px; padding: 10px 8px; text-align: center; border-radius: 12px; border: 1.5px solid var(--line-strong); font-size: .86rem; font-weight: 600; line-height: 1.15; transition: background-color .25s, color .25s, border-color .25s; }
+  .dg__opts span :global(svg) { color: var(--blue); }
+  .dg__opts input:checked + span { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .dg__opts input:checked + span :global(svg) { color: var(--gold); }
+  .dg__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dg__chips span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); font-size: .88rem; font-weight: 600; transition: background-color .25s, color .25s; }
+  .dg__chips input:checked + span { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .dg__check span::before { content: ''; display: inline-block; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--line-strong); margin-right: 10px; vertical-align: -4px; }
+  .dg__check input:checked + span::before { background: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 3px #fff; }
+  .dg__opts input:focus-visible + span, .dg__chips input:focus-visible + span, .dg__check input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .dg__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dg__status { font-weight: 600; color: var(--signal); }
+  .dg__status:empty { display: none; }
+  .dg__privacy { font-size: .82rem; color: var(--muted); }
+  .dg__verdict { font-family: var(--f-display); font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); font-weight: 700; color: var(--blue); line-height: 1.1; }
+  .dg__reasons { display: grid; gap: 8px; color: var(--ink-2); }
+  .dg__reasons li { padding-left: 22px; position: relative; }
+  .dg__reasons li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--sun); }
+  .dg__tons { padding: 12px 14px; border-radius: 12px; background: var(--sky-soft); color: var(--navy); font-weight: 600; }
+  @media (max-width: 960px) { .dg__in { grid-template-columns: 1fr; } .dg__head { padding-top: 0; } }
+  @media (max-width: 600px) { .dg__opts--4 { grid-template-columns: repeat(2, 1fr); } .dg__opts--5 { grid-template-columns: repeat(2, 1fr); } .dg__grid, .dg__sizes { grid-template-columns: 1fr; } }
+</style>

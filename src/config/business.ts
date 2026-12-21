@@ -55,12 +55,24 @@ export const business = {
     insured: '[PENDIENTE – insurance statement]',
   },
 
-  /** Maintenance plan prices and perks. Shown on the plan cards. */
-  plans: {
-    residential: { price: '[PENDIENTE – price]', perk: '[PENDIENTE – member perk, e.g. repair discount]' },
-    residentialPlus: { price: '[PENDIENTE – price]', perk: '[PENDIENTE – member perk]' },
-    commercial: { price: '[PENDIENTE – priced per site / per RTU]', perk: '[PENDIENTE – response-time commitment]' },
+  /**
+   * "From" prices shown on the site — always the lowest price, to get attention.
+   * Suggested starting points for the Charleston market (Dec 2026). Edit freely; numbers only.
+   */
+  prices: {
+    diagnostic: 89, // service call / diagnostic visit
+    tuneUp: 99, // AC or heat pump tune-up
+    waterHeaterFlush: 119,
+    smallBusinessDiagnostic: 129,
   },
+
+  /** Maintenance plans (residential). Monthly "from" price; members get the emergency discount below. */
+  plans: {
+    basic: { monthly: 14.99 }, // one AC / heat pump system
+    plus: { monthly: 21.99 }, // system + water heater
+  },
+  /** Member discount on emergency / after-hours calls, in percent. */
+  memberEmergencyDiscount: 15,
 
   social: {
     googleBusiness: '', // [PENDIENTE] – Google Business Profile URL
@@ -68,9 +80,16 @@ export const business = {
     instagram: '',
   },
 
-  /** Form submissions are POSTed (JSON) here. Set PUBLIC_FORM_ENDPOINT in .env (Formspree, Resend proxy, webhook…). */
+  /**
+   * Leads: the forms use Netlify Forms (see the Forms tab of the Netlify site; add an email
+   * notification there when you have an address). To use another service instead, set
+   * PUBLIC_FORM_ENDPOINT and the forms POST JSON to it.
+   */
   formEndpoint: import.meta.env.PUBLIC_FORM_ENDPOINT ?? '',
 } as const;
+
+/** "$89", "$14.99" */
+export const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 export const telHref = () => (business.phoneE164 ? `tel:${business.phoneE164}` : '#contact');
 export const smsHref = () => {

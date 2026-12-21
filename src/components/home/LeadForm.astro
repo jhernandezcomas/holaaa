@@ -1,0 +1,69 @@
+---
+/**
+ * Quick lead form. Netlify Forms picks up `data-netlify` forms at deploy time;
+ * src/scripts/form.ts submits it with fetch (or to PUBLIC_FORM_ENDPOINT if set).
+ */
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n';
+import { business, telHref } from '../../config/business';
+interface Props { lang: Lang; id: string; source: string; title?: string; sub?: string }
+const { lang, id, source, title, sub } = Astro.props;
+const d = t(lang);
+const L = d.lead;
+const i18n = { required: L.required, invalidPhone: L.invalidPhone, invalidZip: L.invalidZip, sending: L.sending, success: L.success, successEmergency: L.successEmergency, error: L.error, submit: L.submit };
+---
+<form class="lf card" name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-lead
+  data-endpoint={business.formEndpoint || undefined} novalidate aria-labelledby={`${id}-t`}>
+  <input type="hidden" name="form-name" value="lead" />
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="lang" value={lang} />
+  <p class="lf__hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+  {title && <h2 id={`${id}-t`} class="lf__title">{title}</h2>}
+  {sub && <p class="lf__sub">{sub}</p>}
+  <div class="lf__grid">
+    <label class="field lf__full"><span>{L.name}</span><input id={`${id}-name`} name="name" autocomplete="name" required /><em data-err></em></label>
+    <label class="field"><span>{L.phone}</span><input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required /><em data-err></em></label>
+    <label class="field"><span>{L.zip}</span><input id={`${id}-zip`} name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required /><em data-err></em></label>
+    <label class="field lf__full"><span>{L.service}</span>
+      <select id={`${id}-service`} name="service">{L.serviceOpts.map(([v, l]) => <option value={v}>{l}</option>)}</select>
+    </label>
+    <fieldset class="lf__urg lf__full">
+      <legend>{L.urgency}</legend>
+      <div>{L.urgencyOpts.map(([v, l], i) => (
+        <label class={v === 'emergency' ? 'is-sos' : ''}><input type="radio" name="urgency" value={v} checked={i === 1} /><span>{l}</span></label>
+      ))}</div>
+    </fieldset>
+  </div>
+  <button class="btn btn--sun lf__submit" type="submit"><span class="btn__label">{L.submit}</span><Icon name="arrow" class="arrow" size={16} /></button>
+  <p class="lf__or">{L.or} <a href={telHref()} data-call><Icon name="call" size={16} /> {d.nav.call}</a></p>
+  <p class="lf__status" data-status role="status" aria-live="polite"></p>
+  <p class="lf__privacy">{L.privacy}</p>
+  <script type="application/json" data-form-i18n set:html={JSON.stringify(i18n)} />
+</form>
+
+<style>
+  .lf { padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 14px; }
+  .lf__hp { position: absolute; left: -9999px; }
+  .lf__title { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+  .lf__sub { color: var(--ink-2); font-size: .95rem; margin-top: -6px; }
+  .lf__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lf__full { grid-column: 1 / -1; }
+  .lf__urg { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .lf__urg legend { font-size: .86rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; padding: 0; }
+  .lf__urg div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .lf__urg label { position: relative; cursor: pointer; }
+  .lf__urg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .lf__urg span { display: grid; place-items: center; min-height: 46px; padding: 6px 8px; text-align: center; border-radius: 12px; border: 1.5px solid var(--line-strong); font-size: .86rem; font-weight: 600; line-height: 1.15; transition: background-color .25s, color .25s, border-color .25s; }
+  .lf__urg input:checked + span { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .lf__urg .is-sos input:checked + span { background: var(--signal); border-color: var(--signal); }
+  .lf__urg input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .lf__submit { width: 100%; }
+  .lf__or { text-align: center; font-size: .92rem; color: var(--muted); }
+  .lf__or a { display: inline-flex; align-items: center; gap: 4px; color: var(--signal); font-weight: 700; text-decoration: none; }
+  .lf__status { font-weight: 600; font-size: .95rem; }
+  .lf__status:empty { display: none; }
+  :global(.lf__status.is-ok) { color: var(--ok); }
+  :global(.lf__status.is-err) { color: var(--signal); }
+  .lf__privacy { font-size: .8rem; color: var(--muted); text-align: center; }
+  @media (max-width: 420px) { .lf__urg span { font-size: .78rem; } }
+</style>

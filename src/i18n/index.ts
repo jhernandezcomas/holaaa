@@ -11,6 +11,7 @@ export const paths = {
   home: (lang: Lang) => `${prefix(lang)}/`,
   service: (lang: Lang, slug: string) => `${prefix(lang)}/services/${slug}/`,
   area: (lang: Lang, slug: string) => `${prefix(lang)}/areas/${slug}/`,
+  diagnose: (lang: Lang) => `${prefix(lang)}/diagnose/`,
 };
 
 /** Path of the same page in the other language. */

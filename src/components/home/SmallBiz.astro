@@ -1,0 +1,33 @@
+---
+import Picture from '../ui/Picture.astro';
+import Icon from '../ui/Icon.astro';
+import { t, paths, type Lang } from '../../i18n';
+import { business, usd } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const B = d.smallBiz;
+---
+<section class="sb section" id="small-business" aria-labelledby="sb-h">
+  <div class="wrap sb__in">
+    <div class="sb__img" data-clip><Picture name="v2-small-business" alt={B.alt} sizes="(max-width: 900px) 100vw, 45vw" /></div>
+    <div class="sb__txt">
+      <p class="eyebrow" data-reveal>{B.eyebrow}</p>
+      <h2 id="sb-h" class="h2" data-split-lines>{B.h2}</h2>
+      <p class="lead" data-reveal>{B.p}</p>
+      <div class="sb__foot" data-reveal>
+        <p class="from"><small>{d.services.from}</small><b>{usd(business.prices.smallBusinessDiagnostic)}</b><i>{B.price}</i></p>
+        <a class="btn btn--ghost" href={paths.service(lang, 'small-business-hvac')}>{B.cta}<Icon name="arrow" class="arrow" size={16} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .sb__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .sb__img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 3; box-shadow: var(--shadow); }
+  .sb__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sb__txt { display: grid; gap: 14px; }
+  .sb__txt .h2 { font-size: clamp(1.8rem, 1rem + 2.4vw, 3rem); }
+  .sb__foot { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 6px; }
+  @media (max-width: 900px) { .sb__in { grid-template-columns: 1fr; } }
+</style>

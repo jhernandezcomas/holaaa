@@ -15,7 +15,7 @@ const title = fill(d.page.areaTitle, { city: city.name });
 const crumbs: [string, string][] = [[d.nav.home, paths.home(lang)], [d.nav.area, paths.home(lang) + '#coverage'], [city.name, paths.area(lang, city.slug)]];
 const nearby = coveredCities.filter((c) => c.slug !== city.slug).sort((a, b) => miles(a, city) - miles(b, city)).slice(0, 4);
 const coastal = ['myrtle-beach', 'georgetown', 'mount-pleasant', 'hilton-head-island', 'beaufort', 'bluffton'].includes(city.slug);
-const image = coastal ? 'marsh-air' : 'lowcountry-house';
+const image = coastal ? 'v2-harbor' : 'v2-house';
 const cv = d.coverage;
 const f = (n: number) => n.toFixed(1);
 ---
@@ -32,8 +32,8 @@ const f = (n: number) => n.toFixed(1);
         <h1 class="ap__h1">{title}</h1>
         <p class="ap__lead">{fill(d.page.areaLead, { mi: city.miles })}</p>
         <div class="ap__ctas">
-          <a class="btn" href={`${paths.home(lang)}#contact`} data-magnetic><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
-          <a class="btn btn--ghost" href={telHref()} data-magnetic data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
+          <a class="btn btn--sun" href={`${paths.home(lang)}#book`}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
+          <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
         </div>
       </div>
     </header>
@@ -46,14 +46,14 @@ const f = (n: number) => n.toFixed(1);
 
       <figure class="ap__map" data-reveal>
         <svg viewBox={`0 0 ${C.width} ${C.height}`} role="img" aria-label={`${city.name}: ${city.miles} mi`}>
-          <rect width={C.width} height={C.height} fill="#0a2231" />
-          <path d={C.land} fill="#163b50" stroke="rgb(242 239 232 / .45)" stroke-width="1.2" />
-          <circle cx={f(hq.x)} cy={f(hq.y)} r={f(hq.r100)} fill="rgb(211 165 90 / .06)" stroke="#d3a55a" stroke-width="2" />
-          <line x1={f(hq.x)} y1={f(hq.y)} x2={f(city.x)} y2={f(city.y)} stroke="#d3a55a" stroke-dasharray="4 6" stroke-width="2" />
-          <circle cx={f(hq.x)} cy={f(hq.y)} r="9" fill="#e0592a" />
-          <circle cx={f(city.x)} cy={f(city.y)} r="14" fill="#ffd28a" />
-          <text x={f(city.x + (city.label === 'l' ? -22 : 22))} y={f(city.y + 8)} text-anchor={city.label === 'l' ? 'end' : 'start'} font-size="34" fill="#f2efe8" style="font-family:var(--f-display)" paint-order="stroke" stroke="#0a2231" stroke-width="6">{city.name}</text>
-          <text x={f(hq.x - 20)} y={f(hq.y + 44)} text-anchor="end" font-size="24" fill="#9aa7ae" style="font-family:var(--f-mono)" paint-order="stroke" stroke="#163b50" stroke-width="5">CHARLESTON</text>
+          <rect width={C.width} height={C.height} fill="#cfeaf8" />
+          <path d={C.land} fill="#fff6e6" stroke="#7aa9c8" stroke-width="1.4" />
+          <circle cx={f(hq.x)} cy={f(hq.y)} r={f(hq.r100)} fill="rgb(31 111 184 / .08)" stroke="#1f6fb8" stroke-width="2" />
+          <line x1={f(hq.x)} y1={f(hq.y)} x2={f(city.x)} y2={f(city.y)} stroke="#f7941d" stroke-dasharray="6 8" stroke-width="2" />
+          <circle cx={f(hq.x)} cy={f(hq.y)} r="9" fill="#e0442a" />
+          <circle cx={f(city.x)} cy={f(city.y)} r="14" fill="#f7941d" />
+          <text x={f(city.x + (city.label === 'l' ? -22 : 22))} y={f(city.y + 8)} text-anchor={city.label === 'l' ? 'end' : 'start'} font-size="34" fill="#0b2545" style="font-family:var(--f-display)" paint-order="stroke" stroke="#fff6e6" stroke-width="6">{city.name}</text>
+          <text x={f(hq.x - 20)} y={f(hq.y + 44)} text-anchor="end" font-size="24" fill="#3c516b" style="font-family:var(--f-body)" paint-order="stroke" stroke="#fff6e6" stroke-width="5">CHARLESTON</text>
         </svg>
         <figcaption class="mono">{city.miles} {cv.mi} · {cv.ring}</figcaption>
       </figure>
@@ -85,42 +85,44 @@ const f = (n: number) => n.toFixed(1);
 </Base>
 
 <style>
-  .ap__hero { position: relative; min-height: 72svh; display: grid; align-items: end; overflow: clip; }
+  .ap__hero { position: relative; min-height: 60svh; display: grid; align-items: end; overflow: clip; }
   .ap__img { position: absolute; inset: 0; }
   .ap__img :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .ap__shade { position: absolute; inset: 0; background: linear-gradient(to top, var(--navy) 3%, rgb(14 42 59 / .6) 50%, rgb(14 42 59 / .3)); }
-  .ap__head { position: relative; padding: calc(var(--header-h) + 40px) var(--pad) clamp(40px, 6vw, 88px); display: grid; gap: 16px; }
-  .ap__crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; color: var(--fog); }
-  .ap__crumbs li + li::before { content: '/'; margin-right: 8px; opacity: .5; }
-  .ap__crumbs a { text-decoration: none; color: var(--salt-dim); }
-  .ap__h1 { font-size: clamp(2.6rem, 1.2rem + 5.6vw, 7rem); font-weight: 300; max-width: 15ch; letter-spacing: -.03em; }
-  .ap__lead { font-size: var(--t-lead); color: var(--salt-dim); max-width: 44ch; }
+  .ap__shade { position: absolute; inset: 0; background: linear-gradient(100deg, rgb(11 37 69 / .85), rgb(11 37 69 / .5) 55%, rgb(11 37 69 / .2)); }
+  .ap__head { position: relative; padding-block: clamp(48px, 7vw, 88px); display: grid; gap: 14px; color: #fff; }
+  .ap__crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: .88rem; color: #cfe0f0; }
+  .ap__crumbs li + li::before { content: '/'; margin-right: 8px; opacity: .6; }
+  .ap__crumbs a { color: #fff; }
+  .ap__head .kicker { font-weight: 700; color: var(--gold); }
+  .ap__h1 { font-size: clamp(2.3rem, 1.2rem + 4.2vw, 5rem); color: #fff; max-width: 16ch; }
+  .ap__lead { font-size: var(--t-lead); color: #eaf3fb; max-width: 46ch; }
   .ap__ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-  .ap__body { padding-block: clamp(48px, 8vw, 120px); row-gap: clamp(40px, 6vw, 88px); }
-  .ap h2.mono { color: var(--brass-hi); font-size: var(--t-mono); margin-bottom: 16px; font-family: var(--f-mono); }
+  .ap__body { padding-block: clamp(48px, 7vw, 96px); row-gap: clamp(40px, 6vw, 72px); }
+  .ap h2 { font-family: var(--f-body); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
   .ap__note { grid-column: 1 / span 6; }
-  .ap__note p { font-family: var(--f-display); font-size: clamp(1.4rem, 1rem + 1.3vw, 2.2rem); line-height: 1.28; font-weight: 300; }
+  .ap__note p { font-family: var(--f-display); font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.35; font-weight: 500; color: var(--navy); }
   .ap__map { grid-column: 8 / span 5; margin: 0; display: grid; gap: 8px; }
-  .ap__map svg { width: 100%; height: auto; border: 1px solid var(--line); }
-  .ap__map figcaption { color: var(--fog); }
+  .ap__map svg { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .ap__map figcaption { color: var(--blue); font-weight: 700; text-align: center; }
   .ap__svc { grid-column: 1 / span 7; }
-  .ap__svc ul { display: grid; border-top: 1px solid var(--line); }
-  .ap__svc a { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-  .ap__svc strong { font-weight: 500; }
-  .ap__svc span { color: var(--fog); font-size: .9rem; }
-  .ap__svc a:hover strong { color: var(--brass-hi); }
+  .ap__svc ul { display: grid; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); padding: 4px 18px; }
+  .ap__svc a { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .ap__svc li:last-child a { border-bottom: 0; }
+  .ap__svc strong { font-weight: 650; color: var(--navy); }
+  .ap__svc span { color: var(--muted); font-size: .92rem; }
+  .ap__svc a:hover strong { color: var(--blue); }
   .ap__zip { grid-column: 9 / span 4; }
-  .zip { display: grid; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-  .zip label { color: var(--brass-hi); }
-  .zip__row { display: flex; gap: 10px; }
-  .zip input { flex: 1; min-width: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-strong); padding: 10px 0; font-family: var(--f-mono); font-size: 1.3rem; letter-spacing: .18em; border-radius: 0; }
-  .zip input:focus-visible { outline: none; box-shadow: none; border-bottom-color: var(--brass-hi); }
-  .zip__out { font-size: .92rem; color: var(--salt-dim); min-height: 1.4em; }
-  :global(.zip__out.is-in) { color: #b9e4c2; }
-  :global(.zip__out.is-out) { color: #ffc3ab; }
-  .ap__near { margin-top: 32px; }
-  .ap__nearby a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-  .ap__nearby .mono { color: var(--brass-hi); }
+  .zip { display: grid; gap: 8px; padding: 18px; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
+  .zip label { font-weight: 700; color: var(--navy); }
+  .zip__row { display: flex; gap: 8px; }
+  .zip input { flex: 1; min-width: 0; min-height: 50px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line-strong); font-size: 18px; letter-spacing: .12em; }
+  .zip__out { font-size: .92rem; color: var(--ink-2); }
+  .zip__out:empty { display: none; }
+  :global(.zip__out.is-in) { color: var(--ok); font-weight: 600; }
+  :global(.zip__out.is-out) { color: #a92d17; font-weight: 600; }
+  .ap__near { margin-top: 28px; }
+  .ap__nearby a { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--navy); font-weight: 600; }
+  .ap__nearby .mono { color: var(--blue); font-family: var(--f-body); }
   @media (max-width: 900px) {
     .ap__note, .ap__map, .ap__svc, .ap__zip { grid-column: 1 / -1; }
     .ap__svc a { grid-template-columns: 1fr; gap: 2px; }
