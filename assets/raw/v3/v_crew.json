@@ -1,0 +1,35 @@
+[
+  {
+    "created_at": "2026-12-21T21:22:36.264575Z",
+    "display_name": "Kling O3",
+    "id": "7a09a91c-04da-47bc-902e-e5a1780e77a6",
+    "job_type": "kling_o3_image_reference",
+    "min_result_url": null,
+    "params": {
+      "aspect_ratio": "16:9",
+      "duration": 5,
+      "height": 1080,
+      "kling_element_ids": [],
+      "medias": [
+        {
+          "data": {
+            "id": "7608928d-cb1e-46c3-bad4-124e1cf9f070",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/7608928d-cb1e-46c3-bad4-124e1cf9f070_resize.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "mode": "pro",
+      "multi_prompt": [],
+      "multi_shots": false,
+      "prompt": "Locked-off tripod shot, real documentary footage. The two technicians keep working on the AC unit: one adjusts the gauge hoses, the other checks the panel with a flashlight. Spanish moss sways gently in a light breeze, leaf shadows move slightly on the white siding. The van stays parked, the logo decal stays perfectly sharp and unchanged. Natural light, no camera movement, no cuts, faces stay turned away.",
+      "reference_elements": [],
+      "sound": "off",
+      "width": 1920
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_212236_7a09a91c-04da-47bc-902e-e5a1780e77a6.mp4",
+    "status": "completed",
+    "thumbnail_url": "https://cdn.higgsfield.ai/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_212236_7a09a91c-04da-47bc-902e-e5a1780e77a6_thumbnail.webp"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "created_at": "2026-12-21T21:21:43.080294Z",
+    "display_name": "Nano Banana Pro",
+    "id": "78966ebe-89e2-4333-b17d-36923f1fe1ed",
+    "job_type": "nano_banana_pro",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_212143_78966ebe-89e2-4333-b17d-36923f1fe1ed_min.webp",
+    "params": {
+      "application": null,
+      "aspect_ratio": "16:9",
+      "batch_size": 1,
+      "height": 1536,
+      "input_image": null,
+      "input_images": [
+        {
+          "id": "72345468-fb26-46b7-8487-9c82a70e01e9",
+          "type": "media_input",
+          "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/72345468-fb26-46b7-8487-9c82a70e01e9.jpg"
+        }
+      ],
+      "prompt": "Two HVAC technicians in navy polo shirts and caps, seen from behind and three-quarter back, working on a slightly weathered outdoor AC condenser beside a white Lowcountry house with dark green shutters; a white high-roof service van parked side-on in the driveway behind them carrying the reference logo as a flat vinyl decal reproduced exactly (circular harbor emblem, the words BLUE HARBOR / COMFORT SOLUTIONS); late-morning sun, a live oak with Spanish moss, wide 16:9. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens, natural available light, realistic true-to-life color with gentle contrast (not HDR, not oversaturated), slight lens vignetting and fine sensor grain, real-world imperfections: weathered paint, uneven grass and mulch, dust and pollen on outdoor equipment, slightly messy hoses and cables, ordinary sky with soft clouds. Looks like a real photo taken on a job in Charleston, South Carolina, not a render. No text other than the van decal, no watermark, faces not visible.",
+      "resolution": "2k",
+      "surface": null,
+      "width": 2752
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_212143_78966ebe-89e2-4333-b17d-36923f1fe1ed.png",
+    "status": "completed"
+  }
+]

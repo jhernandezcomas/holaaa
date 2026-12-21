@@ -1,0 +1,33 @@
+[
+  {
+    "created_at": "2026-12-21T21:20:39.886774Z",
+    "display_name": "GPT Image 2.6",
+    "id": "04cbc763-144d-4fbb-b289-551162c5e506",
+    "job_type": "gpt_image_2_6",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_212039_04cbc763-144d-4fbb-b289-551162c5e506_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "height": 1520,
+      "medias": [
+        {
+          "data": {
+            "id": "c074a58a-c8e2-4408-8452-5530784b011e",
+            "type": "media_input",
+            "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/c074a58a-c8e2-4408-8452-5530784b011e.jpg"
+          },
+          "role": "image"
+        }
+      ],
+      "model": "aurora-img-alpha",
+      "output_format": "png",
+      "prompt": "Two HVAC technicians in navy polo shirts and caps, seen from behind and three-quarter back, working on a slightly weathered outdoor AC condenser beside a white Lowcountry house with dark green shutters; a white high-roof service van parked side-on in the driveway behind them carrying the reference logo as a flat vinyl decal reproduced exactly (circular harbor emblem, the words BLUE HARBOR / COMFORT SOLUTIONS); late-morning sun, a live oak with Spanish moss, wide 16:9. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens, natural available light, realistic true-to-life color with gentle contrast (not HDR, not oversaturated), slight lens vignetting and fine sensor grain, real-world imperfections: weathered paint, uneven grass and mulch, dust and pollen on outdoor equipment, slightly messy hoses and cables, ordinary sky with soft clouds. Looks like a real photo taken on a job in Charleston, South Carolina, not a render. No text other than the van decal, no watermark, faces not visible.",
+      "quality": "high",
+      "reference_elements": [],
+      "remove_bg": false,
+      "resolution": "2k",
+      "width": 2688
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3MqVhAmOaqhePqjWxCgcoqjyFOx/hf_20261221_212039_04cbc763-144d-4fbb-b289-551162c5e506.png",
+    "status": "completed"
+  }
+]
