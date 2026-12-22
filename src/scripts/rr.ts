@@ -3,6 +3,7 @@ import { scoreVerdict, type Verdict } from '../lib/verdict';
 
 const service: Record<Verdict, (wh: boolean) => string> = {
   tuneup: () => 'maint',
+  plan: () => 'maint',
   repair: (wh) => (wh ? 'waterheater' : 'nocool'),
   compare: () => 'install',
   replace: (wh) => (wh ? 'waterheater' : 'install'),
@@ -58,7 +59,7 @@ export function initRepairReplace() {
     res.dataset.state = verdict;
     verdictEl.textContent = t.verdicts[verdict];
     // -1 (young, healthy) … 6+ (leaking tank) mapped onto the repair → replace track
-    const pos = verdict === 'tuneup' ? 6 : Math.max(6, Math.min(94, ((pts + 1) / 6) * 100));
+    const pos = verdict === 'tuneup' ? 6 : verdict === 'plan' ? 58 : Math.max(6, Math.min(94, ((pts + 1) / 6) * 100));
     mark.style.left = `${pos}%`;
     list.replaceChildren(...reasons.map((k) => Object.assign(document.createElement('li'), { textContent: t.reasons[k] })));
     why.hidden = !reasons.length;

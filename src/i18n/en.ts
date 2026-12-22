@@ -175,12 +175,14 @@ export const en = {
     resultTitle: 'Your recommendation',
     verdicts: {
       tuneup: 'A tune-up should be your next step.',
+      plan: 'A tune-up now, and start planning a replacement.',
       repair: 'A repair looks like the right call.',
       compare: 'Get both a repair and a replacement price.',
       replace: 'Replacement probably makes more sense.',
     },
     reasons: {
       healthy: 'No warning signs reported. Regular maintenance keeps it that way.',
+      healthyOld: 'No warning signs today. A tune-up keeps it running while you budget for a replacement, so a breakdown does not force a rushed decision.',
       young: 'Your equipment is still young for its type.',
       old: 'It is near or past the typical service life for its type.',
       r22: 'R-22 is no longer produced, so leak repairs get expensive.',
@@ -209,7 +211,7 @@ export const en = {
     replace: 'Replace',
     why: 'Why',
     see: 'See why',
-    cta: { tuneup: 'Book a tune-up', repair: 'Book a repair visit', compare: 'Book a visit for both prices', replace: 'Get a replacement quote', none: 'Book a visit' },
+    cta: { tuneup: 'Book a tune-up', plan: 'Book a tune-up and a replacement estimate', repair: 'Book a repair visit', compare: 'Book a visit for both prices', replace: 'Get a replacement quote', none: 'Book a visit' },
     note: 'Diagnostic visit {diag}, credited to the repair. Written price before any work.',
     full: 'Want a technician to follow up on this? Take the free diagnosis',
   },

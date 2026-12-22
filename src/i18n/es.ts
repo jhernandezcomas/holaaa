@@ -176,12 +176,14 @@ export const es: Dict = {
     getResult: 'Ver mi recomendación',
     resultTitle: 'Su recomendación',
     verdicts: {
+      plan: 'Mantenimiento ahora, y vaya planeando el reemplazo.',
       tuneup: 'Su siguiente paso debería ser un mantenimiento.',
       repair: 'Reparar parece lo correcto.',
       compare: 'Pida precio de reparación y de reemplazo.',
       replace: 'Reemplazar probablemente conviene más.',
     },
     reasons: {
+      healthyOld: 'Hoy no hay señales de alerta. El mantenimiento lo mantiene funcionando mientras presupuesta un equipo nuevo, para que una avería no lo obligue a decidir con prisa.',
       healthy: 'No reportó señales de alerta. El mantenimiento regular lo mantiene así.',
       young: 'Su equipo todavía es joven para su tipo.',
       old: 'Está cerca o más allá de la vida útil típica de su tipo.',
@@ -211,7 +213,7 @@ export const es: Dict = {
     replace: 'Reemplazar',
     why: 'Por qué',
     see: 'Ver por qué',
-    cta: { tuneup: 'Agendar mantenimiento', repair: 'Agendar reparación', compare: 'Agendar visita con ambos precios', replace: 'Pedir cotización de reemplazo', none: 'Agendar visita' },
+    cta: { tuneup: 'Agendar mantenimiento', plan: 'Agendar mantenimiento y cotización de reemplazo', repair: 'Agendar reparación', compare: 'Agendar visita con ambos precios', replace: 'Pedir cotización de reemplazo', none: 'Agendar visita' },
     note: 'Visita de diagnóstico {diag}, se descuenta de la reparación. Precio por escrito antes de cualquier trabajo.',
     full: '¿Quiere que un técnico le dé seguimiento? Haga el diagnóstico gratis',
   },

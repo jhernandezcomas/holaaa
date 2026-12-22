@@ -4,7 +4,6 @@ import PageHero from '../blocks/PageHero.astro';
 import CtaBand from '../blocks/CtaBand.astro';
 import Coverage from '../home/Coverage.astro';
 import { tp, paths, type Lang } from '../../i18n';
-import { coveredCities } from '../../lib/geo';
 import { breadcrumb } from '../../lib/schema';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -13,29 +12,5 @@ const A = tp(lang).area;
 <Base lang={lang} title={A.title} description={A.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [A.title, paths.areaIndex(lang)]])]}>
   <PageHero lang={lang} title={A.title} h1={A.h1} lead={A.lead} image="bh-harbor" />
   <Coverage lang={lang} heading={false} />
-  <section class="page-sec"><div class="wrap">
-    <h2 class="h2 sh">{A.citiesTitle}</h2>
-    <ul class="cities">{coveredCities.map((c) => (
-      <li class="card"><a href={paths.area(lang, c.slug)}>
-        <span class="top"><b>{c.name}</b><i>{c.miles} mi</i></span>
-        <small>{c.county} · {c.region[lang]}</small>
-        <span class="note">{c.note[lang]}</span>
-        <span class="go">{A.view} {c.name} →</span>
-      </a></li>
-    ))}</ul>
-  </div></section>
   <CtaBand lang={lang} />
 </Base>
-<style>
-  .sh { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); margin-bottom: 18px; }
-  .cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gutter); }
-  .cities a { display: grid; gap: 6px; padding: 18px; text-decoration: none; height: 100%; align-content: start; }
-  .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .top b { font-family: var(--f-display); font-size: 1.3rem; color: var(--navy); }
-  .top i { font-style: normal; font-weight: 700; color: var(--blue); }
-  small { color: var(--muted); }
-  .note { color: var(--ink-2); font-size: .92rem; }
-  .go { color: var(--blue); font-weight: 700; font-size: .9rem; margin-top: 4px; }
-  @media (max-width: 1000px) { .cities { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 640px) { .cities { grid-template-columns: 1fr; } }
-</style>

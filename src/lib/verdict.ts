@@ -2,8 +2,8 @@
  * Repair-or-replace scoring shared by the Free Diagnosis page and the home "Repair or replace?" tool,
  * so both always give the same answer. Orientation only: a technician's inspection decides.
  */
-export type Verdict = 'tuneup' | 'repair' | 'compare' | 'replace';
-export type ReasonKey = 'healthy' | 'young' | 'old' | 'r22' | 'repeat' | 'ice' | 'humid' | 'leak' | 'rumble';
+export type Verdict = 'tuneup' | 'plan' | 'repair' | 'compare' | 'replace';
+export type ReasonKey = 'healthy' | 'healthyOld' | 'young' | 'old' | 'r22' | 'repeat' | 'ice' | 'humid' | 'leak' | 'rumble';
 export interface VerdictInput { equipment: string; age: number | null; symptoms: string[]; r22: boolean }
 
 export function scoreVerdict({ equipment, age, symptoms: sym, r22 }: VerdictInput) {
@@ -27,7 +27,10 @@ export function scoreVerdict({ equipment, age, symptoms: sym, r22 }: VerdictInpu
     if (sym.includes('ice')) reasons.push('ice');
     if (sym.includes('humid')) reasons.push('humid');
   }
-  const verdict: Verdict = !sym.length && pts < 3 ? 'tuneup' : pts >= 4 ? 'replace' : pts >= 2 ? 'compare' : 'repair';
+  const quiet = !sym.length && pts < 3;
+  // no symptoms but at or past its typical life: maintain it now, budget for the replacement
+  const verdict: Verdict = quiet ? (reasons.includes('old') ? 'plan' : 'tuneup') : pts >= 4 ? 'replace' : pts >= 2 ? 'compare' : 'repair';
   if (verdict === 'tuneup') reasons.unshift('healthy');
+  if (verdict === 'plan') reasons.unshift('healthyOld');
   return { verdict, reasons, pts };
 }
