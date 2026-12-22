@@ -1,7 +1,7 @@
 ---
 import Picture from '../ui/Picture.astro';
 import Icon from '../ui/Icon.astro';
-import LeadForm from './LeadForm.astro';
+import BookingWizard from '../blocks/BookingWizard.astro';
 import AutoVideo from '../blocks/AutoVideo.astro';
 import { t, fill, type Lang } from '../../i18n';
 import { business, usd } from '../../config/business';
@@ -27,7 +27,7 @@ const chipIcons = ['check', 'emergency', 'diagnose', 'follow'] as const;
       </ul>
     </div>
     <div class="hero__form" id="book" data-hero-form>
-      <LeadForm lang={lang} id="hero" source="hero" title={d.hero.formTitle} sub={d.hero.formSub} />
+      <BookingWizard lang={lang} id="hero" source="hero" />
     </div>
   </div>
   <div class="hero__wave" aria-hidden="true">

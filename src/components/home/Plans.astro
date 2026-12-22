@@ -1,5 +1,5 @@
 ---
-import PlanCards from '../blocks/PlanCards.astro';
+import PlanBuilder from '../blocks/PlanBuilder.astro';
 import Icon from '../ui/Icon.astro';
 import { t, tp, paths, type Lang } from '../../i18n';
 interface Props { lang: Lang }
@@ -14,7 +14,7 @@ const P = t(lang).plans;
       <p class="lead" data-reveal>{P.p}</p>
       <a class="btn btn--ghost" href={paths.plans(lang)} data-reveal>{tp(lang).home.plansMore}<Icon name="arrow" class="arrow" size={16} /></a>
     </header>
-    <PlanCards lang={lang} />
+    <PlanBuilder lang={lang} id="pb-home" />
     <aside class="plans__reviews" data-reveal>
       <h3>{P.reviewsTitle}</h3>
       <p class="muted">{P.reviewsNote}</p>

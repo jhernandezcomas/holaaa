@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../blocks/PageHero.astro';
-import LeadForm from '../home/LeadForm.astro';
+import BookingWizard from '../blocks/BookingWizard.astro';
 import Icon from '../ui/Icon.astro';
 import { t, tp, paths, type Lang } from '../../i18n';
 import { business, isPending, telHref, smsHref, mailHref } from '../../config/business';
@@ -14,7 +14,7 @@ const P = (v: string) => (isPending(v) ? 'pending' : '');
 <Base lang={lang} title={C.title} description={C.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [C.title, paths.contact(lang)]])]}>
   <PageHero lang={lang} title={C.title} h1={C.h1} lead={C.lead} image="bh-sunset" ctas={false} />
   <section class="page-sec"><div class="wrap ct">
-    <div class="ct__form"><LeadForm lang={lang} id="contact" source="contact" title={d.hero.formTitle} sub={d.hero.formSub} /></div>
+    <div class="ct__form"><BookingWizard lang={lang} id="contact" source="contact" /></div>
     <aside class="ct__side">
       <div class="card box">
         <h2>{C.directTitle}</h2>

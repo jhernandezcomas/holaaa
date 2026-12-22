@@ -32,7 +32,7 @@ const f = (n: number) => n.toFixed(1);
         <h1 class="ap__h1">{title}</h1>
         <p class="ap__lead">{fill(d.page.areaLead, { mi: city.miles })}</p>
         <div class="ap__ctas">
-          <a class="btn btn--sun" href={paths.contact(lang)}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
+          <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-source={`area-${city.slug}`}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
           <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
         </div>
       </div>
@@ -68,14 +68,14 @@ const f = (n: number) => n.toFixed(1);
       </section>
 
       <section class="ap__zip" data-reveal>
-        <form class="zip" data-zip novalidate>
+        <form class="zip" data-zip data-contact={paths.contact(lang)} novalidate>
           <label for="zip-in" class="mono">{cv.zipLabel}</label>
           <div class="zip__row">
             <input id="zip-in" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder={cv.zipPlaceholder} />
             <button class="btn" type="submit"><span class="btn__label">{cv.zipButton}</span></button>
           </div>
           <p class="zip__out" data-zip-out aria-live="polite"></p>
-          <script type="application/json" data-zip-i18n set:html={JSON.stringify({ inside: cv.zipInside, outside: cv.zipOutside, unknown: cv.zipUnknown, invalid: cv.zipInvalid, loading: cv.zipLoading })} />
+          <script type="application/json" data-zip-i18n set:html={JSON.stringify({ inside: cv.zipInside, outside: cv.zipOutside, unknown: cv.zipUnknown, invalid: cv.zipInvalid, loading: cv.zipLoading, book: t(lang).book.zipBook })} />
         </form>
         <h2 class="mono ap__near">{d.page.nearby}</h2>
         <ul class="ap__nearby">{nearby.map((c) => <li><a href={paths.area(lang, c.slug)}>{c.name}<span class="mono">{c.miles} {cv.mi}</span></a></li>)}</ul>

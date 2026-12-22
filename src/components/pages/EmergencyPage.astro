@@ -30,7 +30,7 @@ const svc = serviceBySlug('emergency-hvac');
       <span><strong>{fill(E.memberTitle, v)}</strong> {fill(E.memberText, v)}</span>
       <span class="btn">{E.memberCta}</span>
     </a>
-    <p class="rates">{E.rates}: <span class="pending">[PENDIENTE – emergency rate policy]</span></p>
+    <p class="rates"><strong>{E.rates}:</strong> {fill(E.ratesText, priceVars(lang))}</p>
   </div></section>
   <CtaBand lang={lang} />
 </Base>

@@ -21,8 +21,8 @@ export const cities: City[] = [
     slug: 'mount-pleasant', name: 'Mount Pleasant', county: 'Charleston County', lat: 32.7941, lon: -79.8626, label: 'r',
     region: { en: 'East Cooper', es: 'East Cooper' },
     note: {
-      en: 'Salt air off the harbor and the creeks is hard on outdoor coils. Coastal-rated coils, a fresh-water rinse at every visit and stainless hardware buy years of equipment life.',
-      es: 'El aire salino del puerto y los arroyos castiga los serpentines exteriores. Serpentines con recubrimiento costero, un enjuague con agua dulce en cada visita y tornillería inoxidable alargan años la vida del equipo.',
+      en: 'Salt air off the harbor and the creeks is hard on outdoor coils. A fresh-water coil rinse at every maintenance visit buys years of equipment life.',
+      es: 'El aire salino del puerto y los arroyos castiga los serpentines exteriores. Un enjuague con agua dulce en cada visita de mantenimiento alarga años la vida del equipo.',
     },
   },
   {
@@ -77,16 +77,16 @@ export const cities: City[] = [
     slug: 'beaufort', name: 'Beaufort', county: 'Beaufort County', lat: 32.4316, lon: -80.6698, label: 'r',
     region: { en: 'Sea Islands', es: 'Sea Islands' },
     note: {
-      en: 'Historic homes and tidal-marsh humidity. Older structures need careful duct routing and real dehumidification, not just a lower thermostat setting.',
-      es: 'Casas históricas y la humedad de la marisma. Las estructuras antiguas necesitan ductos bien trazados y deshumidificación real, no solo bajar el termostato.',
+      en: 'Historic homes and tidal-marsh humidity. Older structures need careful duct routing and correctly sized equipment, not just a lower thermostat setting.',
+      es: 'Casas históricas y la humedad de la marisma. Las estructuras antiguas necesitan ductos bien trazados y un equipo del tamaño correcto, no solo bajar el termostato.',
     },
   },
   {
     slug: 'bluffton', name: 'Bluffton', county: 'Beaufort County', lat: 32.2371, lon: -80.8604, label: 'l',
     region: { en: 'May River', es: 'May River' },
     note: {
-      en: 'Fast-growing, with lots of new construction. We size replacements with a load calculation, not by copying the tonnage on the old nameplate.',
-      es: 'Crecimiento rápido y mucha construcción nueva. Dimensionamos los reemplazos con un cálculo de carga, no copiando el tonelaje de la placa vieja.',
+      en: 'Fast-growing, with lots of new construction. We size replacements by measuring the home and the ducts, not by copying the tonnage on the old nameplate.',
+      es: 'Crecimiento rápido y mucha construcción nueva. Dimensionamos los reemplazos midiendo la casa y los ductos, no copiando el tonelaje de la placa vieja.',
     },
   },
   {
@@ -109,8 +109,8 @@ export const cities: City[] = [
     slug: 'myrtle-beach', name: 'Myrtle Beach', county: 'Horry County', lat: 33.6891, lon: -78.8867, label: 'l',
     region: { en: 'Grand Strand', es: 'Grand Strand' },
     note: {
-      en: 'Oceanfront salt spray corrodes coils and cabinets fast. Coated coils and rinses extend equipment life, and condos and rentals get same-day priority when they can be booked.',
-      es: 'La brisa salina frente al mar corroe serpentines y gabinetes rápidamente. Los serpentines recubiertos y los enjuagues alargan la vida útil, y condominios y alquileres reciben prioridad el mismo día cuando hay agenda.',
+      en: 'Oceanfront salt spray corrodes coils and cabinets fast. Regular coil rinses extend equipment life, and we try to prioritize condos and rentals when the schedule allows.',
+      es: 'La brisa salina frente al mar corroe serpentines y gabinetes rápidamente. Los enjuagues regulares del serpentín alargan la vida útil, y tratamos de dar prioridad a condominios y alquileres cuando la agenda lo permite.',
     },
   },
   {

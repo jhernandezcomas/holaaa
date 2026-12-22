@@ -14,6 +14,7 @@ export const pagesEs: PagesDict = {
     area: 'Cobertura',
     contact: 'Contacto',
     emergency: 'Emergencias 24/7',
+    more: 'Más',
     book: 'Agendar visita',
   },
   ctaBand: {
@@ -48,7 +49,7 @@ export const pagesEs: PagesDict = {
   plans: {
     title: 'Planes de mantenimiento',
     h1: 'Dos visitas al año. Menos sorpresas en agosto.',
-    lead: 'Un plan Harbor Care mantiene su sistema a punto antes de cada temporada y le descuenta {n}% en cada emergencia.',
+    lead: 'Un plan Harbor Care mantiene su sistema a punto antes de cada temporada. Los miembros no pagan diagnóstico, ahorran {r}% en reparaciones y {n}% en cada emergencia.',
     compareTitle: 'Comparar planes',
     feature: 'Qué incluye',
     rows: [
@@ -60,6 +61,9 @@ export const pagesEs: PagesDict = {
       ['Lavado anual del calentador', false, true],
       ['Revisión de ánodo y válvula T&P', false, true],
       ['Descalcificación de tankless si aplica', false, true],
+      ['Diagnóstico sin costo', true, true],
+      ['{r}% de descuento en reparaciones', true, true],
+      ['Prioridad en la agenda', true, true],
       ['{n}% de descuento en emergencias y fuera de horario', true, true],
     ],
     howTitle: 'Cómo funciona',
@@ -67,8 +71,9 @@ export const pagesEs: PagesDict = {
       ['Elija un plan', 'Harbor Care para un aire o bomba de calor, o Harbor Care Plus para incluir su calentador.'],
       ['Agendamos ambas visitas', 'Reservamos su revisión de primavera y de otoño en horarios que le convengan.'],
       ['Lecturas por escrito', 'Cada visita termina con las mediciones anotadas para ver una pieza debilitándose antes de que falle.'],
-      ['Ahorre cuando importa', 'Si algo falla fuera de horario, los miembros pagan {n}% menos en la emergencia.'],
+      ['Ahorre cuando importa', 'Sin costo de diagnóstico, {r}% menos en reparaciones y {n}% menos si algo falla fuera de horario.'],
     ],
+    terms: 'Pague mes a mes, o pague el año y ahorre: {planYr}/año Harbor Care, {plusYr}/año Plus. Cada sistema adicional suma {extra}/mes. Mínimo de {min} meses. El equipo debe estar funcionando para entrar; si necesita una reparación primero, se la cotizamos.',
     faqTitle: 'Preguntas sobre planes',
     join: 'Unirme a',
   },
@@ -145,7 +150,7 @@ export const pagesEs: PagesDict = {
     waitTitle: 'Mientras espera',
     wait: [
       '¿Olor a quemado o hielo en la unidad? Apague el sistema desde el termostato.',
-      '¿Gotea el calentador? Cierre la válvula de agua fría de arriba y apague su breaker o ponga el gas en "pilot".',
+      '¿Gotea el calentador? Cierre la válvula de agua fría de arriba y apague su breaker. Si es tankless a gas, cierre también la válvula de gas.',
       '¿Agua en la manejadora? Apague el sistema y aleje lo que pueda del goteo.',
       '¿El breaker se disparó dos veces? Déjelo apagado; reiniciarlo puede dañar el sistema.',
     ],
@@ -153,6 +158,7 @@ export const pagesEs: PagesDict = {
     memberText: 'Los miembros de Harbor Care tienen {n}% de descuento en cada emergencia y servicio fuera de horario.',
     memberCta: 'Ver planes de mantenimiento',
     rates: 'Tarifas fuera de horario',
+    ratesText: 'Las visitas fuera de horario, de noche en fin de semana y en feriados empiezan en {emerg}. Los miembros de un plan ahorran {n}%.',
   },
   area: {
     title: 'Zona de servicio',
@@ -169,7 +175,8 @@ export const pagesEs: PagesDict = {
       {
         title: 'Citas y precios',
         items: [
-          ['¿Cuánto cuesta una visita de diagnóstico?', 'Las visitas de diagnóstico empiezan en {diag}. Recibe un precio por escrito antes de cualquier reparación.'],
+          ['¿Cuánto cuesta una visita de diagnóstico?', 'La visita de diagnóstico cuesta {diag} y se descuenta de la reparación si la aprueba. Recibe un precio por escrito antes de empezar.'],
+          ['¿El servicio fuera de horario cuesta más?', 'Las visitas fuera de horario y en feriados empiezan en {emerg}. Los miembros de un plan ahorran {n}%.'],
           ['¿Cómo agendo?', 'Use el formulario en cualquier página, inicie un diagnóstico gratis en línea, o llámenos o escríbanos. Le llamamos para confirmar la hora.'],
           ['¿Trabajan los fines de semana?', 'El servicio de emergencia funciona 24/7, incluidos fines de semana y feriados.'],
         ],
@@ -177,15 +184,16 @@ export const pagesEs: PagesDict = {
       {
         title: 'Planes de mantenimiento',
         items: [
-          ['¿Cuánto cuesta un plan?', 'Harbor Care empieza en {plan}/mes por un sistema; Harbor Care Plus, que agrega su calentador, empieza en {plus}/mes.'],
-          ['¿Cuánto ahorran los miembros en emergencias?', 'Los miembros tienen {n}% de descuento en cada emergencia y servicio fuera de horario.'],
+          ['¿Cuánto cuesta un plan?', 'Harbor Care cuesta {plan}/mes por un sistema ({planYr} si paga el año); Harbor Care Plus, que agrega su calentador, cuesta {plus}/mes ({plusYr}/año). Cada sistema adicional suma {extra}/mes.'],
+          ['¿Qué ahorran los miembros?', 'Diagnóstico sin costo, {r}% de descuento en reparaciones, {n}% en cada emergencia y servicio fuera de horario, y prioridad en la agenda.'],
+          ['¿Hay contrato?', 'Los planes tienen un mínimo de {min} meses y luego siguen mes a mes. El equipo debe estar funcionando para entrar al plan.'],
           ['¿Cada cuánto nos visitan?', 'Dos veces al año: revisión de primavera para el frío y de otoño para la calefacción.'],
         ],
       },
       {
         title: 'Aire acondicionado y bombas de calor',
         items: [
-          ['¿Un aire más grande es mejor para el verano de Charleston?', 'No. Un equipo sobredimensionado enfría rápido y se apaga antes de quitar la humedad; la casa se siente fría y pegajosa. Dimensionamos con un cálculo de carga.'],
+          ['¿Un aire más grande es mejor para el verano de Charleston?', 'No. Un equipo sobredimensionado enfría rápido y se apaga antes de quitar la humedad; la casa se siente fría y pegajosa. Medimos la casa y los ductos antes de elegir el tamaño.'],
           ['¿Reparar o reemplazar?', 'Depende de la edad, el costo de la reparación y el refrigerante. Nuestro diagnóstico gratis en línea le da una recomendación rápida y un técnico la confirma en sitio.'],
           ['Mi equipo usa R-22. ¿Se puede reparar?', 'A menudo sí, pero el R-22 ya no se fabrica y es caro. Si hay una fuga, cotizamos reparación y reemplazo para que compare.'],
         ],
@@ -193,8 +201,8 @@ export const pagesEs: PagesDict = {
       {
         title: 'Calentadores de agua',
         items: [
-          ['¿Cada cuánto se debe lavar el tanque?', 'Una vez al año en la mayoría de las casas, más seguido con agua de pozo. Los lavados empiezan en {flush}.'],
-          ['Mi calentador gotea. ¿Qué hago?', 'Cierre la válvula de agua fría de arriba, apague su breaker o ponga el gas en "pilot" y llámenos.'],
+          ['¿Cada cuánto se debe lavar el tanque?', 'Una vez al año en la mayoría de las casas, más seguido con agua de pozo. El lavado anual está incluido en Harbor Care Plus.'],
+          ['Mi calentador gotea. ¿Qué hago?', 'Cierre la válvula de agua fría de arriba, apague su breaker (si es tankless a gas, cierre también la válvula de gas) y llámenos.'],
         ],
       },
       {

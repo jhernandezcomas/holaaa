@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../blocks/PageHero.astro';
 import PlanCards from '../blocks/PlanCards.astro';
+import PlanBuilder from '../blocks/PlanBuilder.astro';
 import CtaBand from '../blocks/CtaBand.astro';
 import Icon from '../ui/Icon.astro';
 import { t, tp, fill, paths, type Lang } from '../../i18n';
@@ -16,7 +17,7 @@ const faq = serviceBySlug('maintenance-plans').faq;
 ---
 <Base lang={lang} title={P.title} description={fill(P.lead, v)} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [P.title, paths.plans(lang)]])]}>
   <PageHero lang={lang} title={P.title} h1={P.h1} lead={fill(P.lead, v)} image="bh-p4-clean" video="/video/p4.mp4" />
-  <section class="page-sec"><div class="wrap"><h2 class="sr-only">{P.title}</h2><PlanCards lang={lang} /></div></section>
+  <section class="page-sec"><div class="wrap pp-top"><h2 class="sr-only">{P.title}</h2><PlanBuilder lang={lang} id="pb-page" /><PlanCards lang={lang} /><p class="pp-terms">{fill(P.terms, v)}</p></div></section>
   <section class="page-sec"><div class="wrap">
     <h2 class="h2 sh">{P.compareTitle}</h2>
     <div class="tbl card"><table>
@@ -38,6 +39,8 @@ const faq = serviceBySlug('maintenance-plans').faq;
 </Base>
 <style>
   .sh { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); margin-bottom: 20px; }
+  .pp-top { display: grid; gap: var(--gutter); }
+  .pp-terms { font-size: .9rem; color: var(--muted); max-width: 70ch; }
   .narrow { max-width: 900px; }
   .tbl { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 480px; }

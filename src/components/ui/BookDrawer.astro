@@ -1,0 +1,31 @@
+---
+/** Side panel holding the booking wizard. Any element with [data-book] opens it (see src/scripts/book.ts). */
+import Icon from './Icon.astro';
+import BookingWizard from '../blocks/BookingWizard.astro';
+import { t, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const B = t(lang).book;
+---
+<div class="bd" data-drawer hidden>
+  <div class="bd__scrim" data-drawer-close></div>
+  <div class="bd__panel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="drawer-t" tabindex="-1">
+    <button type="button" class="bd__x" data-drawer-close><Icon name="close" size={22} /><span class="sr-only">{B.close}</span></button>
+    <BookingWizard lang={lang} id="drawer" source="drawer" compact />
+  </div>
+</div>
+<style>
+  .bd { position: fixed; inset: 0; z-index: 90; display: flex; justify-content: flex-end; }
+  .bd[hidden] { display: none; }
+  .bd__scrim { position: absolute; inset: 0; background: rgb(11 37 69 / .5); opacity: 0; transition: opacity .35s; }
+  .bd__panel { position: relative; width: min(500px, 100%); height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--sand); padding: 56px clamp(12px, 3vw, 24px) 24px; transform: translateX(100%); transition: transform .45s var(--ease-out); }
+  .bd__panel:focus { outline: none; }
+  :global(.bd.is-open) .bd__scrim { opacity: 1; }
+  :global(.bd.is-open) .bd__panel { transform: none; }
+  .bd__x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: #fff; color: var(--navy); cursor: pointer; box-shadow: var(--shadow); }
+  @media (max-width: 560px) {
+    .bd { align-items: flex-end; }
+    .bd__panel { height: auto; max-height: 94svh; border-radius: 18px 18px 0 0; transform: translateY(100%); padding-top: 52px; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  }
+  :global(.reduce-motion) .bd__panel, :global(.reduce-motion) .bd__scrim { transition: none; }
+</style>

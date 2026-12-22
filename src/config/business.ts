@@ -60,19 +60,25 @@ export const business = {
    * Suggested starting points for the Charleston market (Dec 2026). Edit freely; numbers only.
    */
   prices: {
-    diagnostic: 89, // service call / diagnostic visit
-    tuneUp: 99, // AC or heat pump tune-up
-    waterHeaterFlush: 119,
-    smallBusinessDiagnostic: 129,
+    diagnostic: 79, // service call / diagnostic visit, credited toward the repair if approved
+    smallBusinessDiagnostic: 119,
+    emergency: 149, // after-hours / holiday visit, starting price
   },
+  /** The diagnostic fee is credited toward the repair when the customer approves it. */
+  diagnosticCredited: true,
 
   /** Maintenance plans (residential). Monthly "from" price; members get the emergency discount below. */
   plans: {
-    basic: { monthly: 14.99 }, // one AC / heat pump system
-    plus: { monthly: 21.99 }, // system + water heater
+    basic: { monthly: 14.99, yearly: 169 }, // one AC / heat pump system
+    plus: { monthly: 21.99, yearly: 249 }, // system + water heater
+    extraSystem: 8, // per additional AC / heat pump system, per month
+    extraSystemYearly: 90, // same, paid yearly
+    minimumMonths: 12,
   },
-  /** Member discount on emergency / after-hours calls, in percent. */
-  memberEmergencyDiscount: 15,
+  /** Member perks. */
+  memberEmergencyDiscount: 15, // % off emergency / after-hours calls
+  memberRepairDiscount: 10, // % off regular repairs
+  memberFreeDiagnostic: true,
 
   social: {
     googleBusiness: '', // [PENDIENTE] – Google Business Profile URL
@@ -98,14 +104,35 @@ export const smsHref = () => {
 };
 export const mailHref = () => (isPending(business.email) ? '/contact/' : `mailto:${business.email}`);
 
-/** Values for {diag} {plan} {plus} {n} {flush} {biz} placeholders in copy. */
+/** Values for {diag} {biz} {emerg} {plan} {plus} {planYr} {plusYr} {extra} {n} {r} {min} placeholders in copy. */
 export const priceVars = (lang: 'en' | 'es' = 'en') => ({
   diag: usd(business.prices.diagnostic),
-  tune: usd(business.prices.tuneUp),
-  flush: usd(business.prices.waterHeaterFlush),
   biz: usd(business.prices.smallBusinessDiagnostic),
+  emerg: usd(business.prices.emergency),
   plan: usd(business.plans.basic.monthly),
   plus: usd(business.plans.plus.monthly),
+  planYr: usd(business.plans.basic.yearly),
+  plusYr: usd(business.plans.plus.yearly),
+  extra: usd(business.plans.extraSystem),
+  min: business.plans.minimumMonths,
   n: business.memberEmergencyDiscount,
+  r: business.memberRepairDiscount,
   mo: lang === 'es' ? '/mes' : '/mo',
 });
+
+/** The single price tag a service page shows (or null). */
+export const priceTag = (from: string | undefined, lang: 'en' | 'es') => {
+  const es = lang === 'es';
+  switch (from) {
+    case 'diagnostic':
+      return { label: es ? 'Diagnóstico' : 'Diagnostic', value: usd(business.prices.diagnostic), note: es ? 'se descuenta de la reparación' : 'credited to the repair' };
+    case 'smallBusinessDiagnostic':
+      return { label: es ? 'Diagnóstico' : 'Diagnostic', value: usd(business.prices.smallBusinessDiagnostic), note: es ? 'precio por escrito antes de empezar' : 'written price before any work' };
+    case 'emergency':
+      return { label: es ? 'Desde' : 'From', value: usd(business.prices.emergency), note: es ? `miembros ${business.memberEmergencyDiscount}% menos` : `members save ${business.memberEmergencyDiscount}%` };
+    case 'plan':
+      return { label: es ? 'Desde' : 'From', value: `${usd(business.plans.basic.monthly)}${es ? '/mes' : '/mo'}`, note: es ? 'dos visitas al año' : 'two visits a year' };
+    default:
+      return null;
+  }
+};

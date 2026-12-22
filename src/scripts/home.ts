@@ -25,6 +25,8 @@ export function initHome(reduce: boolean) {
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
+  addEventListener('drawer:open', () => lenis?.stop());
+  addEventListener('drawer:close', () => lenis?.start());
   gsap.ticker.lagSmoothing(0);
   anchors();
 

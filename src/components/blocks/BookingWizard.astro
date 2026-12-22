@@ -1,0 +1,162 @@
+---
+/**
+ * Three-step booking form (issue → timing → contact). Netlify Forms registers it as "lead"
+ * at deploy time; src/scripts/book.ts drives the steps and submits it with fetch
+ * (or to PUBLIC_FORM_ENDPOINT if set). Without JavaScript every step shows at once.
+ */
+import Icon from '../ui/Icon.astro';
+import { t, fill, type Lang } from '../../i18n';
+import { business, priceVars, telHref } from '../../config/business';
+interface Props { lang: Lang; id: string; source: string; heading?: 'h2' | 'h3'; compact?: boolean }
+const { lang, id, source, heading = 'h2', compact = false } = Astro.props;
+const d = t(lang);
+const B = d.book;
+const L = d.lead;
+const H = heading;
+const icons = { nocool: 'ac', leak: 'drop', noise: 'noise', waterheater: 'waterheater', maint: 'week', install: 'residential' } as const;
+const i18n = {
+  required: L.required, invalidPhone: L.invalidPhone, invalidZip: L.invalidZip, sending: L.sending, error: L.error,
+  submit: B.submit, step: B.step, done: B.done, doneSos: B.doneSos,
+};
+---
+<form class={`bw card ${compact ? 'bw--compact' : ''}`} name="lead" method="POST" data-netlify="true" netlify-honeypot="bot-field"
+  data-wizard data-endpoint={business.formEndpoint || undefined} novalidate aria-labelledby={`${id}-t`}>
+  <input type="hidden" name="form-name" value="lead" />
+  <input type="hidden" name="source" value={source} data-source />
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="page" value="" data-page />
+  <input type="hidden" name="plan" value="" data-plan-field />
+  <p class="bw__hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div class="bw__head">
+    <H id={`${id}-t`} class="bw__title">{B.title}</H>
+    <p class="bw__count mono" data-count-label aria-live="polite">{fill(B.step, { n: 1 })}</p>
+  </div>
+  <div class="bw__bar" aria-hidden="true"><i data-bar></i></div>
+  <p class="bw__planchip" data-plan-chip hidden><Icon name="check" size={16} /><span></span></p>
+
+  <fieldset class="bw__step" data-step="1">
+    <legend class="bw__legend">{B.s1}</legend>
+    <div class="bw__issues">
+      {B.issues.map(([v, l, hint]) => (
+        <label class="bw__issue">
+          <input type="radio" name="service" value={v} data-advance />
+          <span><Icon name={icons[v as keyof typeof icons]} size={30} /><b>{l}</b><small>{hint}</small></span>
+        </label>
+      ))}
+    </div>
+    <label class="bw__other"><input type="radio" name="service" value="other" data-advance /><span>{B.other} →</span></label>
+  </fieldset>
+
+  <fieldset class="bw__step" data-step="2">
+    <legend class="bw__legend">{B.s2}</legend>
+    <p class="bw__sub">{B.urgency}</p>
+    <div class="bw__pills bw__pills--3">
+      {B.urgencyOpts.map(([v, l], i) => (
+        <label class={v === 'emergency' ? 'is-sos' : ''}><input type="radio" name="urgency" value={v} checked={i === 1} /><span>{l}</span></label>
+      ))}
+    </div>
+    <div class="bw__sos" data-sos hidden>
+      <p><strong>{B.sosTitle}</strong> {B.sosText}</p>
+      <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={18} /><span class="btn__label">{d.nav.call}</span></a>
+    </div>
+    <p class="bw__sub">{B.time}</p>
+    <div class="bw__pills bw__pills--3">
+      {B.timeOpts.map(([v, l], i) => <label><input type="radio" name="time" value={v} checked={i === 2} /><span>{l}</span></label>)}
+    </div>
+  </fieldset>
+
+  <fieldset class="bw__step" data-step="3">
+    <legend class="bw__legend">{B.s3}</legend>
+    <div class="bw__grid">
+      <label class="field bw__full"><span>{L.name}</span><input id={`${id}-name`} name="name" autocomplete="name" required /><em data-err></em></label>
+      <label class="field"><span>{L.phone}</span><input id={`${id}-phone`} name="phone" type="tel" inputmode="tel" autocomplete="tel" required /><em data-err></em></label>
+      <label class="field"><span>{L.zip}</span><input id={`${id}-zip`} name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" required /><em data-err></em></label>
+      <label class="field bw__full"><span>{B.notes}</span><textarea id={`${id}-notes`} name="notes" rows="2"></textarea></label>
+    </div>
+    <p class="bw__diag"><Icon name="diagnose" size={18} />{fill(B.diag, priceVars(lang))}</p>
+    <button class="btn btn--sun bw__submit" type="submit"><span class="btn__label">{B.submit}</span><Icon name="arrow" class="arrow" size={16} /></button>
+    <p class="bw__privacy">{L.privacy}</p>
+  </fieldset>
+
+  <div class="bw__nav" data-nav>
+    <button type="button" class="bw__back" data-back hidden>← {B.back}</button>
+    <button type="button" class="btn bw__next" data-next hidden><span class="btn__label">{B.next}</span><Icon name="arrow" class="arrow" size={16} /></button>
+  </div>
+  <p class="bw__status" data-status role="status" aria-live="polite"></p>
+
+  <div class="bw__done" data-done hidden tabindex="-1">
+    <Icon name="check" size={44} />
+    <p class="bw__donet">{B.doneTitle}</p>
+    <p data-done-text></p>
+    <a class="btn btn--signal" href={telHref()} data-call data-done-call hidden><Icon name="call" size={18} /><span class="btn__label">{d.nav.call}</span></a>
+    <button type="button" class="bw__back" data-again>{B.again}</button>
+  </div>
+  <p class="bw__or">{L.or} <a href={telHref()} data-call><Icon name="call" size={16} /> {d.nav.call}</a></p>
+  <script type="application/json" data-form-i18n set:html={JSON.stringify(i18n)} />
+</form>
+
+<style>
+  .bw { padding: clamp(18px, 2.2vw, 28px); display: grid; gap: 14px; position: relative; }
+  .bw__hp { position: absolute; left: -9999px; }
+  .bw__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .bw__title { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.8rem); }
+  .bw__count { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+  :global(.no-js) .bw__count, :global(.no-js) .bw__bar { display: none; }
+  .bw__bar { height: 4px; border-radius: 4px; background: var(--sky-soft); overflow: hidden; }
+  .bw__bar i { display: block; height: 100%; width: 33.4%; background: var(--sun); border-radius: 4px; transition: width .45s var(--ease-out); }
+  .bw__planchip { display: inline-flex; gap: 6px; align-items: center; justify-self: start; padding: 6px 12px; border-radius: 999px; background: var(--sky-soft); color: var(--navy); font-weight: 700; font-size: .86rem; }
+  .bw__planchip :global(svg) { color: var(--ok); }
+  .bw__step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 10px; }
+  :global(.js) .bw__step:not(.is-on) { display: none; }
+  .bw__step.is-on { animation: bwIn .4s var(--ease-out); }
+  @keyframes bwIn { from { opacity: 0; transform: translateX(14px); } }
+  .bw__legend { font-family: var(--f-display); font-weight: 650; font-size: 1.15rem; color: var(--navy); padding: 0; margin-bottom: 4px; }
+  .bw__sub { font-size: .86rem; font-weight: 600; color: var(--ink-2); }
+  .bw__issues { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .bw__issue { position: relative; cursor: pointer; }
+  .bw__issue input, .bw__pills input, .bw__other input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .bw__issue > span { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; align-items: center; height: 100%; padding: 11px 12px; border: 1.5px solid var(--line-strong); border-radius: 12px; background: #fff; transition: border-color .2s, background-color .2s, transform .2s var(--ease-out); }
+  .bw__issue :global(svg) { grid-row: span 2; color: var(--blue); }
+  .bw__issue b { font-size: .93rem; line-height: 1.15; color: var(--navy); }
+  .bw__issue small { font-size: .76rem; line-height: 1.25; color: var(--muted); }
+  .bw__issue:hover > span { border-color: var(--blue); transform: translateY(-2px); }
+  .bw__issue input:checked + span { border-color: var(--blue); background: var(--sky-soft); box-shadow: inset 0 0 0 1px var(--blue); }
+  .bw__issue input:focus-visible + span, .bw__pills input:focus-visible + span, .bw__other input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .bw__other { justify-self: start; cursor: pointer; }
+  .bw__other span { font-weight: 700; font-size: .9rem; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .bw__pills { display: grid; gap: 6px; }
+  .bw__pills--3 { grid-template-columns: repeat(3, 1fr); }
+  .bw__pills label { position: relative; cursor: pointer; }
+  .bw__pills span { display: grid; place-items: center; min-height: 46px; padding: 6px 8px; text-align: center; border-radius: 12px; border: 1.5px solid var(--line-strong); font-size: .86rem; font-weight: 600; line-height: 1.15; transition: background-color .25s, color .25s, border-color .25s; }
+  .bw__pills input:checked + span { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .bw__pills .is-sos input:checked + span { background: var(--signal); border-color: var(--signal); }
+  .bw__sos { display: grid; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgb(196 54 29 / .08); border: 1px solid rgb(196 54 29 / .25); font-size: .9rem; color: var(--ink); }
+  .bw__sos .btn { justify-self: start; }
+  .bw__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .bw__full { grid-column: 1 / -1; }
+  .bw__grid textarea { resize: vertical; min-height: 64px; }
+  .bw__diag { display: flex; gap: 8px; align-items: flex-start; font-size: .85rem; color: var(--ink-2); }
+  .bw__diag :global(svg) { color: var(--blue); flex: none; margin-top: 2px; }
+  .bw__submit { width: 100%; }
+  .bw__privacy { font-size: .78rem; color: var(--muted); text-align: center; }
+  .bw__nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .bw__nav:has(> [hidden] + [hidden]) { display: none; }
+  .bw__back { background: none; border: 0; padding: 8px 2px; font: inherit; font-weight: 700; color: var(--blue); cursor: pointer; }
+  .bw__next { margin-left: auto; }
+  .bw__status { font-weight: 600; font-size: .95rem; color: var(--signal); }
+  .bw__status:empty { display: none; }
+  .bw__done { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 18px 6px; }
+  .bw__done:focus { outline: none; }
+  .bw__done > :global(svg) { color: var(--ok); }
+  .bw__donet { font-family: var(--f-display); font-size: 1.5rem; font-weight: 700; color: var(--navy); }
+  :global(.bw.is-done) > :not(.bw__done):not(input):not(.bw__hp):not(script) { display: none; }
+  .bw__or { text-align: center; font-size: .9rem; color: var(--muted); }
+  .bw__or a { display: inline-flex; align-items: center; gap: 4px; color: var(--signal); font-weight: 700; text-decoration: none; }
+  @media (max-width: 420px) {
+    .bw__issue > span { grid-template-columns: 1fr; row-gap: 4px; padding: 10px; }
+    .bw__issue :global(svg) { grid-row: auto; }
+    .bw__issue small { display: none; }
+    .bw__pills span { font-size: .8rem; }
+  }
+</style>

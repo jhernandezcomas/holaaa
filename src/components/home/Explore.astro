@@ -1,0 +1,254 @@
+---
+/**
+ * Home "services" section, interactive: a cutaway house with tappable parts, and a symptom finder.
+ * Every detail panel is rendered here (crawlable, works without JS); src/scripts/explore.ts switches them.
+ * Each panel ends in a [data-book] button that opens the booking drawer with the issue pre-selected.
+ */
+import Icon from '../ui/Icon.astro';
+import { t, paths, type Lang } from '../../i18n';
+import { services } from '../../data/services';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const X = d.explore;
+const title = (slug: string) => services.find((s) => s.slug === slug)?.title[lang] ?? '';
+/** Hotspot positions on the drawing (viewBox 0 50 800 430). */
+const spots: Record<string, [number, number]> = {
+  condenser: [80, 360], airhandler: [340, 148], ducts: [204, 194], thermostat: [326, 304], minisplit: [522, 246], waterheater: [702, 330],
+};
+const residential = services.filter((s) => s.group !== 'commercial');
+---
+<section class="ex section" id="services" aria-labelledby="ex-h" data-explore>
+  <div class="wrap">
+    <header class="ex__head">
+      <p class="eyebrow" data-reveal>{X.eyebrow}</p>
+      <h2 id="ex-h" class="h2" data-split-lines>{X.h2}</h2>
+      <p class="lead" data-reveal>{X.p}</p>
+    </header>
+
+    <div class="ex__tabs" role="tablist" aria-label={X.eyebrow} data-reveal>
+      <button type="button" role="tab" id="ex-tab-house" aria-controls="ex-house" aria-selected="true" data-tab="house"><Icon name="residential" size={22} />{X.tabHouse}</button>
+      <button type="button" role="tab" id="ex-tab-finder" aria-controls="ex-finder" aria-selected="false" tabindex="-1" data-tab="finder"><Icon name="diagnose" size={22} />{X.tabFinder}</button>
+    </div>
+
+    <!-- 1 · Interactive house -->
+    <div class="ex__pane ex__house" id="ex-house" role="tabpanel" aria-labelledby="ex-tab-house" data-pane="house">
+      <div class="ex__stage card">
+        <p class="ex__hint mono"><span class="ex__pulse" aria-hidden="true"></span>{X.houseHint}</p>
+        <div class="ex__draw">
+          <svg viewBox="0 50 800 430" role="img" aria-label={X.houseTitle}>
+            <defs>
+              <pattern id="ex-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0v20" fill="none" stroke="#1f6fb8" stroke-opacity=".07" /></pattern>
+            </defs>
+            <rect y="50" width="800" height="430" fill="url(#ex-grid)" />
+            <!-- ground + palm -->
+            <path class="ex__ground" d="M0 452h800" />
+            <path class="ex__thin" d="M20 470h70M130 466h40M640 470h90M520 466h60" />
+            <g class="ex__thin ex__palm"><path d="M752 452c-4-50-2-96 8-142" /><path d="M760 310c-20-14-44-12-58 2M760 310c-8-22-28-34-48-32M760 310c18-18 42-18 56-6M760 310c10-22 30-30 46-24M760 310c-4 18-16 30-30 36" /></g>
+            <!-- piers -->
+            <g class="ex__line"><path d="M168 380v72M268 380v72M368 380v72M468 380v72M568 380v72" /><path d="M150 452h36M250 452h36M350 452h36M450 452h36M550 452h36" class="ex__thin" /></g>
+            <!-- steps -->
+            <path class="ex__thin" d="M586 452h30v-18h-15v-18h-15v-18h-14" />
+            <!-- floor & walls (cutaway) -->
+            <rect class="ex__wall" x="140" y="230" width="460" height="150" />
+            <path class="ex__line" d="M140 380h460M140 230v150M600 230v150M370 236v144" />
+            <!-- windows -->
+            <g class="ex__thin"><rect x="176" y="268" width="56" height="70" /><path d="M204 268v70M176 303h56" /><rect x="410" y="300" width="40" height="52" /><path d="M430 300v52" /></g>
+            <!-- sofa + bed -->
+            <path class="ex__thin" d="M196 380v-22h96v22M190 362h108M462 380v-20h108v20M462 360c0-10 6-16 16-16h22v16" />
+            <!-- roof + attic -->
+            <path class="ex__roof" d="M104 236 370 74l266 162" />
+            <path class="ex__line" d="M122 230h496" />
+            <path class="ex__thin" d="M150 214 370 80l220 134M300 112v118M440 112v118" opacity=".35" />
+            <!-- line set from condenser to air handler -->
+            <path class="ex__lineset" d="M104 410h18V246h150v-30" />
+
+            <!-- PARTS (data-part matches the hotspots) -->
+            <g class="ex__part" data-part="ducts">
+              <path class="ex__duct" d="M300 208H156v12M380 208h208v12M250 208v14M470 208v14M540 208v14" />
+              <path class="ex__flow" d="M300 208H160M380 208h200" />
+              <path class="ex__thin" d="M238 228h24M458 228h24M528 228h24" />
+            </g>
+            <g class="ex__part" data-part="airhandler">
+              <rect class="ex__unit" x="300" y="168" width="80" height="48" rx="3" />
+              <path class="ex__thin" d="M310 180h60M310 190h60M310 200h60" />
+              <path class="ex__thin" d="M380 214h12v14" />
+            </g>
+            <g class="ex__part" data-part="condenser">
+              <path class="ex__line" d="M34 452v-12h92v12" />
+              <rect class="ex__unit" x="40" y="380" width="80" height="60" rx="3" />
+              <path class="ex__thin" d="M46 392v40M54 392v40M62 392v40M98 392v40M106 392v40M114 392v40" />
+              <circle class="ex__thin" cx="80" cy="410" r="17" />
+              <g class="ex__fan"><path class="ex__thin" d="M80 393v34M63 410h34M68 398l24 24M92 398l-24 24" /></g>
+            </g>
+            <g class="ex__part" data-part="thermostat">
+              <rect class="ex__unit" x="282" y="290" width="22" height="30" rx="3" />
+              <circle class="ex__thin" cx="293" cy="303" r="5" />
+            </g>
+            <g class="ex__part" data-part="minisplit">
+              <rect class="ex__unit" x="474" y="240" width="96" height="22" rx="8" />
+              <path class="ex__thin" d="M482 256h80" />
+              <path class="ex__flow ex__flow--cool" d="M490 270c10 8 30 8 40 0M500 282c10 8 30 8 40 0" />
+            </g>
+            <g class="ex__part" data-part="waterheater">
+              <path class="ex__line" d="M600 262 712 278v102H600" />
+              <rect class="ex__unit" x="638" y="304" width="40" height="72" rx="16" />
+              <path class="ex__thin" d="M648 304v-14M668 304v-20h20M678 330h10v20" />
+              <path class="ex__flow ex__flow--hot" d="M652 296c4-6-4-10 0-16M664 290c4-6-4-10 0-16" />
+            </g>
+          </svg>
+          {X.parts.map((p, i) => {
+            const [x, y] = spots[p.key];
+            return (
+              <button type="button" class="ex__spot" style={`left:${(x / 800) * 100}%;top:${((y - 50) / 430) * 100}%`} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="ex-house-detail" data-spot={p.key}>
+                <span aria-hidden="true">{i + 1}</span><span class="sr-only">{p.title}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div class="ex__detail" id="ex-house-detail" aria-live="polite">
+        {X.parts.map((p, i) => (
+          <article class="ex__card card" data-detail={p.key} hidden={i !== 0}>
+            <p class="ex__num mono">{String(i + 1).padStart(2, '0')} · {title(p.slug)}</p>
+            <h3>{p.title}</h3>
+            <p class="ex__text">{p.text}</p>
+            <p class="ex__label mono">{X.problems}</p>
+            <ul class="ex__list">{p.problems.map((pr) => <li><Icon name="check" size={16} />{pr}</li>)}</ul>
+            <div class="ex__acts">
+              <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-service={p.issue} data-book-source={`house-${p.key}`}><span class="btn__label">{X.bookThis}</span><Icon name="arrow" class="arrow" size={16} /></a>
+              <a class="textlink" href={paths.service(lang, p.slug)}>{X.moreService} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <!-- 2 · Symptom finder -->
+    <div class="ex__pane ex__finder" id="ex-finder" role="tabpanel" aria-labelledby="ex-tab-finder" data-pane="finder" hidden>
+      <div class="ex__chips" role="group" aria-label={X.tabFinder}>
+        {X.symptoms.map((s, i) => (
+          <button type="button" class={`ex__chip is-${s.urgency}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls="ex-finder-detail" data-symptom={s.key}>{s.label}</button>
+        ))}
+      </div>
+      <div class="ex__detail" id="ex-finder-detail" aria-live="polite">
+        {X.symptoms.map((s, i) => (
+          <article class="ex__card card ex__card--wide" data-sdetail={s.key} hidden={i !== 0}>
+            <div class="ex__cardtop">
+              <h3>{s.label}</h3>
+              <span class={`ex__urg is-${s.urgency}`}>{X.urgency[s.urgency as keyof typeof X.urgency]}</span>
+            </div>
+            <div class="ex__cols">
+              <div>
+                <p class="ex__label mono">{X.causes}</p>
+                <ul class="ex__list">{s.causes.map((c) => <li><Icon name="diagnose" size={16} />{c}</li>)}</ul>
+              </div>
+              <div>
+                <p class="ex__label mono">{X.doNow}</p>
+                <p class="ex__now">{s.now}</p>
+              </div>
+            </div>
+            <div class="ex__acts">
+              {s.urgency === 'now'
+                ? <a class="btn btn--signal" href={paths.contact(lang)} data-book data-book-service={s.issue} data-book-source={`finder-${s.key}`}><span class="btn__label">{X.bookThis}</span><Icon name="arrow" class="arrow" size={16} /></a>
+                : <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-service={s.issue} data-book-source={`finder-${s.key}`}><span class="btn__label">{X.bookThis}</span><Icon name="arrow" class="arrow" size={16} /></a>}
+              <a class="textlink" href={paths.service(lang, s.slug)}>{X.moreService} →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="ex__more" data-reveal>
+      <nav class="ex__all" aria-label={X.more}>
+        {residential.map((s) => <a href={paths.service(lang, s.slug)}>{s.title[lang]}</a>)}
+      </nav>
+      <div class="ex__moreacts">
+        <a class="textlink" href={paths.diagnose(lang)}>{X.diagnose} →</a>
+        <a class="btn" href={paths.services(lang)}>{X.more}<Icon name="arrow" class="arrow" size={16} /></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ex__head { display: grid; gap: 14px; max-width: 760px; margin-bottom: clamp(22px, 3vw, 36px); }
+  .ex__tabs { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: #fff; border: 1px solid var(--line); margin-bottom: 18px; }
+  .ex__tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 10px; background: none; font: inherit; font-weight: 700; color: var(--navy); cursor: pointer; transition: background-color .2s, color .2s; }
+  .ex__tabs button[aria-selected='true'] { background: var(--navy); color: #fff; }
+  .ex__tabs button:not([aria-selected='true']):hover { background: var(--sky-soft); }
+  .ex__pane { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: var(--gutter); align-items: start; }
+  .ex__pane[hidden] { display: none; }
+  .ex__stage { position: relative; padding: 14px; background: #fbfdff; overflow: hidden; }
+  .ex__hint { position: absolute; top: 12px; left: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; font-size: .72rem; color: var(--blue); }
+  .ex__pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 0 rgb(247 148 29 / .6); animation: exPulse 1.8s infinite; }
+  .ex__draw { position: relative; }
+  .ex__draw svg { display: block; width: 100%; height: auto; }
+  .ex__draw :global(.ex__line), .ex__draw :global(.ex__thin), .ex__draw :global(.ex__roof), .ex__draw :global(.ex__ground), .ex__draw :global(.ex__duct), .ex__draw :global(.ex__lineset) { fill: none; stroke: var(--navy); stroke-linecap: round; stroke-linejoin: round; }
+  .ex__draw :global(.ex__line) { stroke-width: 2; }
+  .ex__draw :global(.ex__thin) { stroke-width: 1.2; opacity: .75; }
+  .ex__draw :global(.ex__roof) { stroke-width: 3; }
+  .ex__draw :global(.ex__ground) { stroke-width: 2; opacity: .5; }
+  .ex__draw :global(.ex__wall) { fill: #fff; stroke: none; }
+  .ex__draw :global(.ex__lineset) { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 2 5; opacity: .7; }
+  .ex__draw :global(.ex__duct) { stroke: #8fa9c2; stroke-width: 12; stroke-linecap: butt; }
+  .ex__draw :global(.ex__unit) { fill: #fff; stroke: var(--navy); stroke-width: 2; transition: fill .3s, stroke .3s; }
+  .ex__draw :global(.ex__flow) { fill: none; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 6 10; animation: exFlow 1.4s linear infinite; }
+  .ex__draw :global(.ex__flow--cool) { stroke: var(--blue); stroke-width: 1.8; }
+  .ex__draw :global(.ex__flow--hot) { stroke: var(--signal); stroke-width: 1.6; stroke-dasharray: 3 5; }
+  .ex__draw :global(.ex__fan) { transform-box: fill-box; transform-origin: center; animation: exSpin 1.2s linear infinite; }
+  .ex__draw :global(.ex__part.is-hot .ex__unit) { fill: #fff1df; stroke: var(--sun); stroke-width: 3; }
+  .ex__draw :global(.ex__part.is-hot .ex__duct) { stroke: var(--sun); }
+  .ex__spot { position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px; padding: 0; border-radius: 50%; border: 2px solid #fff; background: var(--blue); color: #fff; font: inherit; font-weight: 800; font-size: .9rem; cursor: pointer; box-shadow: 0 4px 14px rgb(11 37 69 / .35); transition: transform .25s var(--ease-out), background-color .2s; }
+  .ex__spot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--blue); opacity: .5; animation: exRing 2.2s infinite; }
+  .ex__spot:hover { transform: translate(-50%, -50%) scale(1.12); }
+  .ex__spot[aria-pressed='true'] { background: var(--sun); color: var(--navy); }
+  .ex__spot[aria-pressed='true']::after { border-color: var(--sun); }
+  .ex__detail { display: grid; }
+  .ex__card { padding: clamp(18px, 2.2vw, 26px); display: grid; gap: 10px; align-content: start; animation: exIn .35s var(--ease-out); }
+  .ex__card[hidden] { display: none; }
+  .ex__num, .ex__label { font-size: .72rem; color: var(--blue); }
+  .ex__card h3 { font-size: var(--t-h3); }
+  .ex__text { color: var(--ink-2); }
+  .ex__list { display: grid; gap: 6px; color: var(--ink-2); font-size: .95rem; }
+  .ex__list li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; }
+  .ex__list :global(svg) { color: var(--blue); margin-top: 4px; }
+  .ex__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 6px; }
+  .ex__finder { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .ex__chips { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
+  .ex__chip { position: relative; padding: 12px 16px 12px 30px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: #fff; font: inherit; font-weight: 650; font-size: .95rem; color: var(--navy); cursor: pointer; transition: background-color .2s, border-color .2s, color .2s, transform .2s var(--ease-out); }
+  .ex__chip::before { content: ''; position: absolute; left: 13px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--sun); }
+  .ex__chip.is-now::before { background: var(--signal); }
+  .ex__chip.is-can::before { background: var(--ok); }
+  .ex__chip:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .ex__chip[aria-pressed='true'] { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .ex__cardtop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+  .ex__urg { padding: 5px 12px; border-radius: 999px; font-size: .8rem; font-weight: 800; background: #fff1df; color: #8a4b00; }
+  .ex__urg.is-now { background: rgb(196 54 29 / .1); color: var(--signal); }
+  .ex__urg.is-can { background: rgb(26 127 75 / .1); color: var(--ok); }
+  .ex__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .ex__now { color: var(--ink); font-weight: 600; }
+  .ex__more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(24px, 3vw, 36px); }
+  .ex__all { display: flex; flex-wrap: wrap; gap: 6px; max-width: 820px; }
+  .ex__all a { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: .86rem; font-weight: 600; color: var(--navy); text-decoration: none; }
+  .ex__all a:hover { border-color: var(--blue); color: var(--blue); }
+  .ex__moreacts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  @keyframes exFlow { to { stroke-dashoffset: -32; } }
+  @keyframes exSpin { to { transform: rotate(360deg); } }
+  @keyframes exPulse { 70% { box-shadow: 0 0 0 10px rgb(247 148 29 / 0); } 100% { box-shadow: 0 0 0 0 rgb(247 148 29 / 0); } }
+  @keyframes exRing { 0% { transform: scale(.8); opacity: .6; } 80%, 100% { transform: scale(1.35); opacity: 0; } }
+  @keyframes exIn { from { opacity: 0; transform: translateY(8px); } }
+  :global(.reduce-motion) .ex__draw :global(*), :global(.reduce-motion) .ex__spot::after, :global(.reduce-motion) .ex__pulse, :global(.reduce-motion) .ex__card { animation: none !important; }
+  @media (max-width: 960px) {
+    .ex__pane, .ex__finder { grid-template-columns: 1fr; }
+    .ex__cols { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (max-width: 560px) {
+    .ex__tabs { display: flex; }
+    .ex__tabs button { flex: 1; justify-content: center; padding: 10px 8px; font-size: .9rem; }
+    .ex__stage { padding: 8px; }
+    .ex__hint { position: static; margin: 2px 0 6px 4px; }
+    .ex__spot { width: 30px; height: 30px; font-size: .78rem; }
+    .ex__chip { font-size: .88rem; padding: 10px 14px 10px 28px; }
+  }
+</style>

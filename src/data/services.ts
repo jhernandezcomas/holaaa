@@ -1,11 +1,13 @@
 /** Service catalog — feeds the home scenes and the indexable /services/[slug] pages. */
+import { priceVars } from '../config/business';
+import { fill } from '../i18n/fill';
 type L = { en: string; es: string };
 type LL = { en: string[]; es: string[] };
 
 export type Service = {
   slug: string;
   /** key into business.prices, or 'plan' for the maintenance plan monthly price */
-  from?: 'diagnostic' | 'tuneUp' | 'waterHeaterFlush' | 'smallBusinessDiagnostic' | 'plan';
+  from?: 'diagnostic' | 'smallBusinessDiagnostic' | 'emergency' | 'plan';
   group: 'residential' | 'water' | 'commercial' | 'care';
   image: string; // base name in /public/img
   title: L;
@@ -16,7 +18,7 @@ export type Service = {
   faq: { q: L; a: L }[];
 };
 
-export const services: Service[] = [
+const raw: Service[] = [
   {
     slug: 'ac-repair', from: 'diagnostic', group: 'residential', image: 'bh-crew',
     title: { en: 'AC Repair', es: 'Reparación de aire acondicionado' },
@@ -34,21 +36,21 @@ export const services: Service[] = [
       es: ['El ventilador exterior no gira o el condensador zumba', 'Hielo en la tubería de cobre', 'Agua en la bandeja o termostato apagado (flotador activado)', 'Sale aire, pero nunca baja de 18–20 °C en la rejilla'],
     },
     faq: [
-      { q: { en: 'Do you charge a diagnostic fee?', es: '¿Cobran por diagnóstico?' }, a: { en: 'Yes: diagnostic visits start at $89, and you get a written repair price before any work begins.', es: 'Sí: las visitas de diagnóstico empiezan en $89 y recibe un precio por escrito antes de empezar cualquier trabajo.' } },
+      { q: { en: 'Do you charge a diagnostic fee?', es: '¿Cobran por diagnóstico?' }, a: { en: 'Yes: a diagnostic visit is {diag}, credited toward the repair if you go ahead, and you get a written price before any work begins.', es: 'Sí: la visita de diagnóstico cuesta {diag}, se descuenta de la reparación si la aprueba, y recibe un precio por escrito antes de empezar cualquier trabajo.' } },
       { q: { en: 'My system uses R-22. Can you still repair it?', es: 'Mi equipo usa R-22. ¿Todavía se puede reparar?' }, a: { en: 'Often yes, but R-22 is no longer produced and reclaimed refrigerant is expensive. If the repair involves a leak, we will price both the repair and a replacement so you can compare.', es: 'A menudo sí, pero el R-22 ya no se fabrica y el refrigerante recuperado es caro. Si la reparación implica una fuga, le cotizamos la reparación y el reemplazo para que compare.' } },
     ],
   },
   {
     slug: 'ac-installation', group: 'residential', image: 'bh-house',
     title: { en: 'AC Installation & Replacement', es: 'Instalación y reemplazo de aire acondicionado' },
-    short: { en: 'Sized by Manual J, installed by the book.', es: 'Dimensionado con Manual J, instalado según norma.' },
+    short: { en: 'Sized to your home, installed by the book.', es: 'Del tamaño correcto para su casa, instalado según norma.' },
     intro: {
-      en: 'A new system is only as good as its sizing and its install. We run a room-by-room load calculation (Manual J), check the existing ducts, and install to the manufacturer\'s spec: nitrogen-purged brazing, a deep vacuum to under 500 microns, and charge verified by superheat or subcooling.',
-      es: 'Un equipo nuevo es tan bueno como su dimensionamiento y su instalación. Hacemos un cálculo de carga por habitación (Manual J), revisamos los ductos existentes e instalamos según el fabricante: soldadura con purga de nitrógeno, vacío profundo por debajo de 500 micrones y carga verificada por sobrecalentamiento o subenfriamiento.',
+      en: 'A new system is only as good as its sizing and its install. We measure the home and check the existing ducts before choosing a size, and install to the manufacturer\'s spec: nitrogen-purged brazing, a deep vacuum to under 500 microns, and charge verified by superheat or subcooling.',
+      es: 'Un equipo nuevo es tan bueno como su dimensionamiento y su instalación. Medimos la casa y revisamos los ductos existentes antes de elegir el tamaño, e instalamos según el fabricante: soldadura con purga de nitrógeno, vacío profundo por debajo de 500 micrones y carga verificada por sobrecalentamiento o subenfriamiento.',
     },
     work: {
-      en: ['Manual J load calculation and equipment selection (Manual S)', 'High-efficiency SEER2 split systems and packaged units', 'A2L-ready installs for R-454B and R-32 equipment', 'New line sets, pads, raised stands and hurricane straps', 'Removal of the old system with EPA 608 refrigerant recovery'],
-      es: ['Cálculo de carga Manual J y selección de equipo (Manual S)', 'Sistemas divididos y paquetes de alta eficiencia SEER2', 'Instalaciones preparadas para refrigerantes A2L (R-454B y R-32)', 'Tuberías nuevas, bases, soportes elevados y anclajes contra huracanes', 'Retiro del equipo viejo con recuperación de refrigerante según EPA 608'],
+      en: ['Equipment sized to the home and the ducts, not copied from the old nameplate', 'High-efficiency SEER2 split systems and packaged units', 'A2L-ready installs for R-454B and R-32 equipment', 'New line sets, pads, raised stands and hurricane straps', 'Removal of the old system with EPA 608 refrigerant recovery'],
+      es: ['Equipo dimensionado según la casa y los ductos, no copiado de la placa vieja', 'Sistemas divididos y paquetes de alta eficiencia SEER2', 'Instalaciones preparadas para refrigerantes A2L (R-454B y R-32)', 'Tuberías nuevas, bases, soportes elevados y anclajes contra huracanes', 'Retiro del equipo viejo con recuperación de refrigerante según EPA 608'],
     },
     signs: {
       en: ['System is 12–15+ years old and needs a major repair', 'Uses R-22 refrigerant', 'Humidity stays high even when the house is cool', 'Energy bills climbing year over year'],
@@ -68,8 +70,8 @@ export const services: Service[] = [
       es: 'En un clima como el nuestro, la bomba de calor es la opción natural: enfría todo el verano y calienta con eficiencia en inviernos suaves. Instalamos y damos servicio a bombas de calor convencionales y de velocidad variable (inverter), incluidas reparaciones de tarjeta de descongelamiento, válvula inversora y resistencias auxiliares.',
     },
     work: {
-      en: ['Heat pump installation and replacement (SEER2 / HSPF2 rated)', 'Variable-speed inverter systems for humidity control', 'Reversing valve, defrost control and sensor repairs', 'Auxiliary heat strip testing and sequencing', 'Dual-fuel setups with a gas furnace backup'],
-      es: ['Instalación y reemplazo de bombas de calor (SEER2 / HSPF2)', 'Sistemas inverter de velocidad variable para control de humedad', 'Reparación de válvula inversora, control de descongelamiento y sensores', 'Prueba y secuencia de resistencias auxiliares', 'Sistemas duales con respaldo de calefacción a gas'],
+      en: ['Heat pump installation and replacement (SEER2 / HSPF2 rated)', 'Variable-speed inverter systems for humidity control', 'Reversing valve, defrost control and sensor repairs', 'Auxiliary heat strip testing and sequencing', 'Seasonal heat pump tune-ups'],
+      es: ['Instalación y reemplazo de bombas de calor (SEER2 / HSPF2)', 'Sistemas inverter de velocidad variable para control de humedad', 'Reparación de válvula inversora, control de descongelamiento y sensores', 'Prueba y secuencia de resistencias auxiliares', 'Mantenimiento de temporada para bombas de calor'],
     },
     signs: {
       en: ['Blows cool air in heat mode', 'Outdoor unit iced over for hours', '"Aux heat" or "emergency heat" running constantly', 'Loud whoosh that never stops (stuck reversing valve)'],
@@ -77,7 +79,7 @@ export const services: Service[] = [
     },
     faq: [
       { q: { en: 'Is some frost on the outdoor unit in winter normal?', es: '¿Es normal algo de escarcha en invierno?' }, a: { en: 'Yes. A light frost that clears every 30–90 minutes during a defrost cycle is normal. A solid block of ice is not.', es: 'Sí. Una escarcha ligera que desaparece cada 30–90 minutos con el ciclo de descongelamiento es normal. Un bloque de hielo, no.' } },
-      { q: { en: 'Will a heat pump keep up on a cold January night?', es: '¿Una bomba de calor rinde en una noche fría de enero?' }, a: { en: 'Here, almost always. Correctly sized heat pumps handle our design temperatures, with heat strips or a dual-fuel furnace covering the rare cold snap.', es: 'Aquí, casi siempre. Una bomba bien dimensionada cubre nuestras temperaturas de diseño, con resistencias o un horno dual para las pocas olas de frío.' } },
+      { q: { en: 'Will a heat pump keep up on a cold January night?', es: '¿Una bomba de calor rinde en una noche fría de enero?' }, a: { en: 'Here, almost always. Correctly sized heat pumps handle our design temperatures, with auxiliary heat strips covering the rare cold snap.', es: 'Aquí, casi siempre. Una bomba bien dimensionada cubre nuestras temperaturas de diseño, con resistencias auxiliares para las pocas olas de frío.' } },
     ],
   },
   {
@@ -89,8 +91,8 @@ export const services: Service[] = [
       es: 'Los mini-splits sin ductos son la solución más limpia para ampliaciones, garajes, cuartos extra y casas históricas donde instalar ductos implicaría romper yeso. Diseñamos sistemas de una o varias zonas, ubicamos los equipos interiores donde el aire realmente llega y trazamos bien el drenaje.',
     },
     work: {
-      en: ['Single- and multi-zone design and installation', 'Wall, ceiling-cassette and concealed-duct heads', 'Line-set covers and clean exterior routing', 'Deep cleaning of indoor heads (blower wheel and coil)', 'Error-code diagnosis and board repairs'],
-      es: ['Diseño e instalación de una o varias zonas', 'Equipos de pared, casete de techo y ducto oculto', 'Cubiertas de tubería y trazado exterior limpio', 'Limpieza profunda de equipos interiores (turbina y serpentín)', 'Diagnóstico de códigos de error y reparación de tarjetas'],
+      en: ['Single- and multi-zone design and installation', 'Wall, ceiling-cassette and concealed-duct heads', 'Line-set covers and clean exterior routing', 'Deep cleaning of indoor heads (blower wheel and coil)', 'Error-code diagnosis and control board replacement'],
+      es: ['Diseño e instalación de una o varias zonas', 'Equipos de pared, casete de techo y ducto oculto', 'Cubiertas de tubería y trazado exterior limpio', 'Limpieza profunda de equipos interiores (turbina y serpentín)', 'Diagnóstico de códigos de error y cambio de tarjetas electrónicas'],
     },
     signs: {
       en: ['One room never matches the rest of the house', 'Musty smell from an indoor head', 'Flashing error code on the indoor unit', 'Water dripping down the wall below the head'],
@@ -110,8 +112,8 @@ export const services: Service[] = [
       es: 'En un ático ventilado del Lowcountry, un retorno con fugas aspira aire caliente y húmedo. Medimos la presión estática, encontramos tramos sueltos o aplastados, sellamos con mástique y rediseñamos retornos subdimensionados para que el sistema respire.',
     },
     work: {
-      en: ['Static pressure and airflow testing', 'Duct sealing with mastic, and insulation repair', 'Return-air redesign and added returns', 'Full duct replacement sized to Manual D', 'Crawlspace and attic duct inspections with photos'],
-      es: ['Prueba de presión estática y flujo de aire', 'Sellado de ductos con mástique y reparación de aislamiento', 'Rediseño y adición de retornos', 'Reemplazo completo de ductos según Manual D', 'Inspección de ductos en ático y crawlspace con fotos'],
+      en: ['Duct cleaning', 'Static pressure and airflow testing', 'Duct sealing with mastic, and insulation repair', 'Return-air redesign and added returns', 'Full duct replacement sized to the system', 'Crawlspace and attic duct inspections with photos'],
+      es: ['Limpieza de ductos', 'Prueba de presión estática y flujo de aire', 'Sellado de ductos con mástique y reparación de aislamiento', 'Rediseño y adición de retornos', 'Reemplazo completo de ductos del tamaño adecuado al sistema', 'Inspección de ductos en ático y crawlspace con fotos'],
     },
     signs: {
       en: ['Rooms far from the air handler are always warm', 'Whistling grilles or doors that slam when the system starts', 'Dust collecting quickly after cleaning', 'Sweating ducts or stained ceiling drywall'],
@@ -119,7 +121,7 @@ export const services: Service[] = [
     },
     faq: [
       { q: { en: 'Will sealing ducts lower my bill?', es: '¿Sellar los ductos baja mi factura?' }, a: { en: 'Usually, and it often fixes comfort and humidity problems first. We test before and after so you can see the difference instead of taking our word for it.', es: 'Normalmente sí, y suele resolver primero problemas de confort y humedad. Medimos antes y después para que vea la diferencia.' } },
-      { q: { en: 'Do you clean ducts?', es: '¿Limpian ductos?' }, a: { en: 'We focus on sealing, repair and replacement. If ducts are contaminated (water damage, construction debris), we will tell you and recommend the right fix.', es: 'Nos enfocamos en sellado, reparación y reemplazo. Si los ductos están contaminados (agua, escombros de obra), se lo diremos y recomendaremos la solución adecuada.' } },
+      { q: { en: 'Do you clean ducts?', es: '¿Limpian ductos?' }, a: { en: 'Yes. We clean ducts, and we also seal, repair and replace them. If a run is crushed or water-damaged, we will recommend replacing it instead of cleaning it.', es: 'Sí. Limpiamos ductos y también los sellamos, reparamos y reemplazamos. Si un tramo está aplastado o dañado por agua, le recomendaremos cambiarlo en vez de limpiarlo.' } },
     ],
   },
   {
@@ -131,8 +133,8 @@ export const services: Service[] = [
       es: 'Un termostato inteligente es tan inteligente como su cableado y su configuración. Instalamos con el cable C correcto, configuramos etapas de la bomba de calor y bloqueos de calor auxiliar, y fijamos metas de humedad para que el sistema deshumidifique en noches pesadas.',
     },
     work: {
-      en: ['Installation and wiring (including C-wire adapters)', 'Heat pump, dual-fuel and multi-stage configuration', 'Humidity and overcooling-to-dehumidify setup', 'Remote alerts for vacation and rental homes', 'Zoning panel integration'],
-      es: ['Instalación y cableado (incluidos adaptadores de cable C)', 'Configuración para bomba de calor, sistema dual y multietapa', 'Ajustes de humedad y sobreenfriamiento para deshumidificar', 'Alertas remotas para casas de vacaciones y alquiler', 'Integración con paneles de zonificación'],
+      en: ['Installation and wiring (including C-wire adapters)', 'Heat pump and multi-stage configuration', 'Humidity and overcooling-to-dehumidify setup', 'Remote alerts for vacation and rental homes', 'Zoning panel integration'],
+      es: ['Instalación y cableado (incluidos adaptadores de cable C)', 'Configuración para bomba de calor y multietapa', 'Ajustes de humedad y sobreenfriamiento para deshumidificar', 'Alertas remotas para casas de vacaciones y alquiler', 'Integración con paneles de zonificación'],
     },
     signs: {
       en: ['Thermostat reboots or loses Wi-Fi', 'Aux heat runs when it should not', 'Short cycling after a DIY install', 'House feels damp at the setpoint'],
@@ -140,41 +142,20 @@ export const services: Service[] = [
     },
     faq: [
       { q: { en: 'Which brand do you recommend?', es: '¿Qué marca recomiendan?' }, a: { en: 'The one that supports your equipment. Communicating inverter systems often need the manufacturer\'s own control; conventional systems have more options.', es: 'La que sea compatible con su equipo. Los sistemas inverter comunicantes suelen requerir el control del fabricante; los convencionales tienen más opciones.' } },
-      { q: { en: 'Can I control humidity with it?', es: '¿Puedo controlar la humedad con él?' }, a: { en: 'Many models can slow the blower or over-cool slightly to pull moisture. For a home that stays above 55–60% indoors, a dedicated dehumidifier is the better tool.', es: 'Muchos modelos reducen el ventilador o sobreenfrían un poco para quitar humedad. Si la casa se mantiene por encima de 55–60 %, un deshumidificador dedicado es mejor herramienta.' } },
+      { q: { en: 'Can I control humidity with it?', es: '¿Puedo controlar la humedad con él?' }, a: { en: 'Many models can slow the blower or over-cool slightly to pull moisture. If a home stays above 55–60% indoors, the cause is often sizing, airflow or duct leaks, which we can test.', es: 'Muchos modelos reducen el ventilador o sobreenfrían un poco para quitar humedad. Si la casa se mantiene por encima de 55–60 %, la causa suele ser el tamaño del equipo, el flujo de aire o fugas en los ductos, y eso lo podemos medir.' } },
     ],
   },
   {
-    slug: 'indoor-air-quality', from: 'diagnostic', group: 'residential', image: 'bh-comfort',
-    title: { en: 'Indoor Air Quality', es: 'Calidad del aire interior' },
-    short: { en: 'Dehumidification, filtration and fresh air.', es: 'Deshumidificación, filtración y aire fresco.' },
-    intro: {
-      en: 'On the coast, humidity is the first air-quality problem. We add whole-home dehumidifiers, upgrade filtration to MERV 11–13 where the blower can handle it, and add UV or ventilation where it makes sense — tested, not upsold.',
-      es: 'En la costa, la humedad es el primer problema de calidad del aire. Instalamos deshumidificadores para toda la casa, mejoramos la filtración a MERV 11–13 cuando el ventilador lo permite y añadimos UV o ventilación cuando tiene sentido: medido, no vendido por vender.',
-    },
-    work: {
-      en: ['Whole-home dehumidifiers', 'Media filter cabinets (MERV 11–13)', 'UV lights for coil and drain pan', 'Fresh-air ventilation (ERV)', 'Humidity and particle measurement before and after'],
-      es: ['Deshumidificadores para toda la casa', 'Gabinetes de filtro de medios (MERV 11–13)', 'Luz UV para serpentín y bandeja', 'Ventilación de aire fresco (ERV)', 'Medición de humedad y partículas antes y después'],
-    },
-    signs: {
-      en: ['Indoor humidity above 60%', 'Musty smell or mildew on vents and closets', 'Allergies worse indoors', 'Condensation on windows or supply grilles'],
-      es: ['Humedad interior por encima del 60 %', 'Olor a humedad o moho en rejillas y clósets', 'Alergias peores dentro de casa', 'Condensación en ventanas o rejillas'],
-    },
-    faq: [
-      { q: { en: 'What humidity should my house be?', es: '¿Qué humedad debe tener mi casa?' }, a: { en: 'Aim for 40–55% indoors. Above 60% for long periods invites mold and dust mites.', es: 'Apunte a 40–55 % en interiores. Por encima de 60 % durante mucho tiempo favorece el moho y los ácaros.' } },
-      { q: { en: 'Will a thicker filter hurt my system?', es: '¿Un filtro más grueso daña mi equipo?' }, a: { en: 'A restrictive 1-inch filter can. A 4–5 inch media cabinet filters better with less restriction. We check static pressure before recommending one.', es: 'Un filtro de 1 pulgada muy restrictivo puede hacerlo. Un gabinete de 4–5 pulgadas filtra mejor con menos restricción. Medimos la presión estática antes de recomendarlo.' } },
-    ],
-  },
-  {
-    slug: 'water-heaters', from: 'waterHeaterFlush', group: 'water', image: 'bh-water-heater',
+    slug: 'water-heaters', from: 'diagnostic', group: 'water', image: 'bh-water-heater',
     title: { en: 'Water Heaters', es: 'Calentadores de agua' },
-    short: { en: 'Tank, tankless and heat pump water heaters.', es: 'De tanque, sin tanque (tankless) y con bomba de calor.' },
+    short: { en: 'Electric tank, heat pump and gas tankless water heaters.', es: 'Eléctricos de tanque, con bomba de calor y tankless a gas.' },
     intro: {
-      en: 'We install, repair and maintain gas and electric tank water heaters, tankless units and heat pump water heaters. Most early tank failures come from sediment and a spent sacrificial anode, and both are cheap to prevent.',
-      es: 'Instalamos, reparamos y damos mantenimiento a calentadores de tanque a gas y eléctricos, unidades tankless y calentadores con bomba de calor. La mayoría de las fallas tempranas vienen de sedimentos y de un ánodo de sacrificio agotado, y prevenir ambos es barato.',
+      en: 'We install, repair and maintain electric tank water heaters, heat pump water heaters and gas tankless units. Most early tank failures come from sediment and a spent sacrificial anode, and both are cheap to prevent.',
+      es: 'Instalamos, reparamos y damos mantenimiento a calentadores eléctricos de tanque, calentadores con bomba de calor y unidades tankless a gas. La mayoría de las fallas tempranas vienen de sedimentos y de un ánodo de sacrificio agotado, y prevenir ambos es barato.',
     },
     work: {
-      en: ['Tank, tankless and heat pump water heater installation', 'Sediment flush and drain valve replacement', 'Sacrificial anode rod inspection and replacement', 'Heating element and thermostat replacement (electric)', 'Tankless descaling, isolation valve kits, and T&P valve and expansion tank service'],
-      es: ['Instalación de calentadores de tanque, tankless y con bomba de calor', 'Lavado de sedimentos y cambio de válvula de drenaje', 'Inspección y cambio del ánodo de sacrificio', 'Cambio de resistencias y termostatos (eléctricos)', 'Descalcificación de tankless, kits de válvulas de aislamiento, servicio de válvula T&P y tanque de expansión'],
+      en: ['Electric tank, heat pump and gas tankless installation', 'Sediment flush and drain valve replacement', 'Sacrificial anode rod inspection and replacement', 'Heating element and thermostat replacement (electric)', 'Tankless descaling, isolation valve kits, and T&P valve and expansion tank service'],
+      es: ['Instalación de calentadores eléctricos de tanque, con bomba de calor y tankless a gas', 'Lavado de sedimentos y cambio de válvula de drenaje', 'Inspección y cambio del ánodo de sacrificio', 'Cambio de resistencias y termostatos (eléctricos)', 'Descalcificación de tankless, kits de válvulas de aislamiento, servicio de válvula T&P y tanque de expansión'],
     },
     signs: {
       en: ['Rumbling or popping from the tank (sediment)', 'Rusty or rotten-egg-smelling hot water', 'Hot water runs out faster than it used to', 'Any water around the base of the tank'],
@@ -223,12 +204,12 @@ export const services: Service[] = [
       es: ['Sin servicio en los últimos 12 meses', 'Equipo con más de 5 años', 'Casa costera expuesta a la sal', 'Alquiler o segunda vivienda que necesita registros'],
     },
     faq: [
-      { q: { en: 'What does a plan cost?', es: '¿Cuánto cuesta un plan?' }, a: { en: 'Harbor Care starts at $14.99/month for one system; Harbor Care Plus, which adds your water heater, starts at $21.99/month.', es: 'Harbor Care empieza en $14.99/mes por un sistema; Harbor Care Plus, que agrega su calentador de agua, empieza en $21.99/mes.' } },
-      { q: { en: 'What do members get on emergencies?', es: '¿Qué beneficio tienen los miembros en emergencias?' }, a: { en: 'Members save 15% on every emergency and after-hours call, on top of their two yearly tune-ups.', es: 'Los miembros ahorran 15% en cada emergencia y servicio fuera de horario, además de sus dos revisiones anuales.' } },
+      { q: { en: 'What does a plan cost?', es: '¿Cuánto cuesta un plan?' }, a: { en: 'Harbor Care is {plan}/month for one system ({planYr} if you pay yearly); Harbor Care Plus, which adds your water heater, is {plus}/month. Each additional system is +{extra}/month.', es: 'Harbor Care cuesta {plan}/mes por un sistema ({planYr} si paga el año); Harbor Care Plus, que agrega su calentador, cuesta {plus}/mes. Cada sistema adicional suma {extra}/mes.' } },
+      { q: { en: 'What else do members get?', es: '¿Qué más reciben los miembros?' }, a: { en: 'No diagnostic fee, {r}% off repairs, {n}% off every emergency and after-hours call, and priority scheduling, on top of their two yearly tune-ups.', es: 'Diagnóstico sin costo, {r}% de descuento en reparaciones, {n}% en cada emergencia y servicio fuera de horario, y prioridad en la agenda, además de sus dos revisiones anuales.' } },
     ],
   },
   {
-    slug: 'emergency-hvac', group: 'care', image: 'bh-storm',
+    slug: 'emergency-hvac', from: 'emergency', group: 'care', image: 'bh-storm',
     title: { en: '24/7 Emergency Service', es: 'Servicio de emergencia 24/7' },
     short: { en: 'Nights, weekends, storms.', es: 'Noches, fines de semana, tormentas.' },
     intro: {
@@ -244,10 +225,15 @@ export const services: Service[] = [
       es: ['Temperatura subiendo con adultos mayores, bebés o mascotas en casa', 'Olor a quemado en rejillas o equipos', 'Agua extendiéndose desde la manejadora o el calentador', 'El breaker se vuelve a disparar tras reiniciarlo'],
     },
     faq: [
-      { q: { en: 'What should I do while I wait?', es: '¿Qué hago mientras espero?' }, a: { en: 'If you smell burning or see ice, turn the system off at the thermostat. If a water heater is leaking, close the cold-water valve on top and switch off its breaker or set the gas valve to "pilot".', es: 'Si huele a quemado o ve hielo, apague el sistema en el termostato. Si un calentador gotea, cierre la válvula de agua fría de arriba y apague su breaker o ponga la válvula de gas en "pilot".' } },
-      { q: { en: 'Is after-hours service priced differently?', es: '¿El servicio fuera de horario tiene otro precio?' }, a: { en: 'After-hours rates: [PENDIENTE – emergency rate policy]. Maintenance plan members save 15% on every emergency call.', es: 'Tarifas fuera de horario: [PENDIENTE – política de tarifas de emergencia]. Los miembros de un plan ahorran 15% en cada emergencia.' } },
+      { q: { en: 'What should I do while I wait?', es: '¿Qué hago mientras espero?' }, a: { en: 'If you smell burning or see ice, turn the system off at the thermostat. If a water heater is leaking, close the cold-water valve on top and switch off its breaker; for a gas tankless unit, close its gas valve too.', es: 'Si huele a quemado o ve hielo, apague el sistema en el termostato. Si un calentador gotea, cierre la válvula de agua fría de arriba y apague su breaker; si es tankless a gas, cierre también su válvula de gas.' } },
+      { q: { en: 'Is after-hours service priced differently?', es: '¿El servicio fuera de horario tiene otro precio?' }, a: { en: 'After-hours and holiday visits start at {emerg}. Maintenance plan members save {n}%.', es: 'Las visitas fuera de horario y en feriados empiezan en {emerg}. Los miembros de un plan ahorran {n}%.' } },
     ],
   },
 ];
+
+/** Price placeholders ({diag}, {plan}, …) are filled from src/config/business.ts. */
+const vars = priceVars('en');
+const deep = <T,>(v: T): T => (typeof v === 'string' ? (fill(v, vars) as T) : Array.isArray(v) ? (v.map(deep) as T) : v && typeof v === 'object' ? (Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) as T) : v);
+export const services: Service[] = raw.map(deep);
 
 export const serviceBySlug = (slug: string) => services.find((s) => s.slug === slug)!;

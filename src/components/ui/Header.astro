@@ -12,13 +12,12 @@ const path = Astro.url.pathname;
 const svcLinks: [string, string][] = services
   .filter((s) => s.slug !== 'emergency-hvac')
   .map((s) => [s.title[lang], paths.service(lang, s.slug)] as [string, string]);
-type Item = { label: string; href?: string; menu?: [string, string][]; all?: [string, string] };
+type Item = { label: string; href?: string; menu?: [string, string][]; all?: [string, string]; sos?: boolean };
 const items: Item[] = [
-  { label: N.services, menu: svcLinks, all: [N.allServices, paths.services(lang)] },
+  { label: N.services, menu: [[d.nav.diagnose, paths.diagnose(lang)], ...svcLinks], all: [N.allServices, paths.services(lang)] },
   { label: N.plans, href: paths.plans(lang) },
-  { label: N.process, href: paths.process(lang) },
-  { label: N.about, menu: [[N.aboutUs, paths.about(lang)], [N.vision, paths.vision(lang)], [N.faq, paths.faq(lang)]] },
-  { label: N.area, href: paths.areaIndex(lang) },
+  { label: N.emergency, href: paths.emergency(lang), sos: true },
+  { label: N.more, menu: [[N.process, paths.process(lang)], [N.area, paths.areaIndex(lang)], [N.aboutUs, paths.about(lang)], [N.vision, paths.vision(lang)], [N.faq, paths.faq(lang)]] },
   { label: N.contact, href: paths.contact(lang) },
 ];
 const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== paths.home(lang) ? 'page' : undefined);
@@ -36,12 +35,11 @@ const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== 
             <button type="button" class="dd__btn" aria-expanded="false" aria-controls={`dd-${i}`}>{it.label}<svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
             <ul class="dd__menu" id={`dd-${i}`}>
               {it.menu.map(([l, h]) => <li><a href={h} aria-current={isCurrent(h)}>{l}</a></li>)}
-              {i === 0 && <li class="dd__sos"><a href={paths.emergency(lang)}>{N.emergency}</a></li>}
               {it.all && <li class="dd__all"><a href={it.all[1]}>{it.all[0]} →</a></li>}
             </ul>
           </li>
         ) : (
-          <li><a class="hdr__link" href={it.href} aria-current={isCurrent(it.href)}>{it.label}</a></li>
+          <li><a class={`hdr__link ${it.sos ? 'hdr__link--sos' : ''}`} href={it.href} aria-current={isCurrent(it.href)}>{it.label}</a></li>
         ))}
       </ul>
     </nav>
@@ -50,7 +48,7 @@ const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== 
         <a href={altPath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
         <a href={altPath(path, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
       </div>
-      <a class="btn btn--ghost hdr__diag" href={paths.diagnose(lang)}>{d.nav.diagnose}</a>
+      <a class="btn btn--sun hdr__book" href={paths.contact(lang)} data-book data-book-source="header">{N.book}</a>
       <a class="btn btn--signal hdr__call" href={telHref()} data-call>
         <Icon name="call" size={18} /><span>{d.nav.call}</span><span class="sr-only">{business.phone}</span>
       </a>
@@ -65,14 +63,14 @@ const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== 
       <div class="mnav__grp">
         <p class="mnav__h">{it.label}</p>
         <ul>
-          {(it.all ? [it.all] : it.menu).map(([l, h]) => <li><a href={h}>{l}</a></li>)}
+          {(it.all ? [it.menu[0], it.all] : it.menu).map(([l, h]) => <li><a href={h}>{l}</a></li>)}
         </ul>
       </div>
     ) : (
-      <a class="mnav__top" href={it.href}>{it.label}</a>
+      <a class={`mnav__top ${it.sos ? 'mnav__sos' : ''}`} href={it.href}>{it.label}</a>
     ))}
-    <a class="mnav__top mnav__sos" href={paths.emergency(lang)}>{N.emergency}</a>
-    <a class="btn btn--sun" href={paths.diagnose(lang)}>{d.nav.diagnose}</a>
+    <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-source="mobile-menu">{N.book}</a>
+    <a class="btn btn--ghost" href={paths.diagnose(lang)}>{d.nav.diagnose}</a>
     <div class="mnav__lang" role="group" aria-label={d.nav.language}>
       <a href={altPath(path, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>English</a>
       <a href={altPath(path, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>Español</a>
@@ -104,12 +102,12 @@ const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== 
   .dd__menu a:hover, .dd__menu a[aria-current] { background: var(--sky-soft); color: var(--blue); }
   .dd__all { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
   .dd__all a { font-weight: 700; color: var(--blue); }
-  .dd__sos a { color: var(--signal); font-weight: 700; }
+  .hdr__link--sos { color: var(--signal); }
   .hdr__tools { display: flex; align-items: center; gap: 10px; }
   .hdr__lang { display: flex; border: 1.5px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
   .hdr__lang a { padding: 6px 9px; font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--muted); }
   .hdr__lang a[aria-current] { background: var(--navy); color: #fff; }
-  .hdr__diag, .hdr__call { min-height: 42px; padding: .5em 1em; font-size: .9rem; }
+  .hdr__book, .hdr__call { min-height: 42px; padding: .5em 1em; font-size: .9rem; }
   .hdr__menu { display: none; background: none; border: 0; color: var(--navy); padding: 6px; cursor: pointer; }
   .hdr__progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 3; }
   .hdr__progress i { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: var(--sun); }
@@ -123,8 +121,8 @@ const isCurrent = (href?: string) => (href && path.startsWith(href) && href !== 
   .mnav__lang { display: flex; gap: 8px; }
   .mnav__lang a { padding: 10px 16px; border-radius: 8px; border: 1.5px solid var(--line-strong); text-decoration: none; font-weight: 700; color: var(--navy); }
   .mnav__lang a[aria-current] { background: var(--navy); color: #fff; border-color: var(--navy); }
-  @media (max-width: 1360px) { .hdr__diag { display: none; } }
-  @media (max-width: 1160px) { .hdr__nav { display: none; } .hdr__menu { display: inline-flex; } }
+  @media (max-width: 1080px) { .hdr__nav { display: none; } .hdr__menu { display: inline-flex; } }
+  @media (max-width: 720px) { .hdr__book { display: none; } }
   @media (max-width: 560px) {
     :root { --header-h: 64px; }
     .hdr__logo img { height: 42px; }

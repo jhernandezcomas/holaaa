@@ -10,7 +10,7 @@ const d = t(lang); const C = tp(lang).ctaBand;
   <div class="wrap cta__in">
     <div><h2>{C.h2}</h2><p>{C.p}</p></div>
     <div class="cta__btns">
-      <a class="btn btn--sun" href={paths.contact(lang)}>{C.book}<Icon name="arrow" class="arrow" size={16} /></a>
+      <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-source="cta-band">{C.book}<Icon name="arrow" class="arrow" size={16} /></a>
       <a class="btn btn--ghost" href={paths.diagnose(lang)}>{C.diagnose}</a>
       <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={18} />{d.nav.call}</a>
     </div>

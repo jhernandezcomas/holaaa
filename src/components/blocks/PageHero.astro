@@ -25,7 +25,7 @@ const trail: [string, string][] = [[P.crumbs.home, paths.home(lang)], ...crumbs]
     <slot />
     {ctas && (
       <div class="ph__ctas">
-        <a class="btn btn--sun" href={paths.contact(lang)}>{P.nav.book}<Icon name="arrow" class="arrow" size={16} /></a>
+        <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-source="page-hero">{P.nav.book}<Icon name="arrow" class="arrow" size={16} /></a>
         <a class="btn btn--ghost" href={telHref()} data-call><Icon name="call" size={18} />{d.nav.call}</a>
       </div>
     )}

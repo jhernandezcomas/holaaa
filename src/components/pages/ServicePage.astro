@@ -6,7 +6,7 @@ import { t, paths, type Lang } from '../../i18n';
 import { services, type Service } from '../../data/services';
 import { coveredCities } from '../../lib/geo';
 import { serviceSchema, faqSchema, breadcrumb } from '../../lib/schema';
-import { telHref, business, usd } from '../../config/business';
+import { telHref, priceTag } from '../../config/business';
 
 interface Props { lang: Lang; service: Service }
 const { lang, service: s } = Astro.props;
@@ -15,7 +15,8 @@ const others = services.filter((o) => o.slug !== s.slug);
 const crumbs: [string, string][] = [[d.nav.home, paths.home(lang)], [d.nav.services, paths.services(lang)], [s.title[lang], paths.service(lang, s.slug)]];
 const schema = [serviceSchema(s, lang), faqSchema(s, lang), breadcrumb(crumbs)];
 const isPend = (txt: string) => txt.includes('PENDIENTE');
-const fromPrice = s.from === 'plan' ? `${usd(business.plans.basic.monthly)}${lang === 'es' ? '/mes' : '/mo'}` : s.from ? usd(business.prices[s.from]) : '';
+const tag = priceTag(s.from, lang);
+const issueFor: Record<string, string> = { 'ac-repair': 'nocool', 'ac-installation': 'install', 'heat-pumps': 'nocool', 'mini-splits': 'nocool', ductwork: 'nocool', 'smart-thermostats': 'other', 'water-heaters': 'waterheater', 'small-business-hvac': 'other', 'maintenance-plans': 'maint', 'emergency-hvac': 'nocool' };
 ---
 <Base lang={lang} title={`${s.title[lang]} — Charleston, SC`} description={`${s.short[lang]} ${s.intro[lang].slice(0, 110)}…`} schema={schema}
   preload={[{ href: `/img/${s.image}-960.avif`, type: 'image/avif', imagesrcset: `/img/${s.image}-960.avif 960w, /img/${s.image}-1920.avif 1920w` }]}>
@@ -29,14 +30,14 @@ const fromPrice = s.from === 'plan' ? `${usd(business.plans.basic.monthly)}${lan
         </nav>
         <h1 class="sp__h1">{s.title[lang]}</h1>
         <p class="sp__short">{s.short[lang]}</p>
-        {fromPrice && <p class="sp__from"><small>{d.page.from}</small><b>{fromPrice}</b></p>}
+        {tag && <p class="sp__from"><small>{tag.label}</small><b>{tag.value}</b><i>{tag.note}</i></p>}
       </div>
     </header>
 
     <div class="wrap grid sp__body">
       <p class="sp__intro" data-reveal>{s.intro[lang]}</p>
       <aside class="sp__cta" data-reveal>
-        <a class="btn btn--sun" href={paths.contact(lang)}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
+        <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-service={issueFor[s.slug] ?? "other"} data-book-source={`service-${s.slug}`}><span class="btn__label">{d.page.request}</span><Icon name="arrow" class="arrow" size={14} /></a>
         <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={16} /><span class="btn__label">{d.nav.call}</span></a>
         <a class="textlink" href={paths.diagnose(lang)}>{d.nav.diagnose} →</a>
       </aside>
@@ -87,6 +88,7 @@ const fromPrice = s.from === 'plan' ? `${usd(business.plans.basic.monthly)}${lan
   .sp__from { display: inline-flex; align-items: baseline; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--sun); color: var(--navy); justify-self: start; }
   .sp__from small { font-weight: 700; text-transform: uppercase; font-size: .78rem; letter-spacing: .06em; }
   .sp__from b { font-family: var(--f-display); font-size: 1.8rem; }
+  .sp__from i { font-style: normal; font-size: .9rem; font-weight: 600; }
   .sp__body { padding-block: clamp(48px, 7vw, 96px); row-gap: clamp(40px, 6vw, 72px); }
   .sp__intro { grid-column: 1 / span 8; font-family: var(--f-display); font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); line-height: 1.35; font-weight: 500; color: var(--navy); }
   .sp__cta { grid-column: 10 / span 3; display: grid; gap: 10px; align-content: start; justify-items: start; }

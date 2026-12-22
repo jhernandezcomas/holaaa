@@ -1,11 +1,11 @@
 ---
 import Icon from '../ui/Icon.astro';
 import { t, tp, fill, paths, type Lang } from '../../i18n';
-import { business } from '../../config/business';
+import { business, usd } from '../../config/business';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const P = t(lang).plans; const N = tp(lang);
-const n = business.memberEmergencyDiscount;
+const n = business.memberEmergencyDiscount; const r = business.memberRepairDiscount;
 const icons = { basic: 'ac', plus: 'waterheater' } as const;
 ---
 <ul class="pc">
@@ -22,8 +22,8 @@ const icons = { basic: 'ac', plus: 'waterheater' } as const;
         </div>
         <p class="plan__price"><small>{P.from}</small><span class="plan__cur">$</span><b data-count={price}>{dollars}</b><sup>.{cents}</sup><span class="plan__per">{P.perMonth}</span></p>
         <p class="plan__disc"><Icon name="emergency" size={18} />{fill(P.discount, { n })}</p>
-        <ul class="plan__items">{c.items.map((it) => <li><Icon name="check" size={16} />{fill(it, { n })}</li>)}</ul>
-        <a class={`btn ${plus ? 'btn--sun' : ''}`} href={`${paths.contact(lang)}?plan=${c.key}`}>{N.plans.join} {c.name}</a>
+        <ul class="plan__items">{c.items.map((it) => <li><Icon name="check" size={16} />{fill(it, { n, r })}</li>)}</ul>
+        <a class={`btn ${plus ? 'btn--sun' : ''}`} href={`${paths.contact(lang)}?plan=${c.key}-1-monthly`} data-book data-book-source={`plan-card-${c.key}`} data-book-plan={`${c.key}-1-monthly`} data-book-plan-label={`${c.name} · ${usd(price)}${P.perMonth}`}>{N.plans.join} {c.name}</a>
       </li>
     );
   })}

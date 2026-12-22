@@ -2,6 +2,7 @@
 import { initUI } from './ui';
 import { initForms } from './form';
 import { initAutoVideos, initPlayers } from './media';
+import { initBooking } from './book';
 
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,14 +12,9 @@ initUI(reduce);
 initForms();
 initAutoVideos();
 initPlayers();
-
-// ?plan=basic|plus on the contact page: tag the lead and preselect maintenance
-const plan = new URLSearchParams(location.search).get('plan');
-if (plan) document.querySelectorAll<HTMLInputElement>('[data-plan-field]').forEach((f) => {
-  f.value = plan;
-  const sel = f.form?.querySelector<HTMLSelectElement>('select[name="service"]');
-  if (sel) sel.value = 'tuneup';
-});
+initBooking();
 
 if (root.dataset.home) import('./home').then((m) => m.initHome(reduce));
+if (document.querySelector('[data-explore]')) import('./explore').then((m) => m.initExplore());
+if (document.querySelector('[data-builder]')) import('./plan').then((m) => m.initPlanBuilders());
 if (document.querySelector('[data-zip]')) import('./zip').then((m) => m.initZip());

@@ -1,0 +1,108 @@
+---
+/** Interactive plan builder: systems × water heater × billing → live price, then "Join" opens the booking drawer. */
+import Icon from '../ui/Icon.astro';
+import { t, fill, paths, type Lang } from '../../i18n';
+import { business, priceVars, usd } from '../../config/business';
+interface Props { lang: Lang; id?: string }
+const { lang, id = 'pb' } = Astro.props;
+const d = t(lang);
+const B = d.builder;
+const P = d.plans;
+const v = priceVars(lang);
+const basic = P.cards[0];
+const plus = P.cards[1];
+const cfg = {
+  basic: business.plans.basic, plus: business.plans.plus,
+  extra: business.plans.extraSystem, extraYr: business.plans.extraSystemYearly,
+  names: { basic: basic.name, plus: plus.name },
+  t: { perMonth: B.perMonth, perYear: B.perYear, save: B.save, join: B.join, systems: B.systems, monthly: B.monthly, yearly: B.yearly },
+};
+const [dollars, cents] = business.plans.basic.monthly.toFixed(2).split('.');
+---
+<div class="pb card" data-builder data-cfg={JSON.stringify(cfg)}>
+  <div class="pb__ctl">
+    <h3 class="pb__title" id={`${id}-t`}>{B.title}</h3>
+
+    <div class="pb__row">
+      <span class="pb__lab" id={`${id}-sys`}>{B.systems}</span>
+      <div class="pb__step" role="group" aria-labelledby={`${id}-sys`}>
+        <button type="button" data-sys="-1" aria-label={B.minus}>−</button>
+        <output data-sys-out aria-live="polite">1</output>
+        <button type="button" data-sys="1" aria-label={B.plus}>+</button>
+      </div>
+    </div>
+
+    <label class="pb__row pb__switch">
+      <span><span class="pb__lab">{B.wh}</span><small>{B.whNote}</small></span>
+      <input type="checkbox" data-wh role="switch" />
+      <i aria-hidden="true"></i>
+    </label>
+
+    <div class="pb__row">
+      <span class="pb__lab" id={`${id}-bill`}>{B.billing}</span>
+      <div class="pb__seg" role="radiogroup" aria-labelledby={`${id}-bill`}>
+        <label><input type="radio" name={`${id}-billing`} value="monthly" checked data-bill /><span>{B.monthly}</span></label>
+        <label><input type="radio" name={`${id}-billing`} value="yearly" data-bill /><span>{B.yearly}</span></label>
+      </div>
+    </div>
+    <p class="pb__note">{fill(B.note, v)}</p>
+  </div>
+
+  <div class="pb__out">
+    <p class="pb__name" data-name>{basic.name}</p>
+    <p class="pb__price" aria-live="polite"><span class="pb__cur">$</span><b data-price>{dollars}</b><sup data-cents>.{cents}</sup><span class="pb__per" data-per>{B.perMonth}</span></p>
+    <p class="pb__save" data-save hidden></p>
+    <p class="pb__lab pb__inc">{B.includes}</p>
+    <ul class="pb__items">
+      {basic.items.map((it) => <li><Icon name="check" size={16} />{fill(it, v)}</li>)}
+      {plus.items.slice(1).map((it) => <li data-wh-item hidden><Icon name="waterheater" size={16} />{fill(it, v)}</li>)}
+    </ul>
+    <a class="btn btn--sun pb__join" href={`${paths.contact(lang)}?plan=basic-1-monthly`} data-book data-book-source="plan-builder" data-book-plan="basic-1-monthly" data-book-plan-label={`${basic.name} · 1 · ${usd(business.plans.basic.monthly)}${B.perMonth}`}>
+      <span class="btn__label" data-join>{fill(B.join, { plan: basic.name })}</span><Icon name="arrow" class="arrow" size={16} />
+    </a>
+  </div>
+</div>
+
+<style>
+  .pb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+  .pb__ctl { padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 18px; align-content: start; border-right: 1px solid var(--line); }
+  .pb__title { font-size: 1.4rem; }
+  .pb__row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+  .pb__lab { font-weight: 700; color: var(--navy); font-size: .95rem; }
+  .pb__row small { display: block; font-size: .8rem; color: var(--muted); }
+  .pb__step { display: inline-flex; align-items: center; border: 1.5px solid var(--line-strong); border-radius: 12px; overflow: hidden; }
+  .pb__step button { width: 44px; height: 44px; border: 0; background: #fff; font-size: 1.3rem; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .pb__step button:hover:not(:disabled) { background: var(--sky-soft); }
+  .pb__step button:disabled { color: var(--line-strong); cursor: default; }
+  .pb__step output { min-width: 40px; text-align: center; font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; color: var(--navy); }
+  .pb__switch { cursor: pointer; position: relative; }
+  .pb__switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pb__switch i { flex: none; width: 50px; height: 30px; border-radius: 999px; background: var(--line-strong); position: relative; transition: background-color .25s; }
+  .pb__switch i::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .25); transition: transform .3s var(--ease-out); }
+  .pb__switch input:checked + i { background: var(--blue); }
+  .pb__switch input:checked + i::after { transform: translateX(20px); }
+  .pb__switch input:focus-visible + i { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .pb__seg { display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 12px; background: var(--sky-soft); }
+  .pb__seg label { position: relative; cursor: pointer; }
+  .pb__seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .pb__seg span { display: block; padding: 8px 16px; border-radius: 9px; font-weight: 700; font-size: .9rem; color: var(--navy); text-align: center; transition: background-color .2s, color .2s; }
+  .pb__seg input:checked + span { background: var(--navy); color: #fff; }
+  .pb__seg input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .pb__note { font-size: .8rem; color: var(--muted); }
+  .pb__out { padding: clamp(20px, 2.4vw, 30px); display: grid; gap: 10px; align-content: start; background: linear-gradient(180deg, var(--sky-soft), #fff 60%); }
+  .pb__name { font-family: var(--f-display); font-weight: 700; font-size: 1.3rem; color: var(--blue); }
+  .pb__price { display: flex; align-items: flex-start; gap: 2px; color: var(--navy); line-height: 1; }
+  .pb__cur { font-size: 1.5rem; font-weight: 700; margin-top: 8px; }
+  .pb__price b { font-family: var(--f-display); font-size: clamp(3.2rem, 2.6rem + 2vw, 4.4rem); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .pb__price sup { font-size: 1.3rem; font-weight: 700; margin-top: 10px; }
+  .pb__price sup:empty { display: none; }
+  .pb__per { align-self: flex-end; font-weight: 600; color: var(--muted); margin: 0 0 12px 4px; }
+  .pb__save { justify-self: start; padding: 4px 10px; border-radius: 999px; background: rgb(31 138 76 / .12); color: var(--ok); font-weight: 800; font-size: .85rem; }
+  .pb__inc { margin-top: 4px; }
+  .pb__items { display: grid; gap: 7px; font-size: .93rem; color: var(--ink-2); }
+  .pb__items li { display: grid; grid-template-columns: 20px 1fr; gap: 6px; }
+  .pb__items li[hidden] { display: none; }
+  .pb__items :global(svg) { color: var(--ok); margin-top: 3px; }
+  .pb__join { margin-top: 8px; width: 100%; }
+  @media (max-width: 760px) { .pb { grid-template-columns: 1fr; } .pb__ctl { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>

@@ -19,7 +19,7 @@ npm run preview    # serve dist/ locally
 | Page | Path |
 |---|---|
 | Home (hero + booking form, previews of every area) | `/` |
-| Services overview + 11 service pages | `/services/`, `/services/<slug>/` |
+| Services overview + 10 service pages | `/services/`, `/services/<slug>/` |
 | Maintenance plans (cards, comparison table, FAQ) | `/plans/` |
 | How we work (interactive 5-chapter video) | `/how-we-work/` |
 | About us | `/about/` |
@@ -37,25 +37,38 @@ Every menu item and button opens its own page. There are no same-page jumps.
 Everything lives in **`src/config/business.ts`**:
 
 - **`[PENDIENTE]` values:** phone, email, office hours, licence, other certifications, insurance, domain. Until they are filled in, they show on the site as orange dashed boxes.
-- **"From" prices:** `prices` holds the diagnostic visit ($89), tune-up ($99), water heater flush ($119) and small-business diagnostic ($129). These are suggested starting points, so edit them freely.
-- **Plans:** `plans.basic.monthly` (Harbor Care, $14.99) and `plans.plus.monthly` (Harbor Care Plus, $21.99).
-- **`memberEmergencyDiscount`:** 15 (%).
+- **Prices** (`prices`): diagnostic visit $79 (credited toward the repair), small-business diagnostic $119, after-hours visits from $149. Tune-up and flush prices are intentionally not shown.
+- **Plans** (`plans`): Harbor Care $14.99/mo or $169/yr; Harbor Care Plus $21.99/mo or $249/yr; each extra system +$8/mo (+$90/yr); 12-month minimum.
+- **Member perks:** `memberFreeDiagnostic` (no diagnostic fee), `memberRepairDiscount` 10 (%), `memberEmergencyDiscount` 15 (%).
+- Copy uses placeholders like `{diag}`, `{plan}`, `{r}`, `{n}`, `{emerg}`, so changing a number here updates every page. The only exceptions are the two meta descriptions at the top of `src/i18n/en.ts` / `es.ts`.
 
 Copy that should be confirmed before launch:
 
 - About and Vision text: `src/i18n/pages-en.ts` and `pages-es.ts` (`about`, `vision`).
 - Real Google reviews: `src/components/home/Plans.astro` (`reviewsPlaceholder`).
-- Emergency rate policy: `src/components/pages/EmergencyPage.astro`.
+- After-hours price: `prices.emergency` in `business.ts`.
 
 ## 3. Leads (forms)
 
 All forms use **Netlify Forms**, and form detection is enabled on the site.
 
-- **`lead`:** the hero, contact page and step 1 of the diagnosis. Fields: name, phone, zip, service, urgency, plan, source, lang.
+- **`lead`:** the 3-step booking form (hero, contact page, and the side panel that every "Book a visit" button opens) plus step 1 of the diagnosis. Fields: service (nocool, leak, noise, waterheater, maint, install, other), urgency, time, name, phone, zip, notes, plan (e.g. `plus-2-yearly`), source (which button or tool the lead came from, e.g. `finder-burn`, `house-waterheater`, `plan-builder`, `zip-check`), page, lang.
 - **`diagnosis`:** step 2 of the diagnosis. Fields: equipment, age, size, sqft, symptoms, r22, verdict, tons_estimate, plus contact details.
 
 Submissions appear in Netlify → *Forms*. To get emails, add a notification under Site configuration → Forms → Form notifications.
 To use another service, set `PUBLIC_FORM_ENDPOINT`; the forms then POST JSON there instead.
+
+### Interactive pieces
+
+| Piece | Component | Script |
+|---|---|---|
+| Booking form (3 steps) | `src/components/blocks/BookingWizard.astro` | `src/scripts/book.ts` |
+| Booking side panel (any `[data-book]` button) | `src/components/ui/BookDrawer.astro` | `src/scripts/book.ts` |
+| Interactive house + "What is going on?" | `src/components/home/Explore.astro` | `src/scripts/explore.ts` |
+| Plan builder | `src/components/blocks/PlanBuilder.astro` | `src/scripts/plan.ts` |
+| ZIP check → book | `Coverage.astro`, `AreaPage.astro` | `src/scripts/zip.ts` |
+
+To make any link open the booking panel, add `data-book` (optionally `data-book-service`, `data-book-plan`, `data-book-zip`, `data-book-source`). Copy for all of these is in `src/i18n/en.ts` / `es.ts` (`book`, `explore`, `builder`).
 
 ## 4. Editing text
 

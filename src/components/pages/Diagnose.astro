@@ -97,7 +97,7 @@ const i18n = {
           <ul class="dg__reasons" data-reasons></ul>
           <p class="dg__tons" data-tons hidden></p>
           <div class="dg__actions">
-            <a class="btn btn--sun" href={paths.contact(lang)}>{fill(D.book, { diag: usd(business.prices.diagnostic) })}</a>
+            <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-source="diagnose">{fill(D.book, { diag: usd(business.prices.diagnostic) })}</a>
             <a class="btn btn--signal" href={telHref()} data-call><Icon name="call" size={18} />{d.nav.call}</a>
           </div>
           <p class="dg__privacy">{D.disclaimer}</p>

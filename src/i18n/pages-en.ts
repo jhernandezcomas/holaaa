@@ -12,6 +12,7 @@ export const pagesEn = {
     area: 'Service area',
     contact: 'Contact',
     emergency: '24/7 Emergency',
+    more: 'More',
     book: 'Book a visit',
   },
   ctaBand: {
@@ -46,7 +47,7 @@ export const pagesEn = {
   plans: {
     title: 'Maintenance plans',
     h1: 'Two visits a year. Fewer surprises in August.',
-    lead: 'A Harbor Care plan keeps your system tuned before each season and takes {n}% off every emergency call.',
+    lead: 'A Harbor Care plan keeps your system tuned before each season. Members pay no diagnostic fee, save {r}% on repairs and {n}% on every emergency call.',
     compareTitle: 'Compare plans',
     feature: 'What is included',
     rows: [
@@ -55,6 +56,9 @@ export const pagesEn = {
       ['Coil rinse & condenser cleaning', true, true],
       ['Capacitor, contactor & refrigerant checks', true, true],
       ['Condensate line flush & float switch test', true, true],
+      ['No diagnostic fee', true, true],
+      ['{r}% off repairs', true, true],
+      ['Priority scheduling', true, true],
       ['Yearly water heater flush', false, true],
       ['Anode rod & T&P valve check', false, true],
       ['Tankless descaling where fitted', false, true],
@@ -65,8 +69,9 @@ export const pagesEn = {
       ['Choose a plan', 'Pick Harbor Care for one AC or heat pump, or Harbor Care Plus to add your water heater.'],
       ['We schedule both visits', 'We book your spring cooling and fall heating tune-ups at times that work for you.'],
       ['Readings in writing', 'Every visit ends with the measurements written down, so you can see a part weakening before it fails.'],
-      ['Save when it matters', 'If something breaks after hours, members pay {n}% less on the emergency call.'],
+      ['Save when it matters', 'No diagnostic fee, {r}% off repairs, and {n}% off if something breaks after hours.'],
     ],
+    terms: 'Pay monthly, or pay yearly and save: {planYr}/yr for Harbor Care, {plusYr}/yr for Plus. Each additional system +{extra}/mo. {min}-month minimum. Equipment must be in working order to join; if it needs a repair first, we will quote it.',
     faqTitle: 'Plan questions',
     join: 'Join',
   },
@@ -143,7 +148,7 @@ export const pagesEn = {
     waitTitle: 'While you wait',
     wait: [
       'Burning smell or ice on the unit? Turn the system off at the thermostat.',
-      'Water heater leaking? Close the cold-water valve on top, then switch off its breaker or set gas to "pilot".',
+      'Water heater leaking? Close the cold-water valve on top, then switch off its breaker. Gas tankless: close its gas valve too.',
       'Water at the air handler? Turn the system off and move what you can away from the drip.',
       'Breaker tripped twice? Leave it off; resetting it again can damage the system.',
     ],
@@ -151,6 +156,7 @@ export const pagesEn = {
     memberText: 'Harbor Care members get {n}% off every emergency and after-hours call.',
     memberCta: 'See maintenance plans',
     rates: 'After-hours rates',
+    ratesText: 'After-hours, weekend-night and holiday visits start at {emerg}. Plan members save {n}%.',
   },
   area: {
     title: 'Service area',
@@ -167,7 +173,8 @@ export const pagesEn = {
       {
         title: 'Booking & prices',
         items: [
-          ['How much is a diagnostic visit?', 'Diagnostic visits start at {diag}. You get a written price for any repair before work begins.'],
+          ['How much is a diagnostic visit?', 'A diagnostic visit is {diag}, and it is credited toward the repair if you go ahead. You get a written price before any work begins.'],
+          ['Is after-hours service more expensive?', 'After-hours and holiday visits start at {emerg}. Plan members save {n}%.'],
           ['How do I book?', 'Use the form on any page, start a free diagnosis online, or call or text us. We call back to confirm a time.'],
           ['Do you work on weekends?', 'Emergency service runs 24/7, including weekends and holidays.'],
         ],
@@ -175,15 +182,16 @@ export const pagesEn = {
       {
         title: 'Maintenance plans',
         items: [
-          ['What does a plan cost?', 'Harbor Care starts at {plan}/month for one system; Harbor Care Plus, which adds your water heater, starts at {plus}/month.'],
-          ['What do members save on emergencies?', 'Members get {n}% off every emergency and after-hours call.'],
+          ['What does a plan cost?', 'Harbor Care is {plan}/month for one system ({planYr} if you pay yearly); Harbor Care Plus, which adds your water heater, is {plus}/month ({plusYr}/year). Each additional system is +{extra}/month.'],
+          ['What do members save?', 'No diagnostic fee, {r}% off repairs, {n}% off every emergency and after-hours call, and priority scheduling.'],
+          ['Is there a contract?', 'Plans have a {min}-month minimum, then continue month to month. Equipment must be in working order to join.'],
           ['How often do you visit?', 'Twice a year: a spring cooling tune-up and a fall heating tune-up.'],
         ],
       },
       {
         title: 'AC & heat pumps',
         items: [
-          ['Is a bigger AC better for Charleston summers?', 'No. An oversized unit cools fast and shuts off before removing moisture, so the house feels cold and clammy. We size systems with a load calculation.'],
+          ['Is a bigger AC better for Charleston summers?', 'No. An oversized unit cools fast and shuts off before removing moisture, so the house feels cold and clammy. We measure the home and the ductwork before choosing a size.'],
           ['Should I repair or replace?', 'It depends on age, the repair cost and the refrigerant. Our free online diagnosis gives you a quick recommendation, and a technician confirms it on site.'],
           ['My system uses R-22. Can it be repaired?', 'Often yes, but R-22 is no longer produced and is expensive. If there is a leak, we price both the repair and a replacement so you can compare.'],
         ],
@@ -191,8 +199,8 @@ export const pagesEn = {
       {
         title: 'Water heaters',
         items: [
-          ['How often should a tank be flushed?', 'Once a year for most homes, more often on well water. Flushes start at {flush}.'],
-          ['My water heater is leaking. What do I do?', 'Close the cold-water valve on top, turn off its breaker or set the gas to "pilot", and call us.'],
+          ['How often should a tank be flushed?', 'Once a year for most homes, more often on well water. A yearly flush is included in Harbor Care Plus.'],
+          ['My water heater is leaking. What do I do?', 'Close the cold-water valve on top, turn off its breaker (for a gas tankless unit, close its gas valve too), and call us.'],
         ],
       },
       {

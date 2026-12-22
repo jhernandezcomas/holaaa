@@ -26,6 +26,16 @@ export function initZip() {
         const inside = mi <= 100;
         out.textContent = fill(inside ? t.inside : t.outside, { zip, mi: Math.round(mi), city, state });
         out.classList.add(inside ? 'is-in' : 'is-out');
+        if (inside && t.book) {
+          const b = document.createElement('a');
+          b.className = 'btn btn--sun zip__book';
+          b.href = `${form.dataset.contact || '/contact/'}?zip=${zip}`;
+          b.dataset.book = '';
+          b.dataset.bookZip = zip;
+          b.dataset.bookSource = 'zip-check';
+          b.textContent = fill(t.book, { city });
+          out.append(' ', b);
+        }
       } catch { out.textContent = fill(t.unknown, { zip }); }
     });
   });

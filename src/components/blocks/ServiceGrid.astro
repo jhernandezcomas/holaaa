@@ -1,16 +1,13 @@
 ---
 import Picture from '../ui/Picture.astro';
 import { tp, paths, type Lang } from '../../i18n';
-import { business, usd } from '../../config/business';
 import type { Service } from '../../data/services';
 interface Props { lang: Lang; items: Service[] }
 const { lang, items } = Astro.props;
 const S = tp(lang).services;
-const from = (s: Service) => (s.from === 'plan' ? `${usd(business.plans.basic.monthly)}${lang === 'es' ? '/mes' : '/mo'}` : s.from ? usd(business.prices[s.from]) : null);
 ---
 <ul class="sg">
   {items.map((s) => {
-    const f = from(s);
     return (
       <li class="sg__item card" data-reveal>
         <a href={paths.service(lang, s.slug)}>
@@ -19,7 +16,7 @@ const from = (s: Service) => (s.from === 'plan' ? `${usd(business.plans.basic.mo
             <h3>{s.title[lang]}</h3>
             <p>{s.short[lang]}</p>
             <p class="sg__foot">
-              {f ? <span class="from"><small>{lang === 'es' ? 'Desde' : 'From'}</small><b>{f}</b></span> : <span class="sg__q">{S.quote}</span>}
+              <span class="sg__q">{S.quote}</span>
               <span class="sg__go">{S.view} →</span>
             </p>
           </div>

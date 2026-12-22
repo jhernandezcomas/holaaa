@@ -150,3 +150,6 @@ details.qa summary::-webkit-details-marker { display: none; }
 details.qa summary::after { content: '+'; color: var(--sun); font-weight: 800; font-size: 1.3rem; line-height: 1; transition: transform .3s; }
 details.qa[open] summary::after { transform: rotate(45deg); }
 details.qa p { padding: 0 0 16px; color: var(--ink-2); max-width: 70ch; }
+
+/* ZIP check → book button (added by src/scripts/zip.ts) */
+.zip__book { display: flex; width: fit-content; margin-top: 10px; min-height: 44px; font-size: .92rem; }
