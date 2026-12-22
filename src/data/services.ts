@@ -20,7 +20,7 @@ export type Service = {
 
 const raw: Service[] = [
   {
-    slug: 'ac-repair', from: 'diagnostic', group: 'residential', image: 'bh-crew',
+    slug: 'ac-repair', from: 'diagnostic', group: 'residential', image: 'bh-svc-ac-repair',
     title: { en: 'AC Repair', es: 'Reparación de aire acondicionado' },
     short: { en: 'Diagnosis with gauges and a meter, not guesswork.', es: 'Diagnóstico con manómetros y multímetro, no a ojo.' },
     intro: {
@@ -41,7 +41,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'ac-installation', group: 'residential', image: 'bh-house',
+    slug: 'ac-installation', group: 'residential', image: 'bh-svc-ac-installation',
     title: { en: 'AC Installation & Replacement', es: 'Instalación y reemplazo de aire acondicionado' },
     short: { en: 'Sized to your home, installed by the book.', es: 'Del tamaño correcto para su casa, instalado según norma.' },
     intro: {
@@ -62,7 +62,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'heat-pumps', from: 'diagnostic', group: 'residential', image: 'bh-house',
+    slug: 'heat-pumps', from: 'diagnostic', group: 'residential', image: 'bh-svc-heat-pumps',
     title: { en: 'Heat Pumps', es: 'Bombas de calor' },
     short: { en: 'One system for our long summers and short winters.', es: 'Un solo sistema para veranos largos e inviernos cortos.' },
     intro: {
@@ -83,7 +83,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'mini-splits', from: 'diagnostic', group: 'residential', image: 'bh-house',
+    slug: 'mini-splits', from: 'diagnostic', group: 'residential', image: 'bh-svc-mini-splits',
     title: { en: 'Ductless Mini-Splits', es: 'Mini-splits sin ductos' },
     short: { en: 'For porches, bonus rooms and houses that were never ducted.', es: 'Para porches cerrados, cuartos extra y casas sin ductos.' },
     intro: {
@@ -104,7 +104,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'ductwork', from: 'diagnostic', group: 'residential', image: 'bh-house',
+    slug: 'ductwork', from: 'diagnostic', group: 'residential', image: 'bh-svc-ductwork',
     title: { en: 'Ductwork', es: 'Ductos' },
     short: { en: 'Sealed, sized and tested — where comfort is won or lost.', es: 'Sellados, dimensionados y probados: ahí se gana o se pierde el confort.' },
     intro: {
@@ -125,7 +125,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'smart-thermostats', from: 'diagnostic', group: 'residential', image: 'bh-comfort',
+    slug: 'smart-thermostats', from: 'diagnostic', group: 'residential', image: 'bh-svc-smart-thermostats',
     title: { en: 'Smart Thermostats', es: 'Termostatos inteligentes' },
     short: { en: 'Set up for humidity, not just temperature.', es: 'Configurados para la humedad, no solo la temperatura.' },
     intro: {
@@ -146,7 +146,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'water-heaters', from: 'diagnostic', group: 'water', image: 'bh-water-heater',
+    slug: 'water-heaters', from: 'diagnostic', group: 'water', image: 'bh-svc-water-heaters',
     title: { en: 'Water Heaters', es: 'Calentadores de agua' },
     short: { en: 'Electric tank, heat pump and gas tankless water heaters.', es: 'Eléctricos de tanque, con bomba de calor y tankless a gas.' },
     intro: {
@@ -167,7 +167,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'small-business-hvac', group: 'commercial', image: 'bh-small-business', from: 'smallBusinessDiagnostic',
+    slug: 'small-business-hvac', group: 'commercial', image: 'bh-svc-small-business', from: 'smallBusinessDiagnostic',
     title: { en: 'Small Business HVAC: Diagnostics & Repair', es: 'Climatización para pequeños negocios: diagnóstico y reparación' },
     short: { en: 'Shops, offices and restaurants: we find the fault and fix it.', es: 'Tiendas, oficinas y restaurantes: encontramos la falla y la reparamos.' },
     intro: {
@@ -188,7 +188,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'maintenance-plans', from: 'plan', group: 'care', image: 'bh-p4-clean',
+    slug: 'maintenance-plans', from: 'plan', group: 'care', image: 'bh-svc-maintenance-plans',
     title: { en: 'Maintenance Plans', es: 'Planes de mantenimiento' },
     short: { en: 'Two visits a year, before the season, not during it.', es: 'Dos visitas al año, antes de la temporada, no durante.' },
     intro: {
@@ -209,7 +209,7 @@ const raw: Service[] = [
     ],
   },
   {
-    slug: 'emergency-hvac', from: 'emergency', group: 'care', image: 'bh-storm',
+    slug: 'emergency-hvac', from: 'emergency', group: 'care', image: 'bh-svc-emergency',
     title: { en: '24/7 Emergency Service', es: 'Servicio de emergencia 24/7' },
     short: { en: 'Nights, weekends, storms.', es: 'Noches, fines de semana, tormentas.' },
     intro: {

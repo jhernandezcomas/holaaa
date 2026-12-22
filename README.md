@@ -85,6 +85,7 @@ To make any link open the booking panel, add `data-book` (optionally `data-book-
 | Logo (transparent + emblem icons) | `assets/brand/`, `public/brand/` | — |
 | Source photos and exact prompts | `assets/raw/v3/` (`prompts.md`, `style_token.txt`) | `python3 scripts/gen_v3.py <shot>` |
 | Web stills (AVIF/WebP, phone crops) | `public/img/bh-*` | `python3 scripts/process_v3.py` |
+| One photo per service (`svc_*.png`, prompts in `prompts.md`) | `assets/raw/v3/`, `public/img/bh-svc-*` | `python3 scripts/gen_services.py <shot>` then `python3 scripts/process_services.py` |
 | Video prompts and job IDs | `assets/raw/v3/videos/prompts.md` | `python3 scripts/gen_videos_v3.py <clip>` |
 | Web videos (720p MP4, no audio) | `public/video/` | see the ffmpeg line in the git history |
 

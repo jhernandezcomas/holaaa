@@ -281,3 +281,113 @@ Medium shot from the side and slightly behind: an HVAC technician in a navy polo
 ```
 An HVAC technician seen from behind rinsing an outdoor condenser coil with a garden hose, water spray sparkling in the sun, the top fan grille lifted off and leaning against the unit, a toolbag on the grass, backyard with palmettos and a wooden fence, sunny. In the background beyond the fence, the company's white high-roof service van is parked by the street. The van's side carries the reference image's logo as a large, flat, perfectly reproduced vinyl decal: same circular harbor emblem and the words BLUE HARBOR / COMFORT SOLUTIONS spelled exactly, undistorted, facing the camera. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
 ```
+
+## svc_mini_splits
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: 8b6ec24b-0fc0-4233-8e42-374fdc6e6caa
+- Date: 2026-12-22
+- Prompt:
+
+```
+Inside a bright converted bonus room with white walls: a white wall-mounted ductless mini-split indoor unit installed high on the wall above a window, a neat white plastic line-hide cover running down the wall; an HVAC technician in a navy polo seen from behind standing on a short step ladder, gently cleaning the unit's front panel with a soft cloth; a desk and a plant, palmettos visible through the window, natural daylight. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_ac_repair
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: 8bdb29bc-b403-42a6-8ee3-253fe6c18645
+- Date: 2026-12-22
+- Prompt:
+
+```
+Medium-wide shot from the side and slightly behind: an HVAC technician in a navy polo and cap crouching at a residential outdoor AC condenser beside a white clapboard Lowcountry house; the condenser's electrical service panel cover is removed and leaning against the unit, exposing the round run capacitor and the contactor; a digital multimeter with test leads rests on top of the unit; a toolbag on the mulch; palmettos, sunny. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_heat_pumps
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: b07a119e-522e-4dc6-8759-31b4705ba0a0
+- Date: 2026-12-22
+- Prompt:
+
+```
+A modern residential heat pump outdoor unit mounted on a raised galvanized steel platform about six feet above the ground beside a raised Lowcountry beach-style house on pilings (typical flood-zone installation), insulated refrigerant lines running up into the house, a small set of wooden stairs, sea oats and palmettos, sandy ground, bright coastal light, no people. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_ductwork
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: be89b114-f90d-4c9f-b4a6-1895a2d81657
+- Date: 2026-12-22
+- Prompt:
+
+```
+Inside a residential attic lit by a bright LED work light (indoor scene, not sunny): wooden rafters, fluffy pink fiberglass insulation between the joists, several silver insulated flexible ducts connected to a sheet-metal supply plenum box; an HVAC technician in a navy polo seen from behind kneeling on a plywood walk board sealing a duct joint with grey mastic using a brush, a headlamp on his cap; dusty, real attic conditions. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_smart_thermostats
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: 116fc13c-5b16-4397-bca9-e372db01aca1
+- Date: 2026-12-22
+- Prompt:
+
+```
+Medium shot in a hallway of a Lowcountry home with white shiplap: an HVAC technician in a navy polo seen from behind and slightly to the side mounting a slim black smart thermostat onto a white wall plate at eye level, the old beige thermostat lying on a small step stool next to an open toolbag; the new thermostat screen glows with a simple round temperature dial and no readable text; natural daylight from a nearby window. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_water_heaters
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: 6a6ac0b6-2848-4c6b-9b0f-d1a7c59a9dd3
+- Date: 2026-12-22
+- Prompt:
+
+```
+A real Charleston garage wall: a white gas tankless water heater mounted on the wall with its stainless concentric vent pipe going up through the wall, a yellow gas line and copper hot and cold lines with service valves below it; a technician in a navy polo seen from behind has connected a descaling kit: a small submersible pump in a five-gallon bucket with two clear hoses attached to the service valves; shelves and a bicycle nearby, daylight from a side window, concrete floor. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_ac_installation
+- Model: gpt_image_2_6, 2k, 16:9, quality high, logo reference
+- Job: 69344e0a-c056-49e5-bf95-50e996138d78
+- Date: 2026-12-22
+- Prompt:
+
+```
+Two HVAC technicians in navy polos seen from behind and the side carefully setting a brand-new, clean outdoor AC condenser onto a new composite equipment pad beside a Lowcountry home with dark green shutters; a new copper line set with black foam insulation runs along the wall to the unit, a cut-open cardboard shipping box and foam corners lie on the grass; the company's white high-roof service van is parked side-on in the driveway behind them. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. The van's side carries the reference image's logo as a large, flat, perfectly reproduced vinyl decal: same circular harbor emblem and the words BLUE HARBOR / COMFORT SOLUTIONS spelled exactly, undistorted, facing the camera. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_small_business
+- Model: gpt_image_2_6, 2k, 16:9, quality high, logo reference
+- Job: 9d49e523-4fb9-40e1-953b-42e2decccd8b
+- Date: 2026-12-22
+- Prompt:
+
+```
+On the flat roof of a single-story strip of small shops in North Charleston: one compact packaged rooftop AC unit on a metal curb with its side access panel open; an HVAC technician in a navy polo seen from behind kneeling with a digital gauge manifold connected; low flat roofs, a few palms and the low city skyline in the distance; below the roof edge in the parking lot the company's white high-roof service van is parked side-on, the decal visible. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. The van's side carries the reference image's logo as a large, flat, perfectly reproduced vinyl decal: same circular harbor emblem and the words BLUE HARBOR / COMFORT SOLUTIONS spelled exactly, undistorted, facing the camera. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_maintenance_plans
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: 77422530-2daf-42fc-812c-7d9828c28e5b
+- Date: 2026-12-22
+- Prompt:
+
+```
+Inside a laundry-room utility closet of a home: a residential indoor air handler with its filter slot open at the bottom; an HVAC technician in a navy polo seen from behind and the side sliding a clean new white pleated air filter into the slot, a dirty grey used filter leaning against the wall, a clipboard with a checklist on the washer; bright natural daylight from a nearby doorway. No cars, vans or trucks anywhere in the frame. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_emergency
+- Model: gpt_image_2_6, 2k, 16:9, quality high, logo reference
+- Job: f01235a7-5c12-45bd-920c-1c6f9c113b30
+- Date: 2026-12-22
+- Prompt:
+
+```
+Night scene (not sunny): a Lowcountry home with its porch light on and warm light in the windows; the company's white high-roof service van parked side-on in the driveway with headlights and the amber roof beacon on; an HVAC technician in a navy jacket seen from behind walking toward the side of the house carrying a toolbag, a headlamp beam lighting the outdoor AC condenser; clear night sky, realistic low-light photo with natural noise. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. The van's side carries the reference image's logo as a large, flat, perfectly reproduced vinyl decal: same circular harbor emblem and the words BLUE HARBOR / COMFORT SOLUTIONS spelled exactly, undistorted, facing the camera. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
+
+## svc_water_heaters
+- Model: gpt_image_2_6, 2k, 16:9, quality high
+- Job: 84e16522-4f5e-4440-acbd-34db58c2a49b
+- Date: 2026-12-22
+- Prompt:
+
+```
+A real Charleston garage wall: a white gas tankless water heater mounted on the wall with its stainless concentric vent pipe going up through the wall, a yellow gas line and copper hot and cold lines with service valves below it; a technician in a plain navy polo shirt with no logo, print or text on any clothing, seen from directly behind, has connected a descaling kit: a small submersible pump in a five-gallon bucket with two clear hoses attached to the service valves; shelves and a bicycle nearby, daylight from a side window, concrete floor. No cars, vans or trucks anywhere in the frame. Clothing is plain with no logos, names or printed text. Hands, if visible, are small in the frame and anatomically correct; equipment is technically accurate for a real residential HVAC job. Unretouched documentary photograph shot on a full-frame camera with a 35mm f/2 lens on a clear sunny day in Charleston, South Carolina: natural daylight, clear blue sky with a few soft clouds, vivid but true-to-life color as a good camera captures it (not HDR, not oversaturated, no glow), gentle contrast, slight lens vignetting and fine grain, real-world imperfections: weathered paint, uneven grass and mulch, pollen and dust on outdoor equipment, slightly messy hoses and cables. Looks like a real photo, not a render or stock illustration. No text other than the van decal, no watermark, no faces visible.
+```
