@@ -65,6 +65,7 @@ To use another service, set `PUBLIC_FORM_ENDPOINT`; the forms then POST JSON the
 | Booking form (3 steps) | `src/components/blocks/BookingWizard.astro` | `src/scripts/book.ts` |
 | Booking side panel (any `[data-book]` button) | `src/components/ui/BookDrawer.astro` | `src/scripts/book.ts` |
 | Interactive house + "What is going on?" | `src/components/home/Explore.astro` | `src/scripts/explore.ts` |
+| Repair or replace? (home) | `src/components/home/RepairReplace.astro` | `src/scripts/rr.ts` (rules shared with the Free Diagnosis page in `src/lib/verdict.ts`) |
 | Plan builder | `src/components/blocks/PlanBuilder.astro` | `src/scripts/plan.ts` |
 | ZIP check → book | `Coverage.astro`, `AreaPage.astro` | `src/scripts/zip.ts` |
 

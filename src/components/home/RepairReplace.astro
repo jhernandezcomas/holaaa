@@ -1,0 +1,127 @@
+---
+/**
+ * Home: "Repair or replace?" — three taps, live recommendation, then a booking button with the
+ * right service preselected. Scoring is shared with the Free Diagnosis page (src/lib/verdict.ts).
+ */
+import Icon from '../ui/Icon.astro';
+import { t, fill, paths, type Lang } from '../../i18n';
+import { priceVars } from '../../config/business';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const R = d.rr;
+const D = d.diagnose;
+const i18n = { hint: R.hint, cta: R.cta, verdicts: D.verdicts, reasons: D.reasons };
+const eqIcon = (v: string) => (v === 'waterheater' ? 'waterheater' : v === 'heatpump' ? 'heatpump' : 'ac');
+---
+<section class="rr" id="repair-or-replace" aria-labelledby="rr-h" data-rr>
+  <div class="wrap rr__in">
+    <header class="rr__head">
+      <p class="eyebrow">{R.eyebrow}</p>
+      <h2 id="rr-h" class="h2">{R.h2}</h2>
+      <p class="rr__lead">{R.p}</p>
+    </header>
+
+    <form class="rr__q card" data-rr-form onsubmit="return false">
+      <fieldset>
+        <legend>{R.q1}</legend>
+        <div class="rr__eq">
+          {D.equipmentOpts.map(([v, l], i) => (
+            <label><input type="radio" name="equipment" value={v} checked={i === 0} /><span><Icon name={eqIcon(v)} size={24} />{l}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{R.q2}</legend>
+        <div class="rr__pills">
+          {D.ageOpts.map(([v, l]) => <label><input type="radio" name="age" value={v} /><span>{l}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{R.q3}</legend>
+        <div class="rr__chips" data-only="hvac">{D.symptomsHvac.map(([v, l]) => <label><input type="checkbox" name="symptoms" value={v} /><span>{l}</span></label>)}</div>
+        <div class="rr__chips" data-only="wh" hidden>{D.symptomsWh.map(([v, l]) => <label><input type="checkbox" name="symptoms" value={v} /><span>{l}</span></label>)}</div>
+        <label class="rr__check" data-only="hvac"><input type="checkbox" name="r22" value="yes" /><span>{D.r22}</span></label>
+      </fieldset>
+      <a class="rr__peek" href="#rr-result" data-rr-peek hidden><span data-rr-peek-text></span><b>{R.see} ↓</b></a>
+    </form>
+
+    <div class="rr__res card" id="rr-result" data-rr-res data-state="idle" tabindex="-1">
+      <p class="rr__verdict" data-rr-verdict aria-live="polite">{R.hint}</p>
+      <div class="rr__meter" aria-hidden="true">
+        <span class="rr__meter-l">{R.repair}</span>
+        <span class="rr__track"><i data-rr-mark></i></span>
+        <span class="rr__meter-r">{R.replace}</span>
+      </div>
+      <div class="rr__why" data-rr-why hidden>
+        <p class="rr__lab">{R.why}</p>
+        <ul data-rr-reasons></ul>
+      </div>
+      <a class="btn btn--sun rr__cta" href={paths.contact(lang)} data-book data-book-service="other" data-book-source="repair-replace" data-rr-cta>
+        <span data-rr-cta-label>{R.cta.none}</span><Icon name="arrow" class="arrow" size={16} />
+      </a>
+      <p class="rr__note">{fill(R.note, priceVars(lang))}</p>
+      <a class="textlink rr__full" href={paths.diagnose(lang)}>{R.full} <Icon name="arrow" size={14} /></a>
+      <p class="rr__disc">{D.disclaimer}</p>
+    </div>
+  </div>
+  <script type="application/json" data-rr-i18n set:html={JSON.stringify(i18n)} />
+</section>
+
+<style>
+  .rr { background: var(--sky-soft); padding-block: clamp(64px, 9vw, 120px); }
+  .rr__in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 28px); align-items: start; }
+  .rr__head { grid-column: 1 / -1; max-width: 62ch; }
+  .rr__head .h2 { margin-top: 8px; font-size: clamp(1.8rem, 1rem + 2.4vw, 3rem); }
+  .rr__lead { margin-top: 10px; color: var(--ink-2); font-size: var(--t-lead); line-height: 1.5; }
+
+  .rr__q { padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 20px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-weight: 700; color: var(--navy); margin-bottom: 10px; padding: 0; }
+  .rr label { position: relative; cursor: pointer; }
+  .rr input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .rr__eq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .rr__eq span { display: grid; justify-items: center; gap: 6px; padding: 12px 6px; border-radius: 12px; border: 1.5px solid var(--line-strong); background: #fff; font-weight: 650; font-size: .88rem; text-align: center; color: var(--navy); transition: border-color .2s, background-color .2s; }
+  .rr__eq :global(svg) { color: var(--blue); }
+  .rr__pills, .rr__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rr__chips[hidden] { display: none; }
+  .rr__pills span, .rr__chips span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: #fff; font-weight: 600; font-size: .9rem; color: var(--navy); transition: border-color .2s, background-color .2s, color .2s; }
+  .rr input:checked + span { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .rr input:checked + span :global(svg) { color: #fff; }
+  .rr input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+  .rr label:hover input:not(:checked) + span { border-color: var(--blue); }
+  .rr__check { display: flex; margin-top: 12px; }
+  .rr__check[hidden] { display: none; }
+  .rr__check span { display: flex; align-items: center; gap: 10px; font-size: .92rem; color: var(--ink-2); }
+  .rr__check span::before { content: ''; flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--line-strong); background: #fff center / 14px no-repeat; }
+  .rr__check input:checked + span { background: none; color: var(--navy); border: 0; }
+  .rr__check input:checked + span::before { background-color: var(--blue); border-color: var(--blue); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E"); }
+
+  .rr__peek { display: none; }
+  .rr__res:focus { outline: none; }
+  .rr__res { position: sticky; top: calc(var(--header-h) + 20px); padding: clamp(20px, 2.6vw, 30px); display: grid; gap: 14px; }
+  .rr__verdict { font-family: var(--f-display); font-weight: 700; color: var(--navy); font-size: clamp(1.35rem, 1rem + 1vw, 1.8rem); line-height: 1.25; min-height: 2.5em; }
+  .rr__res[data-state='idle'] .rr__verdict { color: var(--muted); font-family: var(--f-body); font-weight: 600; font-size: 1.05rem; min-height: 0; }
+  .rr__meter { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; font-size: .8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+  .rr__track { position: relative; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--ok), #e7b416 55%, var(--signal)); }
+  .rr__track i { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 2px 6px rgb(0 0 0 / .2); transition: left .5s var(--ease-out), opacity .3s; }
+  .rr__res[data-state='idle'] .rr__track { filter: grayscale(1); opacity: .45; }
+  .rr__res[data-state='idle'] .rr__track i { opacity: 0; }
+  .rr__lab { font-size: .8rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: .06em; }
+  .rr__why ul { margin-top: 6px; display: grid; gap: 6px; padding-left: 1.1em; color: var(--ink-2); font-size: .95rem; }
+  .rr__cta { width: 100%; margin-top: 4px; }
+  .rr__note { font-size: .88rem; color: var(--ink-2); }
+  .rr__full { font-size: .92rem; }
+  .rr__disc { font-size: .8rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .rr__in { grid-template-columns: 1fr; }
+    .rr__res { position: static; scroll-margin-top: calc(var(--header-h) + 12px); }
+    .rr__peek:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--navy); color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; line-height: 1.35; }
+    .rr__peek b { flex: none; color: var(--sun); }
+  }
+  @media (max-width: 520px) {
+    .rr__eq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  :global(html.reduce-motion) .rr__track i { transition: none; }
+</style>
