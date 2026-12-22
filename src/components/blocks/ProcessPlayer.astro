@@ -1,71 +1,111 @@
 ---
 /**
- * Interactive "how we work" video: five chapters (Higgsfield clips).
- * mode="play"  → click a step to play it; chapters auto-advance (How We Work page).
- * mode="scroll"→ the section is pinned and the scroll picks the chapter (home page).
+ * "How we work": five video chapters told as a scroll story.
+ * The video stays put (sticky) while the five steps scroll past it as normal text;
+ * the step crossing the reading line picks the chapter. Fast scrolling just moves
+ * text, so nothing is skipped mid-animation, and only one clip plays at a time.
+ * Used on the home page and on the How We Work page (script: src/scripts/media.ts).
  */
 import Icon from '../ui/Icon.astro';
 import { t, tp, type Lang } from '../../i18n';
-interface Props { lang: Lang; mode?: 'play' | 'scroll' }
-const { lang, mode = 'play' } = Astro.props;
+interface Props { lang: Lang; id?: string }
+const { lang, id = 'pp' } = Astro.props;
 const P = t(lang).process;
 const N = tp(lang).process;
 const clips = [
   ['/video/p1.mp4', 'bh-p1-call'], ['/video/p2.mp4', 'bh-van'], ['/video/p3.mp4', 'bh-p3-diagnose'], ['/video/p4.mp4', 'bh-p4-clean'], ['/video/p5.mp4', 'bh-p5-test'],
 ];
 const icons = ['call', 'pin', 'diagnose', 'fix', 'follow'] as const;
+const labels = lang === 'es' ? { pause: 'Pausar video', play: 'Reproducir video' } : { pause: 'Pause video', play: 'Play video' };
 ---
-<div class={`pp pp--${mode}`} data-player={mode}>
-  <div class="pp__screen">
-    {clips.map(([src, poster], i) => (
-      <video class="pp__v" data-v={i} data-src={src} data-poster={`/img/${poster}-960.webp`} muted playsinline preload="none"
-        aria-label={P.steps[i].alt} loop={mode === 'scroll'}></video>
-    ))}
-    <div class="pp__hud">
-      <span class="pp__chip">{N.playing}: <b data-pp-title>{P.steps[0].title}</b></span>
-      <button type="button" class="pp__toggle" data-pp-toggle aria-label="Pause"><span class="pp__pause" aria-hidden="true"></span></button>
+<div class="pp" data-player data-labels={JSON.stringify(labels)}>
+  <div class="pp__media">
+    <div class="pp__screen">
+      {clips.map(([src, poster], i) => (
+        <div class={`pp__ch${i === 0 ? ' is-on' : ''}`} data-ch={i}>
+          <img data-src={`/img/${poster}-960.webp`} alt={P.steps[i].alt} width="960" height="540" decoding="async" />
+          {i === 0 && <noscript><img src={`/img/${poster}-960.webp`} alt="" width="960" height="540" /></noscript>}
+          <video data-src={src} muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+        </div>
+      ))}
+      <div class="pp__hud">
+        <span class="pp__chip"><span class="pp__num" data-pp-num>01</span><b data-pp-title>{P.steps[0].title}</b></span>
+        <button type="button" class="pp__toggle" data-pp-toggle aria-label={labels.pause}><span class="pp__pause" aria-hidden="true"></span></button>
+      </div>
+      <ol class="pp__bars" aria-hidden="true">{clips.map((_, i) => <li class={i === 0 ? 'is-on' : ''}><i></i></li>)}</ol>
     </div>
-    <ol class="pp__bars" aria-hidden="true">{clips.map(() => <li><i></i></li>)}</ol>
   </div>
+
   <ol class="pp__steps" aria-label={P.eyebrow}>
+    <span class="pp__rail" aria-hidden="true"><i data-pp-rail></i></span>
     {P.steps.map((s, i) => (
-      <li>
-        <button type="button" class="pp__step" aria-pressed={i === 0 ? 'true' : 'false'} data-step={i}>
-          <span class="pp__n"><Icon name={icons[i]} size={20} /></span>
-          <span class="pp__t"><small>{String(i + 1).padStart(2, '0')}</small> {s.title}</span>
-          <span class="pp__d">{s.text}</span>
-        </button>
+      <li class={`pp__step${i === 0 ? ' is-on' : ''}`} data-step={i} aria-current={i === 0 ? 'step' : undefined}>
+        <span class="pp__n" aria-hidden="true"><Icon name={icons[i]} size={20} /></span>
+        <div class="pp__body">
+          <h3 class="pp__t"><button type="button" class="pp__go" data-go={i} aria-controls={`${id}-screen`}><small>{String(i + 1).padStart(2, '0')}</small> {s.title}</button></h3>
+          <p class="pp__d">{s.text}</p>
+        </div>
       </li>
     ))}
   </ol>
+  <span class="sr-only" id={`${id}-screen`} aria-live="polite" data-pp-live></span>
 </div>
 
 <style>
-  .pp { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: start; }
+  .pp { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(20px, 3.5vw, 56px); align-items: start; }
+
+  /* sticky video */
+  .pp__media { position: sticky; top: calc(var(--header-h) + 24px); }
   .pp__screen { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); box-shadow: var(--shadow); }
-  .pp__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease-out); }
-  .pp__v:first-child { opacity: 1; }
-  :global(.pp__v.is-on) { opacity: 1; }
-  :global(.pp__v:not(.is-on)) { opacity: 0; }
-  .pp__hud { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .pp__chip { padding: 6px 12px; border-radius: 8px; background: rgb(255 255 255 / .94); color: var(--navy); font-size: .85rem; }
-  .pp__toggle { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .94); cursor: pointer; display: grid; place-items: center; }
+  .pp__ch { position: absolute; inset: 0; opacity: 0; z-index: 0; }
+  .pp__ch img, .pp__ch video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pp__ch video { opacity: 0; transition: opacity .4s var(--ease-out); }
+  :global(.pp__ch video.is-playing) { opacity: 1; }
+  /* clean crossfade: the outgoing chapter stays solid underneath while the new one fades in on top */
+  :global(.pp__ch.is-prev) { opacity: 1; z-index: 1; }
+  :global(.pp__ch.is-on) { opacity: 1; z-index: 2; transition: opacity .45s var(--ease-out); }
+  .pp__hud { position: absolute; z-index: 3; left: 12px; right: 12px; top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .pp__chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 8px; background: rgb(255 255 255 / .95); color: var(--navy); font-size: .88rem; }
+  .pp__num { padding: 2px 7px; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 800; font-size: .78rem; font-variant-numeric: tabular-nums; }
+  .pp__toggle { width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgb(255 255 255 / .95); cursor: pointer; display: grid; place-items: center; }
   .pp__pause { width: 12px; height: 14px; border-left: 4px solid var(--navy); border-right: 4px solid var(--navy); }
   :global(.pp.is-paused) .pp__pause { width: 0; height: 0; border-left: 12px solid var(--navy); border-right: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; }
-  .pp--scroll .pp__toggle { display: none; }
-  .pp__bars { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .pp__bars { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .pp__bars li { height: 4px; border-radius: 2px; background: rgb(255 255 255 / .45); overflow: hidden; }
   .pp__bars i { display: block; height: 100%; background: var(--sun); transform-origin: left; transform: scaleX(0); }
-  .pp__steps { display: grid; gap: 6px; }
-  .pp__step { width: 100%; text-align: left; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; padding: 10px 12px; cursor: pointer; border: 1.5px solid transparent; border-radius: 10px; background: transparent; transition: background-color .3s, border-color .3s; }
-  .pp__n { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--blue); border: 1.5px solid var(--line); }
-  .pp__t { font-weight: 650; font-size: 1.05rem; color: var(--navy); align-self: center; }
-  .pp__t small { color: var(--blue); font-weight: 800; margin-right: 4px; }
-  .pp__d { grid-column: 2; font-size: .92rem; color: var(--ink-2); max-height: 0; overflow: hidden; opacity: 0; transition: max-height .45s var(--ease-out), opacity .35s; }
-  .pp__step:hover { background: rgb(255 255 255 / .7); }
-  .pp__step[aria-pressed='true'] { background: #fff; border-color: var(--line); box-shadow: var(--shadow); }
-  .pp__step[aria-pressed='true'] .pp__n { background: var(--blue); color: #fff; border-color: var(--blue); }
-  .pp__step[aria-pressed='true'] .pp__d { max-height: 8em; opacity: 1; margin-top: 2px; }
-  @media (max-width: 900px) { .pp { grid-template-columns: 1fr; } }
-  :global(html.reduce-motion) .pp__d { max-height: none; opacity: 1; }
+  :global(.pp__bars li.is-done) i { transform: scaleX(1); }
+
+  /* steps scroll past as normal text: fixed sizes, only colours change, so nothing jumps */
+  .pp__steps { position: relative; display: grid; padding-bottom: 8vh; }
+  .pp__rail { position: absolute; left: 19px; top: 28px; bottom: calc(8vh + 40px); width: 2px; background: var(--line); border-radius: 2px; }
+  .pp__rail i { position: absolute; inset: 0; background: var(--blue); transform-origin: top; transform: scaleY(0); }
+  .pp__step { position: relative; display: grid; grid-template-columns: 40px 1fr; column-gap: 16px; min-height: 40vh; align-content: start; padding-top: 8px; }
+  .pp__step:first-of-type { padding-top: 8px; }
+  .pp__n { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--muted); border: 1.5px solid var(--line-strong); transition: background-color .3s, color .3s, border-color .3s; }
+  .pp__body { padding: 8px 18px 16px; border-radius: 12px; border: 1.5px solid transparent; transition: background-color .3s, border-color .3s, box-shadow .3s; }
+  .pp__t { font-family: inherit; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); line-height: 1.3; }
+  .pp__go { all: unset; cursor: pointer; color: var(--ink-2); font-weight: 700; transition: color .3s; }
+  .pp__go:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+  .pp__go small { color: var(--muted); font-weight: 800; font-size: .8em; margin-right: 6px; font-variant-numeric: tabular-nums; }
+  .pp__d { margin-top: 6px; font-size: 1rem; line-height: 1.55; color: var(--muted); max-width: 42ch; }
+  :global(.pp__step.is-on) .pp__n { background: var(--blue); color: #fff; border-color: var(--blue); }
+  :global(.pp__step.is-on) .pp__body { background: #fff; border-color: var(--line); box-shadow: var(--shadow); }
+  :global(.pp__step.is-on) .pp__go { color: var(--navy); }
+  :global(.pp__step.is-on) .pp__go small { color: var(--blue); }
+  :global(.pp__step.is-on) .pp__d { color: var(--ink-2); }
+  .pp__step:last-child { min-height: 0; }
+
+  @media (max-width: 900px) {
+    .pp { grid-template-columns: 1fr; gap: 16px; }
+    .pp__media { top: calc(var(--header-h) + 8px); z-index: 4; margin-inline: -4px; }
+    /* mask the steps as they slide under the video: solid above it, soft fade below */
+    .pp__media::before { content: ''; position: absolute; left: -16px; right: -16px; top: -24px; bottom: 50%; background: var(--pp-bg, var(--sand)); z-index: -1; }
+    .pp__media::after { content: ''; position: absolute; left: -16px; right: -16px; top: 100%; height: 28px; background: linear-gradient(var(--pp-bg, var(--sand)), transparent); pointer-events: none; }
+    .pp__screen { box-shadow: 0 10px 30px -12px rgb(11 37 69 / .45); }
+    .pp__step { min-height: 34svh; }
+    .pp__steps { padding-bottom: 12svh; }
+    .pp__rail { bottom: calc(12svh + 40px); }
+    .pp__body { padding: 6px 14px 14px; }
+  }
+  :global(html.reduce-motion) .pp__ch.is-on, :global(html.reduce-motion) .pp__ch video { transition: none; }
 </style>

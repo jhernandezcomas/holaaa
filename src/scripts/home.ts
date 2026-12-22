@@ -8,7 +8,6 @@ import { SplitText } from 'gsap/SplitText';
 import { CustomEase } from 'gsap/CustomEase';
 import Lenis from 'lenis';
 import { Rain } from './rain';
-import { initPlayer } from './media';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 CustomEase.create('lift', 'M0,0 C0.16,1 0.3,1 1,1');
@@ -19,10 +18,10 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 let lenis: Lenis | null = null;
 
 export function initHome(reduce: boolean) {
-  if (reduce) process(reduce);
   if (reduce) { $$('.city').forEach((c) => c.classList.add('is-lit')); $$('[data-city-li]').forEach((c) => c.classList.add('is-lit')); return; }
 
   lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.95 });
+  (window as any).__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis!.raf(t * 1000));
   addEventListener('drawer:open', () => lenis?.stop());
@@ -32,7 +31,6 @@ export function initHome(reduce: boolean) {
 
   hero();
   firstInteraction(() => document.fonts.ready.then(() => {
-    process(false);
     headings();
     parallax();
     counts();
@@ -117,25 +115,6 @@ function cards() {
   });
 }
 
-/* How we work: hold the scroll and step through five video chapters */
-function process(reduce: boolean) {
-  const stage = $('[data-proc]');
-  const root = stage?.querySelector<HTMLElement>('[data-player="scroll"]');
-  if (!stage || !root) return;
-  const api = initPlayer(root);
-  const steps = $$<HTMLButtonElement>('[data-step]', root);
-  const canPin = !reduce && matchMedia('(min-width: 901px), (min-height: 700px)').matches;
-  if (!canPin) { steps.forEach((s, i) => s.addEventListener('click', () => api.set(i))); api.set(0, !reduce); return; }
-  const st = ScrollTrigger.create({
-    trigger: stage, start: 'top top', end: '+=140%', pin: true, anticipatePin: 1,
-    onUpdate: (self) => api.set(Math.min(api.count - 1, Math.floor(self.progress * api.count))),
-    onEnter: () => api.set(0), onEnterBack: () => api.set(api.count - 1),
-  });
-  steps.forEach((s, i) => s.addEventListener('click', () => {
-    const y = st.start + ((i + 0.5) / api.count) * (st.end - st.start);
-    if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: 'smooth' });
-  }));
-}
 
 /* Storm: rain while in view, lightning when you arrive and now and then after */
 function emergency() {
