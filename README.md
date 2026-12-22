@@ -21,7 +21,7 @@ npm run preview    # serve dist/ locally
 | Home (hero + booking form, previews of every area) | `/` |
 | Services overview + 10 service pages | `/services/`, `/services/<slug>/` |
 | Maintenance plans (cards, comparison table, FAQ) | `/plans/` |
-| How we work (5-chapter scroll story: the video stays put while the steps scroll past) | `/how-we-work/` |
+| How we work (the 5 clips in a grid, all playing, each explained beside it; the home page keeps the scroll story) | `/how-we-work/` |
 | About us | `/about/` |
 | Our vision & values | `/vision/` |
 | 24/7 Emergency | `/emergency/` |

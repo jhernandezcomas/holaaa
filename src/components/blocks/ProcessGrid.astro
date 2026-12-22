@@ -1,0 +1,74 @@
+---
+/**
+ * How We Work page: the five clips in one grid, all playing at once (muted loops, only while on screen),
+ * each with its explanation beside it. The sixth cell is a booking card so the grid stays even.
+ */
+import Picture from '../ui/Picture.astro';
+import AutoVideo from './AutoVideo.astro';
+import Icon from '../ui/Icon.astro';
+import { t, tp, paths, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const P = t(lang).process;
+const N = tp(lang);
+const clips = [
+  ['/video/p1.mp4', 'bh-p1-call'], ['/video/p2.mp4', 'bh-van'], ['/video/p3.mp4', 'bh-p3-diagnose'], ['/video/p4.mp4', 'bh-p4-clean'], ['/video/p5.mp4', 'bh-p5-test'],
+];
+const icons = ['call', 'pin', 'diagnose', 'fix', 'follow'] as const;
+const cta = lang === 'es'
+  ? { h: 'Su visita empieza con el paso 1.', p: 'Cuéntenos qué está pasando y le damos una hora. Toma un minuto.' }
+  : { h: 'Your visit starts with step 1.', p: 'Tell us what is going on and we will book a time. It takes a minute.' };
+---
+<ol class="pg" aria-label={P.eyebrow}>
+  {P.steps.map((s, i) => (
+    <li class="pg__card card">
+      <div class="pg__media">
+        <Picture name={clips[i][1]} alt={s.alt} sizes="(max-width: 900px) 42vw, 300px" />
+        <AutoVideo src={clips[i][0]} />
+        <span class="pg__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      </div>
+      <div class="pg__txt">
+        <p class="pg__step"><Icon name={icons[i]} size={16} />{lang === 'es' ? 'Paso' : 'Step'} {i + 1}</p>
+        <h3 class="pg__t">{s.title}</h3>
+        <p class="pg__d">{s.text}</p>
+      </div>
+    </li>
+  ))}
+  <li class="pg__card pg__cta">
+    <div>
+      <p class="pg__step pg__step--light">{cta.h}</p>
+      <p class="pg__ctatxt">{cta.p}</p>
+    </div>
+    <div class="pg__btns">
+      <a class="btn btn--sun" href={paths.contact(lang)} data-book data-book-source="how-grid">{N.ctaBand.book}<Icon name="arrow" class="arrow" size={16} /></a>
+      <a class="pg__link" href={paths.diagnose(lang)}>{N.ctaBand.diagnose} →</a>
+    </div>
+  </li>
+</ol>
+
+<style>
+  .pg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+  .pg__card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 1.6vw, 22px); padding: 10px; }
+  .pg__media { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--navy); }
+  .pg__media :global(picture), .pg__media :global(img), .pg__media :global(video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pg__n { position: absolute; left: 8px; top: 8px; padding: 2px 8px; border-radius: 6px; background: var(--blue); color: #fff; font-weight: 800; font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .pg__txt { padding-right: 8px; }
+  .pg__step { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+  .pg__t { margin-top: 4px; font-size: clamp(1.08rem, 1rem + .35vw, 1.3rem); line-height: 1.25; }
+  .pg__d { margin-top: 6px; font-size: .95rem; line-height: 1.5; color: var(--ink-2); }
+  .pg__cta { display: grid; grid-template-columns: 1fr; align-content: center; gap: 16px; padding: clamp(18px, 2.4vw, 30px); border-radius: var(--radius); background: var(--navy); color: #fff; }
+  .pg__step--light { color: var(--sun); text-transform: none; letter-spacing: 0; font-family: var(--f-display); font-size: clamp(1.25rem, 1rem + .8vw, 1.7rem); font-weight: 700; }
+  .pg__btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .pg__link { color: #fff; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .pg__ctatxt { margin-top: 6px; color: rgb(255 255 255 / .85); }
+  @media (max-width: 900px) {
+    .pg { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .pg__card { grid-template-columns: 42% 1fr; gap: 12px; padding: 8px; align-items: start; }
+    .pg__media { aspect-ratio: 4 / 5; }
+    .pg__t { font-size: 1.02rem; }
+    .pg__d { font-size: .88rem; }
+    .pg__cta { grid-template-columns: 1fr; padding: 18px; }
+  }
+</style>

@@ -80,7 +80,7 @@ export const pagesEs: PagesDict = {
   process: {
     title: 'Cómo trabajamos',
     h1: 'De su llamada al aire fresco, paso a paso.',
-    lead: 'Baje para seguir una visita, desde la llamada hasta el seguimiento, o toque cualquier paso.',
+    lead: 'Cinco pasos en cada visita, desde la llamada hasta el seguimiento.',
     standardsTitle: 'Nuestros estándares en cada visita',
     standards: [
       'Precio por escrito antes de empezar.',

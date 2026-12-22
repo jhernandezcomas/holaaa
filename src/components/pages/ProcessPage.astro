@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../blocks/PageHero.astro';
-import ProcessPlayer from '../blocks/ProcessPlayer.astro';
+import ProcessGrid from '../blocks/ProcessGrid.astro';
 import CtaBand from '../blocks/CtaBand.astro';
 import Icon from '../ui/Icon.astro';
 import { tp, paths, type Lang } from '../../i18n';
@@ -12,7 +12,7 @@ const P = tp(lang).process;
 ---
 <Base lang={lang} title={P.title} description={P.lead} schema={[breadcrumb([[tp(lang).crumbs.home, paths.home(lang)], [P.title, paths.process(lang)]])]}>
   <PageHero lang={lang} title={P.title} h1={P.h1} lead={P.lead} image="bh-p3-diagnose" ctas={false} />
-  <section class="page-sec" aria-labelledby="pp-page-h"><div class="wrap"><h2 id="pp-page-h" class="sr-only">{P.h1}</h2><ProcessPlayer lang={lang} id="pp-page" /></div></section>
+  <section class="page-sec" aria-labelledby="pp-page-h"><div class="wrap"><h2 id="pp-page-h" class="sr-only">{P.h1}</h2><ProcessGrid lang={lang} /></div></section>
   <section class="page-sec"><div class="wrap std card">
     <h2 class="h2">{P.standardsTitle}</h2>
     <ul class="list-check">{P.standards.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>

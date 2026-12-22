@@ -78,7 +78,7 @@ export const pagesEn = {
   process: {
     title: 'How we work',
     h1: 'From your call to cool air, step by step.',
-    lead: 'Scroll to follow a visit from the first call to the follow-up, or tap any step.',
+    lead: 'Five steps on every visit, from the first call to the follow-up.',
     standardsTitle: 'Our standards on every visit',
     standards: [
       'A written price before any work starts.',
